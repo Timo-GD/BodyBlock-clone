@@ -1,7 +1,9 @@
 import p5 from 'p5';
 import './styles.css';
 
-let ballPositionY = 100;
+import { Vector2 } from './framework/vector2';
+
+let ballPosition = new Vector2(500, 100);
 let gravity = 0.1;
 
 const sketch = (p) =>
@@ -18,13 +20,13 @@ const sketch = (p) =>
 
         p.push();
         p.fill(255, 0, 0);
-        p.ellipse(500, ballPositionY, 50, 50);
+        p.ellipse(ballPosition.x, ballPosition.y, 50, 50);
         p.pop();
 
-        ballPositionY += gravity;
+        ballPosition.y += gravity;
         gravity += 0.1;
 
-        if (ballPositionY + 25 > p.height)
+        if (ballPosition.y + 25 > p.height)
             gravity = -gravity * 0.9;
 
         if (gravity > 0 && gravity < 0.1)
