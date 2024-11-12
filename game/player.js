@@ -63,8 +63,8 @@ class Player{
       } else {
         this.gravity += 0.1;
       }
-      if(this.y >= height/2 + 175){
-        this.y = height/2 + 175;
+      if(this.y >= height/2 + 175 - 25){
+        this.y = height/2 + 175 - 25;
       }
       this.upwardsVelocity -= this.gravity;
       this.y -= this.upwardsVelocity;
