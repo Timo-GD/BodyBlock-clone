@@ -2,21 +2,20 @@ class Player{
     constructor(x, y, objectWidth, objectHeight){
       this.x = x;
       this.y = y;
-      this.startingY = 0;
       this.objectWidth = objectWidth;
       this.objectHeight = objectHeight;
       this.velocity = 0;
       this.upwardsVelocity = 0;
       this.maxVelocity = 7;
       this.minimumVelocity = -7;
-      this.gravity = 0;
+      this.gravity = 0.2;
+      this.grounded = false;
     }
     
     create(){
         //circle(this.x, this.y, this.objectWidth, this.objectHeight);
         fill(255)
         rect(this.x, this.y - this.objectWidth, this.objectWidth, this.objectHeight);
-        console.log(this.startingY)
         
     }
     
@@ -55,19 +54,30 @@ class Player{
         }
       }
 
-      if(keyIsDown(32) || keyIsDown(87)){
-        this.upwardsVelocity = 5;
-      }
-      if(this.y >= height/2 + 175){
-        this.gravity = 0;
+      if(this.y - this.objectHeight/2 == height - height/4){
+        this.grounded = true;
       } else {
-        this.gravity += 0.1;
+        this.grounded = false;
       }
-      if(this.y >= height/2 + 175 - 25){
-        this.y = height/2 + 175 - 25;
+      console.log(this.grounded)
+
+        if(keyIsDown(32) || keyIsDown(87)){
+          if(this.grounded == true){
+            this.upwardsVelocity -= 8;
+        } 
       }
-      this.upwardsVelocity -= this.gravity;
-      this.y -= this.upwardsVelocity;
+
+      if(this.y - this.objectHeight/2 >= height - height/4){
+        this.y = height - height/4 + this.objectHeight/2;
+      }
+      
+      if(this.grounded == false){
+        this.upwardsVelocity += this.gravity;
+      }
+
+      
+      
+      this.y += this.upwardsVelocity;
       this.x += this.velocity;
     }
   }
