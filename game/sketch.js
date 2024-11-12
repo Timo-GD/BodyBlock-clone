@@ -7,11 +7,14 @@ function preload() {
 
 function setup() {
     createCanvas(800, 600);
-    player = new Player(width/2, height/2, 50, 50);
+    rectMode(CENTER)
+    player = new Player(width/2, height/2 + 175, 50, 50);
 }
 
 function draw() {
     background(backgroundImage, width, height);
     player.create();
     player.movement();
+    fill(0);
+    rect(width/2, height + height/4, width, height);
 }
