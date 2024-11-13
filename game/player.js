@@ -92,13 +92,13 @@ class Player{
         }
       }
     }
-      console.log(this.gravity)
+      console.log("gravity  " + this.gravity);
+      console.log("this.y   " + this.y);
         if(this.y > height - height/4 + this.objectHeight/2){
           this.y = height - height/4 + this.objectHeight/2;
         } else if(this.grounded == false && this.y < height - height/4 + this.objectHeight/2) {
           this.upwardsVelocity += this.gravity;
         }
-
       this.y += this.upwardsVelocity;
       this.x += this.velocity;
     }
