@@ -29,16 +29,32 @@ class Player{
       // keycode 68 = "d", keycode 65 = "a", keycode 32 = "SPACE", keycode 87 = "w"
       if(keyIsDown(68)){
         if(this.velocity <= 0){
+          if(this.grounded){
             this.velocity += 0.3;
+          } else {
+            this.velocity += 0.1;
+          }
         } else {
+          if(this.grounded){
             this.velocity += 0.2;
+          } else {
+            this.velocity += 0.05;
+          }
         }
         
       } else if(keyIsDown(65)){
         if(this.velocity >= 0){
+          if(this.grounded){
             this.velocity -= 0.3;
+          } else {
+            this.velocity -= 0.1;
+          }
         } else {
+          if(this.grounded){
             this.velocity -= 0.2;
+          } else {
+            this.velocity -= 0.05;
+          }
         }
       } else {
         if(this.velocity >= 0){
@@ -59,26 +75,22 @@ class Player{
       } else {
         this.grounded = false;
       }
-      console.log(this.grounded)
 
         if(keyIsDown(32) || keyIsDown(87)){
           if(this.grounded == true){
-            this.upwardsVelocity -= 8;
+            this.upwardsVelocity = -9;
         } 
       }
-
-     
+      if(this.upwardsVelocity >= 0){
+        this.gravity = 0.4;
+      } else this.gravity = 0.2;
       
         if(this.y > height - height/4 + this.objectHeight/2){
           this.y = height - height/4 + this.objectHeight/2;
-          console.log("then do this")
         } else if(this.grounded == false && this.y < height - height/4 + this.objectHeight/2) {
-          console.log("check")
           this.upwardsVelocity += this.gravity;
         }
 
-
-      
       this.y += this.upwardsVelocity;
       this.x += this.velocity;
     }
