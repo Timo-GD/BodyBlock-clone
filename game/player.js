@@ -8,7 +8,7 @@ class Player{
       this.upwardsVelocity = 0;
       this.maxVelocity = 7;
       this.minimumVelocity = -7;
-      this.gravity = 0.2;
+      this.gravity = 0;
       this.grounded = false;
     }
     
@@ -81,10 +81,18 @@ class Player{
             this.upwardsVelocity = -9;
         } 
       }
-      if(this.upwardsVelocity >= 0){
+      if(this.upwardsVelocity >= 0 && this.grounded == false){
         this.gravity = 0.4;
-      } else this.gravity = 0.2;
-      
+      } else {
+        if(this.upwardsVelocity < 0){
+          if(this.gravity < 0.2){
+            this.gravity += 0.04;
+          } else if(this.gravity >= 0.14) {
+            this.gravity = 0.14;
+        }
+      }
+    }
+      console.log(this.gravity)
         if(this.y > height - height/4 + this.objectHeight/2){
           this.y = height - height/4 + this.objectHeight/2;
         } else if(this.grounded == false && this.y < height - height/4 + this.objectHeight/2) {
