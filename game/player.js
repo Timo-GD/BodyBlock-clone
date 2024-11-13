@@ -54,7 +54,7 @@ class Player{
         }
       }
 
-      if(this.y - this.objectHeight/2 == height - height/4){
+      if(this.y == height - height/4 + this.objectHeight/2){
         this.grounded = true;
       } else {
         this.grounded = false;
@@ -67,15 +67,17 @@ class Player{
         } 
       }
 
-      if(this.y - this.objectHeight/2 >= height - height/4){
-        this.y = height - height/4 + this.objectHeight/2;
-      }
+     
       
-      if(this.grounded == false){
-        this.upwardsVelocity += this.gravity;
-      }
+        if(this.y > height - height/4 + this.objectHeight/2){
+          this.y = height - height/4 + this.objectHeight/2;
+          console.log("then do this")
+        } else if(this.grounded == false && this.y < height - height/4 + this.objectHeight/2) {
+          console.log("check")
+          this.upwardsVelocity += this.gravity;
+        }
 
-      
+
       
       this.y += this.upwardsVelocity;
       this.x += this.velocity;
