@@ -11,10 +11,10 @@ class Player{
       this.mass = 1;
       this.gravity = 0;
       this.gravitationalConstant = -9.81;
-      this.verticalForce = 0
-      this.apliedVerticalForce = 0
-      this.jumping = false
-      this.jumpTime = 0
+      this.verticalForce = 0;
+      this.apliedVerticalForce = 0;
+      this.jumping = false;
+      this.jumpTime = 0;
     }
     
     create(){
@@ -76,27 +76,26 @@ class Player{
       }
 
       if(this.y == height/2){
-        this.grounded = true
+        this.grounded = true;
       } else {
-        this.grounded = false
+        this.grounded = false;
       }
-      console.log(this.jumpTime)
       if(keyIsDown(87)){
         if(this.grounded == true){
           this.jumping = true;
-          this.jumpTime += 0.5
+          this.jumpTime += 0.5;
         }
       }
       if(this.jumping == true){
         if(this.jumpTime <= 1){
-          this.verticalForce = 25
-          this.jumping = false
+          this.verticalForce = 25;
+          this.jumping = false;
         }
       } else if(this.verticalForce >= 0){
-        this.verticalForce -= 1
+        this.verticalForce -= 1;
       }
       if(this.jumping == false){
-        this.jumpTime = 0
+        this.jumpTime = 0;
       }
       if(this.grounded == true){
         this.gravity = 0;
@@ -106,10 +105,10 @@ class Player{
 
       this.appliedVerticalForce = this.verticalForce + this.gravity
       this.x += this.velocity;
-      this.y -= this.appliedVerticalForce
+      this.y -= this.appliedVerticalForce;
       
       if(this.grounded == false && this.y > height/2){
-        this. y = height/2
+        this. y = height/2;
       }
     }
   }

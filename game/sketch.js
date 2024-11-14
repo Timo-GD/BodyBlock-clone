@@ -16,5 +16,4 @@ function draw() {
     player.create();
     player.movement();
     fill(0);
-    rect(width/2, height + height/4, width, height);
 }
