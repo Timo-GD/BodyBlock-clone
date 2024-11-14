@@ -98,8 +98,12 @@ class Player{
       if(this.jumping == false){
         this.jumpTime = 0
       }
-      
-      this.gravity = this.mass * this.gravitationalConstant;
+      if(this.grounded == true){
+        this.gravity = 0;
+      } else {
+        this.gravity = this.mass * this.gravitationalConstant;
+      }
+
       this.appliedVerticalForce = this.verticalForce + this.gravity
       this.x += this.velocity;
       this.y -= this.appliedVerticalForce
