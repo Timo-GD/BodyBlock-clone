@@ -5,11 +5,16 @@ class Player{
       this.objectWidth = objectWidth;
       this.objectHeight = objectHeight;
       this.velocity = 0;
-      this.upwardsVelocity = 0;
       this.maxVelocity = 7;
       this.minimumVelocity = -7;
-      this.gravity = 0;
       this.grounded = false;
+      this.mass = 1;
+      this.gravity = 0;
+      this.gravitationalConstant = -9.81;
+      this.verticalForce = 0
+      this.apliedVerticalForce = 0
+      this.jumping = false
+      this.jumpTime = 0
     }
     
     create(){
@@ -70,36 +75,37 @@ class Player{
         }
       }
 
-      if(this.y == height - height/4 + this.objectHeight/2){
-        this.grounded = true;
+      if(this.y == height/2){
+        this.grounded = true
       } else {
-        this.grounded = false;
+        this.grounded = false
       }
-
-        if(keyIsDown(32) || keyIsDown(87)){
-          if(this.grounded == true){
-            this.upwardsVelocity = -9;
-        } 
-      }
-      if(this.upwardsVelocity >= 0 && this.grounded == false){
-        this.gravity = 0.4;
-      } else {
-        if(this.upwardsVelocity < 0){
-          if(this.gravity < 0.2){
-            this.gravity += 0.04;
-          } else if(this.gravity >= 0.14) {
-            this.gravity = 0.14;
+      console.log(this.jumpTime)
+      if(keyIsDown(87)){
+        if(this.grounded == true){
+          this.jumping = true;
+          this.jumpTime += 0.5
         }
       }
-    }
-      console.log("gravity  " + this.gravity);
-      console.log("this.y   " + this.y);
-        if(this.y > height - height/4 + this.objectHeight/2){
-          this.y = height - height/4 + this.objectHeight/2;
-        } else if(this.grounded == false && this.y < height - height/4 + this.objectHeight/2) {
-          this.upwardsVelocity += this.gravity;
+      if(this.jumping == true){
+        if(this.jumpTime <= 1){
+          this.verticalForce = 25
+          this.jumping = false
         }
-      this.y += this.upwardsVelocity;
+      } else if(this.verticalForce >= 0){
+        this.verticalForce -= 1
+      }
+      if(this.jumping == false){
+        this.jumpTime = 0
+      }
+      
+      this.gravity = this.mass * this.gravitationalConstant;
+      this.appliedVerticalForce = this.verticalForce + this.gravity
       this.x += this.velocity;
+      this.y -= this.appliedVerticalForce
+      
+      if(this.grounded == false && this.y > height/2){
+        this. y = height/2
+      }
     }
   }
