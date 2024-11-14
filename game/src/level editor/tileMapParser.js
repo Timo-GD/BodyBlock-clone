@@ -1,9 +1,54 @@
-import p5 from 'p5';
-
-export function parseTileMap(jsonString)
+export class TilesetManager
 {
-    const mapData = JSON.parse(jsonString);
+    constructor(tilesetImage, tileSize, scaleFactor)
+    {
+        this.tilesetImage = tilesetImage;
+        this.tileSize = tileSize;
+        this.scaleFactor = scaleFactor;
+        this.displayTileSize = tileSize * scaleFactor;
+        this.tiles = [];
+        this.sliceTileset();
+    }
 
+    sliceTileset()
+    {
+        const tilesAcross = Math.floor(this.tilesetImage.width / this.tileSize);
+        const tilesDown = Math.floor(this.tilesetImage.height / this.tileSize);
+
+        let tileIndex = 1;
+
+        for (let y = 0; y < tilesDown; y++)
+        {
+            for (let x = 0; x < tilesAcross; x++)
+            {
+                const tileGraphic = this.tilesetImage.get
+                (
+                    x * this.tileSize,
+                    y * this.tileSize,
+                    this.tileSize,
+                    this.tileSize
+                );
+
+                tileGraphic.resize(this.displayTileSize, this.displayTileSize);
+                this.tiles[tileIndex] = tileGraphic;
+                tileIndex++;
+            }
+        }
+    }
+
+    getTile(index)
+    {
+        return this.tiles[index];
+    }
+
+    getDisplaySize()
+    {
+        return this.displayTileSize;
+    }
+}
+
+export function parseTileMap(mapData)
+{
     const { layers, width, height } = mapData;
     const tileLayer = layers.find(layer => layer.name === 'Tile Layer 1');
     const tileData = tileLayer.data;
@@ -23,8 +68,10 @@ export function parseTileMap(jsonString)
     return array2D;
 }
 
-export function renderTileMap(p, tileMap, tileSize)
+export function renderTileMap(p, tileMap, tilesetManager)
 {
+    const tileSize = tilesetManager.getDisplaySize();
+
     for (let y = 0; y < tileMap.length; y++)
     {
         for (let x = 0; x < tileMap[y].length; x++)
@@ -33,29 +80,14 @@ export function renderTileMap(p, tileMap, tileSize)
             const tileX = x * tileSize;
             const tileY = y * tileSize;
 
-            const color = 'rgb(255, 255, 255)';
-
-            if (tileIndex === 1)
+            if (tileIndex !== 0)
             {
-                p.fill('rgb(255, 0, 0)');
+                const tile = tilesetManager.getTile(tileIndex);
+                if (tile)
+                {
+                    p.image(tile, tileX, tileY);
+                }
             }
-            else if (tileIndex === 2)
-            {
-                p.fill('rgb(0, 255, 0)');
-            }
-            else if (tileIndex === 3)
-            {
-                p.fill('rgb(0, 0, 255)');
-            }
-            else
-            {
-                p.fill(color);
-            }
-
-            p.rect(tileX, tileY, tileSize, tileSize);
-
-            // const tile = tileSet.get(tileIndex);
-            // p.image(tile, tileX, tileY);
         }
     }
 }

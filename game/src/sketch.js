@@ -1,20 +1,37 @@
+import { TilesetManager, parseTileMap, renderTileMap } from './level editor/tileMapParser.js';
+
 export default function sketch(p)
 {
-    let img;
+    let tileset;
+    let tilesetManager;
+    let tileMap;
+    let mapData;
+
+    const ORIGINAL_TILE_SIZE = 16;
+    const SCALE_FACTOR = 1.5;
+    const DISPLAY_TILE_SIZE = ORIGINAL_TILE_SIZE * SCALE_FACTOR;
 
     p.preload = () =>
     {
-        img = p.loadImage('assets/images/TestTileset.png');
+        tileset = p.loadImage('assets/images/BasicTileset.png');
+        mapData = p.loadJSON('assets/levels/TestLevel.json');
     };
 
     p.setup = () =>
     {
-        p.createCanvas(1200, 900);
+        const canvasWidth = mapData.width * DISPLAY_TILE_SIZE;
+        const canvasHeight = mapData.height * DISPLAY_TILE_SIZE;
+        p.createCanvas(canvasWidth, canvasHeight);
+
+        tilesetManager = new TilesetManager(tileset, ORIGINAL_TILE_SIZE, SCALE_FACTOR);
+        tileMap = parseTileMap(mapData);
+
+        p.noSmooth();
     };
 
     p.draw = () =>
     {
-        p.background(220);
-        p.image(img, p.width/2 - img.width/2, p.height/2 - img.height/2);
+        p.background('#546e7a');
+        renderTileMap(p, tileMap, tilesetManager);
     };
 }
