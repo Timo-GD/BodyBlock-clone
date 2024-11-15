@@ -1,4 +1,5 @@
 import { Player } from './player.js'
+import { Vector2 } from './framework/vector2.js';
 
 export default function sketch(p)
 {
@@ -14,7 +15,7 @@ export default function sketch(p)
     p.setup = () =>
     {
         p.createCanvas(1200, 900);
-        player = new Player(200, 200, 50, 50);
+        player = new Player(new Vector2(200, 200), new Vector2(50, 50));
     };
 
     p.draw = () =>
