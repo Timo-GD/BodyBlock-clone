@@ -15,6 +15,7 @@ export class Player{
       this.jumping = false;
       this.jumpTime = 0;
     }
+
     
     create(p){
         //circle(this.x, this.y, this.objectWidth, this.objectHeight);
@@ -24,6 +25,9 @@ export class Player{
     }
     
     movement(p, gravitationalConstant){
+
+      let shouldJump = p.keyIsDown(87) || p.keyIsDown(38)
+
       //the velocity can not pass the maximum or minimum velocity.
       if(this.velocity >= this.maxVelocity){
         this.velocity = this.maxVelocity;
@@ -88,7 +92,7 @@ export class Player{
       }
 
       //when you press up enable jumping and start adding to the jumptime
-      if(p.keyIsDown(87)){
+      if(shouldJump){
         if(this.grounded == true){
           this.jumping = true;
           this.jumpTime += 0.5;
