@@ -4,6 +4,7 @@ export default function sketch(p)
 {
     let img;
     let player;
+    let gravitationalConstant = -9.81;
 
     p.preload = () =>
     {
@@ -21,6 +22,6 @@ export default function sketch(p)
         p.background(220);
         p.image(img, p.width/2 - img.width/2, p.height/2 - img.height/2);
         player.create(p);
-        player.movement(p);
+        player.movement(p, gravitationalConstant);
     };
 }

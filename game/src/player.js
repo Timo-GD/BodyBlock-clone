@@ -10,7 +10,6 @@ export class Player{
       this.grounded = false;
       this.mass = 1;
       this.gravity = 0;
-      this.gravitationalConstant = -9.81;
       this.verticalForce = 0;
       this.apliedVerticalForce = 0;
       this.jumping = false;
@@ -24,7 +23,7 @@ export class Player{
         
     }
     
-    movement(p){
+    movement(p, gravitationalConstant){
       //the velocity can not pass the maximum or minimum velocity.
       if(this.velocity >= this.maxVelocity){
         this.velocity = this.maxVelocity;
@@ -45,7 +44,7 @@ export class Player{
           }
         } else {
           if(this.grounded){
-            this.velocity += 0.2;
+            this.velocity += 0.75;
           } else {
             this.velocity += 0.05;
           }
@@ -61,7 +60,7 @@ export class Player{
           }
         } else {
           if(this.grounded){
-            this.velocity -= 0.2;
+            this.velocity -= 0.75;
           } else {
             this.velocity -= 0.05;
           }
@@ -69,12 +68,12 @@ export class Player{
       } else {
         //when you stop moving you will slowly slow down until you are standing still
         if(this.velocity >= 0){
-            this.velocity -= 0.29;
+            this.velocity -= 0.5;
             if(this.velocity <= 0){
                 this.velocity = 0;
             }
         } else if(this.velocity <= 0){
-            this.velocity += 0.29;
+            this.velocity += 0.5;
             if(this.velocity >= 0){
                 this.velocity = 0;
             }
@@ -115,7 +114,7 @@ export class Player{
       if(this.grounded == true){
         this.gravity = 0;
       } else {
-        this.gravity = this.mass * this.gravitationalConstant;
+        this.gravity = this.mass * gravitationalConstant;
       }
 
       //add all the forces to the locations
