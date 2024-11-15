@@ -82,7 +82,7 @@ export class Player{
       }
 
       //when you collide with the ground you are grounded, otherwise you are not
-      if(this.y == p.height/2){
+      if(this.y >= p.height/2){
         this.grounded = true;
       } else {
         this.grounded = false;
@@ -102,7 +102,7 @@ export class Player{
           this.verticalForce = 25;
           this.jumping = false;
         }
-      } else if(this.verticalForce >= 0 && !this.grounded){
+      } else if(this.verticalForce >= 0){
         this.verticalForce -= 1;
       }
 
@@ -124,10 +124,12 @@ export class Player{
       this.y -= this.appliedVerticalForce;
       
       //teleport back when player is in the ground
-      if(this.grounded == false && this.y > p.height/2){
+      if(this.y > p.height/2){
         this.y = p.height/2;
       }
 
       console.log(this.grounded);
+      console.log(this.verticalForce);
+      console.log(this.y);
     }
   }
