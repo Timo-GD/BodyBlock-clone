@@ -6,8 +6,8 @@ export class Player {
 		this.velocity = new Vector2(0, 0);
 		this.acceleration = 0.75;
 		this.deceleration = 0.5;
-		this.airAcceleration = 0.05;
-		this.airDeceleration = 0.1;
+		this.airAcceleration = 0.5;
+		this.airDeceleration = 0.35;
 		this.objectSize = objectSize;
 		this.maxVelocity = 7;
 		this.minVelocity = -7;
@@ -22,7 +22,6 @@ export class Player {
 	create(p) {
 		p.fill(255)
 		p.rect(this.position.x, this.position.y, this.objectSize.x, this.objectSize.y);
-
 	}
 
 	input(p) {
