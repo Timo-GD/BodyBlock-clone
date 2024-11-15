@@ -1,4 +1,4 @@
-class Player{
+export class Player{
     constructor(x, y, objectWidth, objectHeight){
       this.x = x;
       this.y = y;
@@ -17,14 +17,14 @@ class Player{
       this.jumpTime = 0;
     }
     
-    create(){
+    create(p){
         //circle(this.x, this.y, this.objectWidth, this.objectHeight);
-        fill(255)
-        rect(this.x, this.y - this.objectWidth, this.objectWidth, this.objectHeight);
+        p.fill(255)
+        p.rect(this.x, this.y - this.objectWidth, this.objectWidth, this.objectHeight);
         
     }
     
-    movement(){
+    movement(p){
       //the velocity can not pass the maximum or minimum velocity.
       if(this.velocity >= this.maxVelocity){
         this.velocity = this.maxVelocity;
@@ -33,7 +33,7 @@ class Player{
       }
 
       // keycode 68 = "d", keycode 65 = "a", keycode 32 = "SPACE", keycode 87 = "w"
-      if(keyIsDown(68)){
+      if(p.keyIsDown(68)){
         //when you move whilst you were still going left you go right quicker to slow down the speed at which you were going left
         //otherwise move right at a normal rate
         //when you are in the air you also move slower
@@ -52,7 +52,7 @@ class Player{
         }
       
         //works the same as going right
-      } else if(keyIsDown(65)){
+      } else if(p.keyIsDown(65)){
         if(this.velocity >= 0){
           if(this.grounded){
             this.velocity -= 0.3;
@@ -82,14 +82,14 @@ class Player{
       }
 
       //when you collide with the ground you are grounded, otherwise you are not
-      if(this.y == height/2){
+      if(this.y == p.height/2){
         this.grounded = true;
       } else {
         this.grounded = false;
       }
 
       //when you press up enable jumping and start adding to the jumptime
-      if(keyIsDown(87)){
+      if(p.keyIsDown(87)){
         if(this.grounded == true){
           this.jumping = true;
           this.jumpTime += 0.5;
@@ -102,7 +102,7 @@ class Player{
           this.verticalForce = 25;
           this.jumping = false;
         }
-      } else if(this.verticalForce >= 0){
+      } else if(this.verticalForce >= 0 && !this.grounded){
         this.verticalForce -= 1;
       }
 
@@ -124,8 +124,10 @@ class Player{
       this.y -= this.appliedVerticalForce;
       
       //teleport back when player is in the ground
-      if(this.grounded == false && this.y > height/2){
-        this. y = height/2;
+      if(this.grounded == false && this.y > p.height/2){
+        this.y = p.height/2;
       }
+
+      console.log(this.grounded);
     }
   }
