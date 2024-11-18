@@ -37,6 +37,9 @@ export class Player {
 		if (p.keyIsDown(87) || p.keyIsDown(38) || p.keyIsDown(32)){
 			input.y = 1;
 		}
+		if(p.keyIsDown(83) || p.keyIsDown(40)){
+			input.y = -1;
+		}
 		
 		return input;
 	}
@@ -45,6 +48,7 @@ export class Player {
 
 		let input = this.input(p);
 		let shouldJump = input.y == 1;
+		let shouldFall = input.y == -1;
 
 		//the velocity can not pass the maximum or minimum velocity.
 		if (this.velocity.x >= this.maxVelocity) {
@@ -54,7 +58,7 @@ export class Player {
 		}
 
 		this.horizontalMovement(p, gravitationalConstant, input)
-		this.verticcalMovement(p, gravitationalConstant, input, shouldJump)
+		this.verticcalMovement(shouldJump, shouldFall)
 		this.isColliding(p)
 
 		//when grounded reset the gravity to zero
@@ -72,12 +76,17 @@ export class Player {
 	}
 
 
-	verticcalMovement(p, gravitationalConstant, input, shouldJump){
+	verticcalMovement(shouldJump, shouldFall){
 		//when you press up enable jumping and start adding to the jumptime
 		if (shouldJump) {
 			if (this.grounded == true) {
 				this.jumping = true;
 				this.jumpTime += 0.5;
+			}
+		}
+		if(shouldFall){
+			if(this.grounded == false){
+				this.velocity.y = -5;
 			}
 		}
 
