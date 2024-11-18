@@ -26,7 +26,7 @@ export class Player {
 
 	input(p) {
 		let input = new Vector2(0, 0);
-
+		//keycodes: 68 = 'd', 65 = 'a', 87 = 'w', 38 = UP ARROW
 		if (p.keyIsDown(68)) {
 			input.x = 1;
 		}
@@ -52,7 +52,53 @@ export class Player {
 		} else if (this.velocity.x <= this.minVelocity) {
 			this.velocity.x = this.minVelocity;
 		}
-		// keycode 68 = "d", keycode 65 = "a", keycode 32 = "SPACE", keycode 87 = "w"
+
+		this.horizontalMovement(p, gravitationalConstant, input)
+		this.verticcalMovement(p, gravitationalConstant, input, shouldJump)
+		this.isColliding(p)
+
+		//when grounded reset the gravity to zero
+		if (this.grounded == true) {
+			this.gravity = 0;
+		} else {
+			this.gravity = this.mass * gravitationalConstant;
+		}
+
+		//add all the forces to the locations
+		let appliedVerticalForce = this.velocity.y + this.gravity
+		this.position.x += this.velocity.x;
+		this.position.y -= appliedVerticalForce;
+		
+	}
+
+
+	verticcalMovement(p, gravitationalConstant, input, shouldJump){
+		//when you press up enable jumping and start adding to the jumptime
+		if (shouldJump) {
+			if (this.grounded == true) {
+				this.jumping = true;
+				this.jumpTime += 0.5;
+			}
+		}
+
+		//when you jump apply the force of 25, as soon as you go into the air reduce the force which is applied after jumptime is to high stop the adding forces
+		if (this.jumping == true) {
+			if (this.jumpTime <= 1) {
+				this.velocity.y = 25;
+				this.jumping = false;
+			}
+		} else if (this.velocity.y >= 0) {
+			this.velocity.y -= 1;
+		}
+
+		//after the jump reset the jumptime to zero (might not be necessary)
+		if (this.jumping == false) {
+			this.jumpTime = 0;
+		}
+	}
+
+
+	horizontalMovement(p, gravitationalConstant, input){
 		if (input.magnitude() >= 1) {
 			//when you move whilst you were still going left you go right quicker to slow down the speed at which you were going left
 			//otherwise move right at a normal rate
@@ -88,48 +134,16 @@ export class Player {
 				}
 			}
 		}
+	}
 
+
+	isColliding(p){
 		//when you collide with the ground you are grounded, otherwise you are not
 		if (this.position.y >= p.height / 2) {
 			this.grounded = true;
 		} else {
 			this.grounded = false;
 		}
-
-		//when you press up enable jumping and start adding to the jumptime
-		if (shouldJump) {
-			if (this.grounded == true) {
-				this.jumping = true;
-				this.jumpTime += 0.5;
-			}
-		}
-
-		//when you jump apply the force of 25, as soon as you go into the air reduce the force which is applied after jumptime is to high stop the adding forces
-		if (this.jumping == true) {
-			if (this.jumpTime <= 1) {
-				this.velocity.y = 25;
-				this.jumping = false;
-			}
-		} else if (this.velocity.y >= 0) {
-			this.velocity.y -= 1;
-		}
-
-		//after the jump reset the jumptime to zero (might not be necessary)
-		if (this.jumping == false) {
-			this.jumpTime = 0;
-		}
-
-		//when grounded reset the gravity to zero
-		if (this.grounded == true) {
-			this.gravity = 0;
-		} else {
-			this.gravity = this.mass * gravitationalConstant;
-		}
-
-		//add all the forces to the locations
-		let appliedVerticalForce = this.velocity.y + this.gravity
-		this.position.x += this.velocity.x;
-		this.position.y -= appliedVerticalForce;
 
 		//teleport back when player is in the ground
 		if (this.position.y > p.height / 2) {
