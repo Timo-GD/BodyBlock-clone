@@ -16,6 +16,7 @@ export class Player {
 		this.gravity = 0;
 		this.jumping = false;
 		this.jumpTime = 0;
+		this.isJumpBuffering = false;
 	}
 
 
@@ -28,10 +29,10 @@ export class Player {
 		let input = new Vector2(0, 0);
 		//keycodes: 68 = 'd', 39 = RIGHT ARROW, 65 = 'a', 37 = LEFT ARROW, 87 = 'w', 38 = UP ARROW, 32 = SPACE
 		if (p.keyIsDown(68) || p.keyIsDown(39)) {
-			input.x = 1;
+			input.x = 1.1;
 		}
 		if (p.keyIsDown(65) || p.keyIsDown(37)) {
-			input.x = -1;
+			input.x = -1.1;
 		}
 
 		if (p.keyIsDown(87) || p.keyIsDown(38) || p.keyIsDown(32)){
@@ -58,7 +59,7 @@ export class Player {
 		}
 
 		this.horizontalMovement(p, gravitationalConstant, input)
-		this.verticcalMovement(shouldJump, shouldFall)
+		this.verticcalMovement(p, shouldJump, shouldFall)
 		this.isColliding(p)
 
 		//when grounded reset the gravity to zero
@@ -76,19 +77,33 @@ export class Player {
 	}
 
 
-	verticcalMovement(shouldJump, shouldFall){
+	verticcalMovement(p, shouldJump, shouldFall){
 		//when you press up enable jumping and start adding to the jumptime
 		if (shouldJump) {
 			if (this.grounded == true) {
 				this.jumping = true;
 				this.jumpTime += 0.5;
+			} else {
+				this.isJumpBuffering = true;
 			}
 		}
+
+		/*if(this.isJumpBuffering){
+			if((p.height/2 - this.position.y >= 100)){
+				if(this.grounded == true){
+					this.jumpTime = true;
+					this.jumpTime += 0.5;
+					this.isJumpBuffering = false;
+				}
+			}
+		}
+		console.log(this.isJumpBuffering)
+
 		if(shouldFall){
 			if(this.grounded == false){
 				this.velocity.y = -5;
 			}
-		}
+		}*/
 
 		//when you jump apply the force of 25, as soon as you go into the air reduce the force which is applied after jumptime is to high stop the adding forces
 		if (this.jumping == true) {
@@ -108,11 +123,13 @@ export class Player {
 
 
 	horizontalMovement(p, gravitationalConstant, input){
-		if (input.magnitude() >= 1) {
+		//Bug with the input, that when you hold up whilst moving and then let go of the left or right arrow you continue to move forward, because the input magnitude is greater than 1 because jumping makes the magnitude also 1;
+		if (input.magnitude() >= 1.1) {
+			console.log("check")
 			//when you move whilst you were still going left you go right quicker to slow down the speed at which you were going left
 			//otherwise move right at a normal rate
 			//when you are in the air you also move slower
-			if (this.velocity.magnitude() >= 1) {
+			if (this.velocity.magnitude() >= 1.1) {
 				if (this.grounded) {
 					this.velocity.x += this.deceleration * input.x;
 				} else {
@@ -126,7 +143,7 @@ export class Player {
 				}
 			}
 
-			console.log(this.velocity)
+			//console.log(this.velocity)
 
 			//works the same as going right
 		} else {
