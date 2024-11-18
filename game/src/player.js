@@ -16,7 +16,8 @@ export class Player {
 		this.gravity = 0;
 		this.jumping = false;
 		this.jumpTime = 0;
-		this.isJumpBuffering = false;
+		//this.isJumpBuffering = false;
+		//this.bufferTimer = 0;
 	}
 
 
@@ -83,13 +84,17 @@ export class Player {
 			if (this.grounded == true) {
 				this.jumping = true;
 				this.jumpTime += 0.5;
-			} else {
-				this.isJumpBuffering = true;
-			}
+			} //else {
+				//this.isJumpBuffering = true;
+			//}
 		}
 
 		/*if(this.isJumpBuffering){
-			if((p.height/2 - this.position.y >= 100)){
+			if(p.height/2 - this.position.y <= 100){
+				if(this.velocity.y < 1){
+					this.bufferTimer = p.millis();
+
+				}
 				if(this.grounded == true){
 					this.jumpTime = true;
 					this.jumpTime += 0.5;
@@ -97,13 +102,15 @@ export class Player {
 				}
 			}
 		}
-		console.log(this.isJumpBuffering)
+		//console.log(this.isJumpBuffering);
+		console.log(this.bufferTimer);
+		//console.log(p.height/2 - this.position.y)*/
 
 		if(shouldFall){
 			if(this.grounded == false){
 				this.velocity.y = -5;
 			}
-		}*/
+		}
 
 		//when you jump apply the force of 25, as soon as you go into the air reduce the force which is applied after jumptime is to high stop the adding forces
 		if (this.jumping == true) {
@@ -125,7 +132,6 @@ export class Player {
 	horizontalMovement(p, gravitationalConstant, input){
 		//Bug with the input, that when you hold up whilst moving and then let go of the left or right arrow you continue to move forward, because the input magnitude is greater than 1 because jumping makes the magnitude also 1;
 		if (input.magnitude() >= 1.1) {
-			console.log("check")
 			//when you move whilst you were still going left you go right quicker to slow down the speed at which you were going left
 			//otherwise move right at a normal rate
 			//when you are in the air you also move slower
