@@ -1,4 +1,5 @@
-import { TilesetManager, parseTileMap, renderTileMap } from './level editor/tileMapParser.js';
+import { TilesetManager } from './level editor/tilesetManager.js';
+import { parseTileMap, renderTileMap } from './level editor/tileMapParser.js';
 
 export default function sketch(p)
 {
@@ -32,6 +33,6 @@ export default function sketch(p)
     p.draw = () =>
     {
         p.background('#546e7a');
-        renderTileMap(p, tileMap, tilesetManager);
+        const collidableTiles = renderTileMap(p, tileMap, tilesetManager);
     };
 }

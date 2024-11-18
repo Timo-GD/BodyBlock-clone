@@ -1,51 +1,5 @@
-export class TilesetManager
-{
-    constructor(tilesetImage, tileSize, scaleFactor)
-    {
-        this.tilesetImage = tilesetImage;
-        this.tileSize = tileSize;
-        this.scaleFactor = scaleFactor;
-        this.displayTileSize = tileSize * scaleFactor;
-        this.tiles = [];
-        this.sliceTileset();
-    }
-
-    sliceTileset()
-    {
-        const tilesAcross = Math.floor(this.tilesetImage.width / this.tileSize);
-        const tilesDown = Math.floor(this.tilesetImage.height / this.tileSize);
-
-        let tileIndex = 1;
-
-        for (let y = 0; y < tilesDown; y++)
-        {
-            for (let x = 0; x < tilesAcross; x++)
-            {
-                const tileGraphic = this.tilesetImage.get
-                (
-                    x * this.tileSize,
-                    y * this.tileSize,
-                    this.tileSize,
-                    this.tileSize
-                );
-
-                tileGraphic.resize(this.displayTileSize, this.displayTileSize);
-                this.tiles[tileIndex] = tileGraphic;
-                tileIndex++;
-            }
-        }
-    }
-
-    getTile(index)
-    {
-        return this.tiles[index];
-    }
-
-    getDisplaySize()
-    {
-        return this.displayTileSize;
-    }
-}
+import { Tile } from "./tile.js";
+import { Vector2 } from "../framework/vector2.js";
 
 export function parseTileMap(mapData)
 {
@@ -72,6 +26,8 @@ export function renderTileMap(p, tileMap, tilesetManager)
 {
     const tileSize = tilesetManager.getDisplaySize();
 
+    const collidableTiles = [];
+
     for (let y = 0; y < tileMap.length; y++)
     {
         for (let x = 0; x < tileMap[y].length; x++)
@@ -82,12 +38,31 @@ export function renderTileMap(p, tileMap, tilesetManager)
 
             if (tileIndex !== 0)
             {
-                const tile = tilesetManager.getTile(tileIndex);
-                if (tile)
+                const tileImage = tilesetManager.getTile(tileIndex);
+
+                if (tileImage)
                 {
-                    p.image(tile, tileX, tileY);
+                    const isSolid = tilesetManager.solidTiles.includes(tileIndex);
+
+                    const tile = new Tile
+                    (
+                        tileIndex,
+                        tileImage,
+                        tileSize,
+                        new Vector2(tileX, tileY),
+                        isSolid
+                    );
+
+                    tile.render(p);
+
+                    if (tile.isSolid)
+                    {
+                        collidableTiles.push(tile);
+                    }
                 }
             }
         }
     }
+
+    return collidableTiles;
 }
