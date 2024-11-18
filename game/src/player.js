@@ -26,15 +26,15 @@ export class Player {
 
 	input(p) {
 		let input = new Vector2(0, 0);
-		//keycodes: 68 = 'd', 65 = 'a', 87 = 'w', 38 = UP ARROW
-		if (p.keyIsDown(68)) {
+		//keycodes: 68 = 'd', 39 = RIGHT ARROW, 65 = 'a', 37 = LEFT ARROW, 87 = 'w', 38 = UP ARROW, 32 = SPACE
+		if (p.keyIsDown(68) || p.keyIsDown(39)) {
 			input.x = 1;
 		}
-		if (p.keyIsDown(65)) {
+		if (p.keyIsDown(65) || p.keyIsDown(37)) {
 			input.x = -1;
 		}
 
-		if (p.keyIsDown(87) || p.keyIsDown(38)){
+		if (p.keyIsDown(87) || p.keyIsDown(38) || p.keyIsDown(32)){
 			input.y = 1;
 		}
 		
