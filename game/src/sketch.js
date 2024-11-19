@@ -16,7 +16,7 @@ export default function sketch(p)
     const ORIGINAL_TILE_SIZE = 16;
     const SCALE_FACTOR = 1.5;
     const DISPLAY_TILE_SIZE = ORIGINAL_TILE_SIZE * SCALE_FACTOR;
-    
+
     p.preload = () =>
     {
         tileset = p.loadImage('assets/images/BasicTileset.png');
@@ -29,7 +29,7 @@ export default function sketch(p)
         const canvasHeight = mapData.height * DISPLAY_TILE_SIZE;
         p.createCanvas(canvasWidth, canvasHeight);
         
-        player = new Player(new Vector2(200, 200), new Vector2(50, 50));
+        player = new Player(new Vector2(200, 200), new Vector2(DISPLAY_TILE_SIZE, DISPLAY_TILE_SIZE));
 
         tilesetManager = new TilesetManager(tileset, ORIGINAL_TILE_SIZE, SCALE_FACTOR);
         tileMap = parseTileMap(mapData);
@@ -44,6 +44,6 @@ export default function sketch(p)
         const collidableTiles = renderTileMap(p, tileMap, tilesetManager);
 
         player.create(p);
-        player.movement(p, gravitationalConstant);
+        player.movement(p, gravitationalConstant, collidableTiles);
     };
 }
