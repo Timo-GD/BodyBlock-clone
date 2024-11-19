@@ -195,11 +195,11 @@ export class Player {
 
 	isColliding(p, collidableTiles){
 
-		let predictedPosition = new Vector2(this.position.x + this.velocity.x, this.position.y - this.velocity.y);
+		let predictedPosition = new Vector2(this.position.x + this.velocity.x, this.position.y - this.velocity.y - 10);
 
 		let colliderSize = this.objectSize;
 		let colliderPosition = predictedPosition;
-
+		let isGrounded = false;
 		//console.log(this.position.subtract(predictedPosition));
 
 		let collider = new Collider(colliderPosition, colliderSize);
@@ -214,9 +214,20 @@ export class Player {
 			if (tile.collider.checkCollision(tile.collider, collider))
 			{
 				console.log("Collision");
-				this.position.y -= 10;
+				if(collider.position.y + collider.size.y >= tile.position.y){
+					this.position.y = tile.position.y - this.objectSize.y + 10;
+					isGrounded = true;
+				}
+				if(collider.position.x + collider.size.x >= tile.position.x){
+					this.position.x = tile.position.x - this.objectSize.y;
+				}
 				// this.position.x -= predictedPosition.x
 			}
+		}
+		if(isGrounded){
+			this.grounded = true;
+		} else {
+			this.grounded = false;
 		}
 	}
 }
