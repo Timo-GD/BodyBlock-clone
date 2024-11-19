@@ -195,15 +195,17 @@ export class Player {
 
 	isColliding(p, collidableTiles){
 
-		let colliderSize = new Vector2(this.objectSize.x, this.objectSize.y + 10)
-		let colliderPos = new Vector2(this.position.x, this.position.y + this.objectSize.y - colliderSize.y + 10);
-		let collider = new Collider(colliderPos, colliderSize);
-		let predictedPosition = new Vector2(this.position.x + this.velocity.x, this.position.y + this.velocity.y);
+		let predictedPosition = new Vector2(this.position.x + this.velocity.x, this.position.y - this.velocity.y);
 
-		p.fill(0, 255, 0, 25);
-		p.rect(colliderPos.x, colliderPos.y, colliderSize.x, colliderSize.y)
+		let colliderSize = this.objectSize;
+		let colliderPosition = predictedPosition;
 
-		let hasGroundCollision = false;
+		//console.log(this.position.subtract(predictedPosition));
+
+		let collider = new Collider(colliderPosition, colliderSize);
+
+		p.fill(0,255,0,25);
+		p.rect(collider.position.x, collider.position.y, collider.size.x, collider.size.y);
 
 		for (let i = 0; i < collidableTiles.length; i++)
 		{
@@ -212,26 +214,9 @@ export class Player {
 			if (tile.collider.checkCollision(tile.collider, collider))
 			{
 				console.log("Collision");
-
-				if (colliderPos.y + colliderSize.y > tile.position.y)
-				{
-					this.position.y = tile.position.y - this.objectSize.y - 10;
-					hasGroundCollision = true;
-				}
-
-				if(this.position.x + this.objectSize.x > tile.position.x){
-					if(!hasGroundCollision){
-					this.position.x = tile.position.x + this.objectSize.x;
-					}
-				}
-
-				if(this.position.x < tile.position.x + tile.displaySize.x){
-					console.log("zeur 2")
-					//this.position.x = tile.position.x - tile.displaySize.x - this.objectSize.x;
-				}
+				this.position.y -= 10;
+				// this.position.x -= predictedPosition.x
 			}
 		}
-
-		this.grounded = hasGroundCollision;
 	}
 }
