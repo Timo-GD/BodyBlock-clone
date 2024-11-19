@@ -195,7 +195,7 @@ export class Player {
 
 	isColliding(p, collidableTiles){
 
-		let predictedPosition = new Vector2(this.position.x + this.velocity.x, this.position.y - this.velocity.y - 10);
+		let predictedPosition = new Vector2(this.position.x + this.velocity.x, this.position.y - (this.velocity.y + this.gravity));
 
 		let colliderSize = this.objectSize;
 		let colliderPosition = predictedPosition;
@@ -206,7 +206,9 @@ export class Player {
 
 		p.fill(0,255,0,25);
 		p.rect(collider.position.x, collider.position.y, collider.size.x, collider.size.y);
-
+		console.log(predictedPosition.y - this.position.y)
+		console.log(this.position.y)
+		//console.log(this.position.y - (predictedPosition.y - this.position.y))
 		for (let i = 0; i < collidableTiles.length; i++)
 		{
 			let tile = collidableTiles[i];
@@ -215,11 +217,20 @@ export class Player {
 			{
 				console.log("Collision");
 				if(collider.position.y + collider.size.y >= tile.position.y){
-					this.position.y = tile.position.y - this.objectSize.y + 10;
+					
+					this.position.y = this.position.y - (predictedPosition.y - this.position.y);
+					console.log(this.position.y)
+
+					//p.noLoop()
 					isGrounded = true;
+					
+					
 				}
 				if(collider.position.x + collider.size.x >= tile.position.x){
-					this.position.x = tile.position.x - this.objectSize.y;
+					this.position.x = tile.position.x - this.objectSize.x;
+				}
+				if(collider.position.x <= tile.position.x + tile.displaySize.x){
+					this.position.x = tile.position.x + tile.displaySize.x;
 				}
 				// this.position.x -= predictedPosition.x
 			}
