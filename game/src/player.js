@@ -17,7 +17,9 @@ export class Player {
 		this.jumping = false;
 		this.jumpTime = 0;
 		//this.isJumpBuffering = false;
-		//this.bufferTimer = 0;
+		this.jumpBufferTime = .2;
+		this.jumpBufferTimer = 0;
+		this.hasJumpBuffer = false;
 	}
 
 
@@ -84,9 +86,30 @@ export class Player {
 			if (this.grounded == true) {
 				this.jumping = true;
 				this.jumpTime += 0.5;
-			} //else {
-				//this.isJumpBuffering = true;
-			//}
+				this.hasJumpBuffer = false;
+				this.jumpBufferTimer = 0;
+			} else {
+				this.hasJumpBuffer = true;
+				this.jumpBufferTimer = this.jumpBufferTime;
+			}
+		}
+
+		if(shouldJump || this.hasJumpBuffer){
+			if(this.grounded == true){
+				this.jumping = true;
+				this.jumpTime += 0.5
+				this.hasJumpBuffer = false;
+				this.jumpBufferTimer = 0;
+
+			}
+		}
+
+		if (this.jumpBufferTimer > 0){
+			this.jumpBufferTimer -= p.deltaTime / 1000;
+		} else {
+			this.hasJumpBuffer = false;
+			this.jumpBufferTimer = 0;
+
 		}
 
 		/*if(this.isJumpBuffering){
@@ -101,10 +124,10 @@ export class Player {
 					this.isJumpBuffering = false;
 				}
 			}
-		}
+		}*/
 		//console.log(this.isJumpBuffering);
-		console.log(this.bufferTimer);
-		//console.log(p.height/2 - this.position.y)*/
+		console.log(this.jumpBufferTimer);
+		//console.log(p.height/2 - this.position.y)
 
 		if(shouldFall){
 			if(this.grounded == false){
