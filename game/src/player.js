@@ -195,11 +195,10 @@ export class Player {
 
 	isColliding(p, collidableTiles){
 
-		let predictedPosition = new Vector2(this.position.x + this.velocity.x, this.position.y - (this.velocity.y + this.gravity));
+		/*let predictedPosition = new Vector2(this.position.x + this.velocity.x, this.position.y - (this.velocity.y + this.gravity));
 
 		let colliderSize = this.objectSize;
 		let colliderPosition = predictedPosition;
-		let isGrounded = false;
 		//console.log(this.position.subtract(predictedPosition));
 
 		let collider = new Collider(colliderPosition, colliderSize);
@@ -208,15 +207,32 @@ export class Player {
 		p.rect(collider.position.x, collider.position.y, collider.size.x, collider.size.y);
 		console.log(predictedPosition.y - this.position.y)
 		console.log(this.position.y)
-		//console.log(this.position.y - (predictedPosition.y - this.position.y))
+		//console.log(this.position.y - (predictedPosition.y - this.position.y))*/
+		let isGrounded = false;
+		let groundColliderPosition = new Vector2(this.position.x, this.position.y + this.objectSize.y - 10);
+		let groundColliderSize = new Vector2(this.objectSize.x, 10);
+		let groundCollider = new Collider(groundColliderPosition, groundColliderSize);
+		let wallColliderPosition = new Vector2(this.position.x, this.position.y);
+		let wallColliderSize = new Vector2(this.objectSize.x, this.objectSize.y - 10);
+		let wallCollider = new Collider(wallColliderPosition, wallColliderSize);
+		p.fill(0,255,0,90);
+		p.rect(groundCollider.position.x, groundCollider.position.y, groundCollider.size.x, groundCollider.size.y);
+		p.fill(255,0,0,100);
+		p.rect(wallCollider.position.x, wallCollider.position.y, wallCollider.size.x, wallCollider.size.y);
+		console.log(this.position.x)
 		for (let i = 0; i < collidableTiles.length; i++)
 		{
 			let tile = collidableTiles[i];
 
-			if (tile.collider.checkCollision(tile.collider, collider))
+			if (tile.collider.checkCollision(tile.collider, groundCollider))
 			{
 				console.log("Collision");
-				if(collider.position.y + collider.size.y >= tile.position.y){
+				if(groundCollider.position.y + groundCollider.size.y >= tile.position.y){
+					this.position.y = tile.position.y - this.objectSize.y;
+					isGrounded = true;
+				}
+				
+				/*if(collider.position.y + collider.size.y >= tile.position.y){
 					
 					this.position.y = this.position.y - (predictedPosition.y - this.position.y);
 					console.log(this.position.y)
@@ -232,7 +248,18 @@ export class Player {
 				if(collider.position.x <= tile.position.x + tile.displaySize.x){
 					this.position.x = tile.position.x + tile.displaySize.x;
 				}
-				// this.position.x -= predictedPosition.x
+				// this.position.x -= predictedPosition.x*/
+			}
+			if(tile.collider.checkCollision(tile.collider, wallCollider)){
+				
+				if(wallCollider.position.x + wallCollider.size.x >= tile.position.x){
+					this.position.x = tile.position.x - this.objectSize.x;
+				}
+				if(wallCollider.position.x <= tile.position.x + this.objectSize.x/2){
+					console.log("check")
+					this.position.x = tile.position.x + this.objectSize.x/2;
+				}
+				
 			}
 		}
 		if(isGrounded){
