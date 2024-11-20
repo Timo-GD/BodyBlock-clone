@@ -12,9 +12,7 @@ export class Collider
     updateBounds()
     {
         this.aMin = new Vector2(this.position.x, this.position.y);
-        this.aMax = new Vector2(this.position.x + this.size.x, this.position.y);
-        this.bMin = new Vector2(this.position.x, this.position.y + this.size.y);
-        this.bMax = new Vector2(this.position.x + this.size.x, this.position.y + this.size.y);
+        this.aMax = new Vector2(this.position.x + this.size.x, this.position.y + this.size.y);
     }
 
     checkCollision(a, b)
@@ -22,10 +20,22 @@ export class Collider
         a.updateBounds();
         b.updateBounds();
 
-        if (a.aMax.x < b.aMin.x || a.aMin.x > b.aMax.x)
-            return false;
-        if (a.aMax.y < b.aMin.y || a.aMin.y > b.bMax.y)
-            return false;
-        return true;
+        if (
+            a.aMax.x > b.aMin.x &&
+            a.aMin.x < b.aMax.x &&
+            a.aMax.y > b.aMin.y &&
+            a.aMin.y < b.aMax.y
+        )
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    draw(p)
+    {
+        p.fill(0, 255, 0, 25);
+        p.rect(this.position.x, this.position.y, this.size.x, this.size.y);
     }
 }

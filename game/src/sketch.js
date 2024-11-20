@@ -28,8 +28,8 @@ export default function sketch(p)
         const canvasWidth = mapData.width * DISPLAY_TILE_SIZE;
         const canvasHeight = mapData.height * DISPLAY_TILE_SIZE;
         p.createCanvas(canvasWidth, canvasHeight);
-        
-        player = new Player(new Vector2(200, 200), new Vector2(DISPLAY_TILE_SIZE * 2, DISPLAY_TILE_SIZE * 2));
+
+        player = new Player(new Vector2(canvasWidth/2, canvasHeight/2), new Vector2(DISPLAY_TILE_SIZE * 2, DISPLAY_TILE_SIZE * 2));
 
         tilesetManager = new TilesetManager(tileset, ORIGINAL_TILE_SIZE, SCALE_FACTOR);
         tileMap = parseTileMap(mapData);

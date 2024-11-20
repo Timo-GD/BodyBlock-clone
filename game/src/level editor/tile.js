@@ -16,5 +16,10 @@ export class Tile
     render(p)
     {
         p.image(this.tileImage, this.position.x, this.position.y);
+
+        if (this.isSolid)
+        {
+            this.collider.draw(p);
+        }
     }
 }
