@@ -255,9 +255,9 @@ export class Player {
 				
 				if(wallCollider.position.x + wallCollider.size.x >= tile.position.x && this.velocity.x > 0){// && !(wallCollider.position.x <= tile.position.x + this.objectSize.x/2)){
 					this.position.x = tile.position.x - this.objectSize.x - this.velocity.x;
-				} else if(wallCollider.position.x <= tile.position.x + this.objectSize.x/2 && this.velocity.x < 0){// && !(wallCollider.position.x + wallCollider.size.x >= tile.position.x)){
+				} else if(wallCollider.position.x <= tile.position.x + tile.displaySize && this.velocity.x < 0){// && !(wallCollider.position.x + wallCollider.size.x >= tile.position.x)){
 					console.log("check")
-					this.position.x = tile.position.x + this.objectSize.x/2 - this.velocity.x;
+					this.position.x = tile.position.x + tile.displaySize - this.velocity.x;
 				}
 				
 			}
