@@ -212,13 +212,18 @@ export class Player {
 		let groundColliderPosition = new Vector2(this.position.x + 5, this.position.y + this.objectSize.y - 10);
 		let groundColliderSize = new Vector2(this.objectSize.x - 10, 10);
 		let groundCollider = new Collider(groundColliderPosition, groundColliderSize);
-		let wallColliderPosition = new Vector2(this.position.x, this.position.y);
-		let wallColliderSize = new Vector2(this.objectSize.x, this.objectSize.y - 10);
-		let wallCollider = new Collider(wallColliderPosition, wallColliderSize);
+		let leftWallColliderPosition = new Vector2(this.position.x, this.position.y);
+		let leftWallColliderSize = new Vector2(this.objectSize.x/2, this.objectSize.y - 10);
+		let leftWallCollider = new Collider(leftWallColliderPosition, leftWallColliderSize);
+		let rightWallColliderPosition = new Vector2(this.position.x + this.objectSize.x/2, this.position.y);
+		let rightWallColliderSize = new Vector2(this.objectSize.x/2, this.objectSize.y - 10);
+		let rightWallCollider = new Collider(rightWallColliderPosition, rightWallColliderSize);
 		p.fill(0,255,0,90);
 		p.rect(groundCollider.position.x, groundCollider.position.y, groundCollider.size.x, groundCollider.size.y);
 		p.fill(255,0,0,100);
-		p.rect(wallCollider.position.x, wallCollider.position.y, wallCollider.size.x, wallCollider.size.y);
+		p.rect(leftWallCollider.position.x, leftWallCollider.position.y, leftWallCollider.size.x, leftWallCollider.size.y);
+		p.fill(0,0,255,100)
+		p.rect(rightWallCollider.position.x, rightWallCollider.position.y, rightWallCollider.size.x, rightWallCollider.size.y)
 		//console.log(this.position.x)
 		for (let i = 0; i < collidableTiles.length; i++)
 		{
@@ -250,12 +255,12 @@ export class Player {
 				}
 				// this.position.x -= predictedPosition.x*/
 			}
-			if(tile.collider.checkCollision(tile.collider, wallCollider)){
+			if(tile.collider.checkCollision(tile.collider, rightWallCollider, leftWallCollider)){
 				console.log("collsion")
 				
-				if(wallCollider.position.x + wallCollider.size.x >= tile.position.x && this.velocity.x > 0){// && !(wallCollider.position.x <= tile.position.x + this.objectSize.x/2)){
+				if(rightWallCollider.position.x + rightWallCollider.size.x >= tile.position.x && this.velocity.x > 0){// && !(wallCollider.position.x <= tile.position.x + this.objectSize.x/2)){
 					this.position.x = tile.position.x - this.objectSize.x - this.velocity.x;
-				} else if(wallCollider.position.x <= tile.position.x + tile.displaySize && this.velocity.x < 0){// && !(wallCollider.position.x + wallCollider.size.x >= tile.position.x)){
+				} else if(leftWallCollider.position.x <= tile.position.x + tile.displaySize && this.velocity.x < 0){// && !(wallCollider.position.x + wallCollider.size.x >= tile.position.x)){
 					console.log("check")
 					this.position.x = tile.position.x + tile.displaySize - this.velocity.x;
 				}
