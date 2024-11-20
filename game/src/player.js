@@ -242,9 +242,9 @@ export class Player
 		this.grounded = false;
 
 		let newPlayerPosition = this.position.add(new Vector2(this.velocity.x, -this.velocity.y));
-		let newPlayerCollider = new Collider(new Vector2(newPlayerPosition.x + 5, newPlayerPosition.y), new Vector2(this.objectSize.x - 10, this.objectSize.y));
 
-		let newPlayerWallCollider = new Collider(new Vector2(newPlayerPosition.x, newPlayerPosition.y + this.objectSize.y/4), new Vector2(this.objectSize.x, this.objectSize.y/2));
+		let newPlayerCollider = new Collider(new Vector2(newPlayerPosition.x + 5, newPlayerPosition.y), new Vector2(this.objectSize.x - 10, this.objectSize.y));
+		let newPlayerWallCollider = new Collider(new Vector2(newPlayerPosition.x, newPlayerPosition.y + 5), new Vector2(this.objectSize.x, this.objectSize.y -10));
 
 		newPlayerCollider.draw(p);
 		newPlayerWallCollider.draw(p);
@@ -255,7 +255,6 @@ export class Player
 
 			if (newPlayerCollider.checkCollision(newPlayerCollider, tile.collider))
 			{
-				// vert
 				if (this.velocity.y < 0)
 				{
 					this.position.y = tile.position.y - this.objectSize.y;
@@ -263,33 +262,23 @@ export class Player
 					this.grounded = true;
 
 					tile.collider.draw(p);
-
-					console.log("colliding downwards");
 				}
 				else if (this.velocity.y > 0)
 				{
-					this.position.y = tile.position.y + tile.displaySize;
-					this.velocity.y = this.velocity.y * 0.9;
+					this.position.y = tile.position.y + tile.displaySize + this.velocity.y;
 
 					tile.collider.draw(p);
-
-
-					console.log("colliding upwards");
 				}
 			}
 
 			if (newPlayerWallCollider.checkCollision(newPlayerWallCollider, tile.collider))
 			{
-				// hor
 				if (this.velocity.x > 0)
 				{
 					this.position.x = tile.position.x - this.objectSize.x;
 					this.velocity.x = 0;
 
 					tile.collider.draw(p);
-
-
-					console.log("colliding right");
 				}
 				else if (this.velocity.x < 0)
 				{
@@ -297,9 +286,6 @@ export class Player
 					this.velocity.x = 0;
 
 					tile.collider.draw(p);
-
-					console.log("colliding left");
-
 				}
 			}
 		}
