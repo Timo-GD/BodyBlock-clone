@@ -20,7 +20,7 @@ export class Player
 		this.jumping = false;
 		this.jumpTime = 0;
 		//this.isJumpBuffering = false;
-		this.jumpBufferTime = .2;
+		this.jumpBufferTime = .05;
 		this.jumpBufferTimer = 0;
 		this.hasJumpBuffer = false;
 
@@ -61,7 +61,7 @@ export class Player
 		return input;
 	}
 
-	movement(p, gravitationalConstant, collidableTiles)
+	movement(p, gravitationalConstant, collidableTiles, canvasWidth)
 	{
 
 		let input = this.input(p);
@@ -69,26 +69,14 @@ export class Player
 		let shouldFall = input.y == -1;
 
 		//the velocity can not pass the maximum or minimum velocity.
-		if (this.velocity.x >= this.maxVelocity)
-		{
-			this.velocity.x = this.maxVelocity;
-		} else if (this.velocity.x <= this.minVelocity)
-		{
-			this.velocity.x = this.minVelocity;
-		}
+		this.velocity.x = Math.max(this.minVelocity, Math.min(this.maxVelocity, this.velocity.x));
 
 		this.horizontalMovement(p, gravitationalConstant, input)
 		this.verticcalMovement(p, shouldJump, shouldFall)
-		this.isColliding(p, collidableTiles)
+		this.isColliding(p, collidableTiles, canvasWidth)
 
 		//when grounded reset the gravity to zero
-		if (this.grounded == true)
-		{
-			this.gravity = 0;
-		} else
-		{
-			this.gravity = this.mass * gravitationalConstant;
-		}
+		this.gravity = this.grounded ? 0 : this.mass * gravitationalConstant;
 
 		//add all the forces to the locations
 		this.velocity.y = this.appliedVerticalForce + this.gravity
@@ -237,14 +225,23 @@ export class Player
 	}
 
 
-	isColliding(p, collidableTiles)
+	isColliding(p, collidableTiles, canvasWidth)
 	{
 		this.grounded = false;
 
 		let newPlayerPosition = this.position.add(new Vector2(this.velocity.x, -this.velocity.y));
 
-		let newPlayerCollider = new Collider(new Vector2(newPlayerPosition.x + 5, newPlayerPosition.y), new Vector2(this.objectSize.x - 10, this.objectSize.y));
-		let newPlayerWallCollider = new Collider(new Vector2(newPlayerPosition.x, newPlayerPosition.y + 5), new Vector2(this.objectSize.x, this.objectSize.y -10));
+		let newPlayerCollider = new Collider
+		(
+			new Vector2(newPlayerPosition.x + 5, newPlayerPosition.y),
+			new Vector2(this.objectSize.x - 10, this.objectSize.y)
+		);
+
+		let newPlayerWallCollider = new Collider
+		(
+			new Vector2(newPlayerPosition.x, newPlayerPosition.y + 5),
+			new Vector2(this.objectSize.x, this.objectSize.y -10)
+		);
 
 		newPlayerCollider.draw(p);
 		newPlayerWallCollider.draw(p);
@@ -288,6 +285,17 @@ export class Player
 					tile.collider.draw(p);
 				}
 			}
+		}
+
+		if (this.position.x < 0)
+		{
+			this.position.x = 0;
+			this.velocity.x = 0;
+		}
+		else if (this.position.x + this.objectSize.x > canvasWidth)
+		{
+			this.position.x = canvasWidth - this.objectSize.x;
+			this.velocity.x = 0;
 		}
 	}
 }
