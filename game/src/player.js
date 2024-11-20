@@ -209,8 +209,8 @@ export class Player {
 		console.log(this.position.y)
 		//console.log(this.position.y - (predictedPosition.y - this.position.y))*/
 		let isGrounded = false;
-		let groundColliderPosition = new Vector2(this.position.x, this.position.y + this.objectSize.y - 10);
-		let groundColliderSize = new Vector2(this.objectSize.x, 10);
+		let groundColliderPosition = new Vector2(this.position.x + 5, this.position.y + this.objectSize.y - 10);
+		let groundColliderSize = new Vector2(this.objectSize.x - 10, 10);
 		let groundCollider = new Collider(groundColliderPosition, groundColliderSize);
 		let wallColliderPosition = new Vector2(this.position.x, this.position.y);
 		let wallColliderSize = new Vector2(this.objectSize.x, this.objectSize.y - 10);
@@ -219,14 +219,14 @@ export class Player {
 		p.rect(groundCollider.position.x, groundCollider.position.y, groundCollider.size.x, groundCollider.size.y);
 		p.fill(255,0,0,100);
 		p.rect(wallCollider.position.x, wallCollider.position.y, wallCollider.size.x, wallCollider.size.y);
-		console.log(this.position.x)
+		//console.log(this.position.x)
 		for (let i = 0; i < collidableTiles.length; i++)
 		{
 			let tile = collidableTiles[i];
 
 			if (tile.collider.checkCollision(tile.collider, groundCollider))
 			{
-				console.log("Collision");
+				//console.log("Collision");
 				if(groundCollider.position.y + groundCollider.size.y >= tile.position.y){
 					this.position.y = tile.position.y - this.objectSize.y;
 					isGrounded = true;
@@ -251,13 +251,13 @@ export class Player {
 				// this.position.x -= predictedPosition.x*/
 			}
 			if(tile.collider.checkCollision(tile.collider, wallCollider)){
+				console.log("collsion")
 				
-				if(wallCollider.position.x + wallCollider.size.x >= tile.position.x){
-					this.position.x = tile.position.x - this.objectSize.x;
-				}
-				if(wallCollider.position.x <= tile.position.x + this.objectSize.x/2){
+				if(wallCollider.position.x + wallCollider.size.x >= tile.position.x && this.velocity.x > 0){// && !(wallCollider.position.x <= tile.position.x + this.objectSize.x/2)){
+					this.position.x = tile.position.x - this.objectSize.x - this.velocity.x;
+				} else if(wallCollider.position.x <= tile.position.x + this.objectSize.x/2 && this.velocity.x < 0){// && !(wallCollider.position.x + wallCollider.size.x >= tile.position.x)){
 					console.log("check")
-					this.position.x = tile.position.x + this.objectSize.x/2;
+					this.position.x = tile.position.x + this.objectSize.x/2 - this.velocity.x;
 				}
 				
 			}
