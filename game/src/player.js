@@ -260,9 +260,13 @@ export class Player {
 				
 				if(rightWallCollider.position.x + rightWallCollider.size.x >= tile.position.x && this.velocity.x > 0){// && !(wallCollider.position.x <= tile.position.x + this.objectSize.x/2)){
 					this.position.x = tile.position.x - this.objectSize.x - this.velocity.x;
+					this.velocity.x = 0;
+
+					console.log("collision")
 				} else if(leftWallCollider.position.x <= tile.position.x + tile.displaySize && this.velocity.x < 0){// && !(wallCollider.position.x + wallCollider.size.x >= tile.position.x)){
-					console.log("check")
+					//console.log("check")
 					this.position.x = tile.position.x + tile.displaySize - this.velocity.x;
+					this.velocity.x = 0;
 				}
 				
 			}
