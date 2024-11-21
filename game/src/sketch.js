@@ -7,6 +7,7 @@ export default function sketch(p)
 {
     let img;
     let player;
+    let playerImage;
     let gravitationalConstant = -9.81;
     let tileset;
     let tilesetManager;
@@ -21,6 +22,7 @@ export default function sketch(p)
     {
         tileset = p.loadImage('assets/images/BasicTileset.png');
         mapData = p.loadJSON('assets/levels/TestLevel.json');
+        playerImage = p.loadImage('assets/images/player.png');
     };
 
     p.setup = () =>
@@ -43,6 +45,6 @@ export default function sketch(p)
 
         const collidableTiles = renderTileMap(p, tileMap, tilesetManager);
 
-        player.update(p, gravitationalConstant, collidableTiles);
+        player.update(p, gravitationalConstant, collidableTiles, playerImage);
     };
 }

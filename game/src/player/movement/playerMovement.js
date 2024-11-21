@@ -78,7 +78,7 @@ export class PlayerMovement
 		this.position.x += this.velocity.x;
 		this.position.y -= this.velocity.y;
 
-		return this.position;
+		return this.velocity.x;
 	}
 
 
