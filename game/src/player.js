@@ -71,9 +71,9 @@ export class Player
 		//the velocity can not pass the maximum or minimum velocity.
 		this.velocity.x = Math.max(this.minVelocity, Math.min(this.maxVelocity, this.velocity.x));
 
+		this.checkCollisions(p, collidableTiles, canvasWidth)
 		this.horizontalMovement(p, gravitationalConstant, input)
 		this.verticcalMovement(p, shouldJump, shouldFall)
-		this.isColliding(p, collidableTiles, canvasWidth)
 
 		//when grounded reset the gravity to zero
 		this.gravity = this.grounded ? 0 : this.mass * gravitationalConstant;
@@ -178,7 +178,7 @@ export class Player
 		if (input.magnitude() >= 1.1)
 		{
 			//when you move whilst you were still going left you go right quicker to slow down the speed at which you were going left
-			//otherwise move right at a normal rate
+			//tile.colliderwise move right at a normal rate
 			//when you are in the air you also move slower
 			if (this.velocity.magnitude() >= 1.1)
 			{
@@ -225,67 +225,13 @@ export class Player
 	}
 
 
-	isColliding(p, collidableTiles, canvasWidth)
+	checkCollisions(p, collidableTiles, canvasWidth)
 	{
 		this.grounded = false;
 
-		let newPlayerPosition = this.position.add(new Vector2(this.velocity.x, -this.velocity.y));
-
-		let newPlayerCollider = new Collider
-		(
-			new Vector2(newPlayerPosition.x + 5, newPlayerPosition.y),
-			new Vector2(this.objectSize.x - 10, this.objectSize.y)
-		);
-
-		let newPlayerWallCollider = new Collider
-		(
-			new Vector2(newPlayerPosition.x, newPlayerPosition.y + 5),
-			new Vector2(this.objectSize.x, this.objectSize.y -10)
-		);
-
-		newPlayerCollider.draw(p);
-		newPlayerWallCollider.draw(p);
-
+		// TODO: Only check for collisions with tiles that are close to the player.
 		for (let i = 0; i < collidableTiles.length; i++)
-		{
-			let tile = collidableTiles[i];
-
-			if (newPlayerCollider.checkCollision(newPlayerCollider, tile.collider))
-			{
-				if (this.velocity.y < 0)
-				{
-					this.position.y = tile.position.y - this.objectSize.y;
-					this.velocity.y = 0;
-					this.grounded = true;
-
-					tile.collider.draw(p);
-				}
-				else if (this.velocity.y > 0)
-				{
-					this.position.y = tile.position.y + tile.displaySize + this.velocity.y;
-
-					tile.collider.draw(p);
-				}
-			}
-
-			if (newPlayerWallCollider.checkCollision(newPlayerWallCollider, tile.collider))
-			{
-				if (this.velocity.x > 0)
-				{
-					this.position.x = tile.position.x - this.objectSize.x;
-					this.velocity.x = 0;
-
-					tile.collider.draw(p);
-				}
-				else if (this.velocity.x < 0)
-				{
-					this.position.x = tile.position.x + tile.displaySize;
-					this.velocity.x = 0;
-
-					tile.collider.draw(p);
-				}
-			}
-		}
+			this.handleTileCollision(p, collidableTiles[i]);
 
 		if (this.position.x < 0)
 		{
@@ -295,6 +241,44 @@ export class Player
 		else if (this.position.x + this.objectSize.x > canvasWidth)
 		{
 			this.position.x = canvasWidth - this.objectSize.x;
+			this.velocity.x = 0;
+		}
+	}
+
+	handleTileCollision(p, tile)
+	{
+		let oldPlayer = new Collider
+		(
+			new Vector2(this.collider.position.x - this.velocity.x, this.collider.position.y + this.velocity.y),
+			this.collider.size
+		)
+
+		if (!tile.collider.checkCollision(tile.collider, this.collider))
+			return;
+
+		tile.collider.draw(p);
+
+		const offset = .1;
+
+		if (oldPlayer.b <= tile.collider.t && this.collider.b > tile.collider.t)
+		{
+			this.position.y = tile.collider.t - this.objectSize.y - offset;
+			this.velocity.y = 0;
+			this.grounded = true;
+		}
+		else if (oldPlayer.t >= tile.collider.b && this.collider.t < tile.collider.b)
+		{
+			this.position.y = tile.collider.b + offset;
+			this.velocity.y = 0;
+		}
+		else if (oldPlayer.r <= tile.collider.l && this.collider.r > tile.collider.l)
+		{
+			this.position.x = tile.collider.l - this.objectSize.x - offset;
+			this.velocity.x = 0;
+		}
+		else if (oldPlayer.l >= tile.collider.r && this.collider.l < tile.collider.r)
+		{
+			this.position.x = tile.collider.r + offset;
 			this.velocity.x = 0;
 		}
 	}

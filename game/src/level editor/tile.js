@@ -19,7 +19,7 @@ export class Tile
 
         if (this.isSolid)
         {
-            this.collider.draw(p);
+            //this.collider.draw(p);
         }
     }
 }
