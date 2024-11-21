@@ -78,6 +78,9 @@ export class PlayerMovement
 		this.position.x += this.velocity.x;
 		this.position.y -= this.velocity.y;
 
+		// p.fill(255, 0, 0);
+		// p.rect(this.position.x, this.position.y, this.objectSize.x, this.objectSize.y);
+
 		return this.velocity.x;
 	}
 
