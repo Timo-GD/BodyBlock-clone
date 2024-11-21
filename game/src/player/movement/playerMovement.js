@@ -65,7 +65,6 @@ export class Player
 
 	movement(p, gravitationalConstant, collidableTiles, canvasWidth)
 	{
-
 		let input = this.input(p);
 		let shouldJump = input.y == 1;
 		let shouldFall = input.y == -1;
@@ -73,9 +72,9 @@ export class Player
 		//the velocity can not pass the maximum or minimum velocity.
 		this.velocity.x = Math.max(this.minVelocity, Math.min(this.maxVelocity, this.velocity.x));
 
-		this.checkCollisions(p, collidableTiles, canvasWidth)
-		this.horizontalMovement(p, gravitationalConstant, input)
-		this.verticalMovement(p, shouldJump, shouldFall)
+		this.checkCollisions(p, collidableTiles, canvasWidth);
+		this.horizontalMovement(input);
+		this.verticalMovement(p, shouldJump, shouldFall);
 
 		//when grounded reset the gravity to zero
 		this.gravity = this.grounded ? 0 : this.mass * gravitationalConstant;
@@ -85,6 +84,7 @@ export class Player
 		this.position.x += this.velocity.x;
 		this.position.y -= this.velocity.y;
 
+		console.log(this.velocity.y, this.appliedVerticalForce);
 	}
 
 
@@ -153,7 +153,7 @@ export class Player
 	}
 
 
-	horizontalMovement(p, gravitationalConstant, input)
+	horizontalMovement(input)
 	{
 		//Bug with the input, that when you hold up whilst moving and then let go of the left or right arrow you continue to move forward, because the input magnitude is greater than 1 because jumping makes the magnitude also 1;
 		if (input.magnitude() >= 1.1)
@@ -201,9 +201,41 @@ export class Player
 	{
 		this.grounded = false;
 
-		// TODO: Only check for collisions with tiles that are close to the player.
-		for (let i = 0; i < collidableTiles.length; i++)
-			this.handleTileCollision(p, collidableTiles[i]);
+		const closeTiles = collidableTiles.filter
+		(tile =>
+			Math.abs(tile.collider.position.x - this.position.x) < this.objectSize.x * 2 &&
+			Math.abs(tile.collider.position.y - this.position.y) < this.objectSize.y * 2
+		);
+
+		for (let i = 0; i < closeTiles.length; i++)
+			closeTiles[i].collider.draw(p, 0, 255, 255);
+
+		const maxCollisionPasses = 3;
+		let collisionOccurred = true;
+		let passCount = 0;
+
+		while (collisionOccurred && passCount < maxCollisionPasses)
+		{
+			collisionOccurred = false;
+
+			for (let i = 0; i < closeTiles.length; i++)
+			{
+				const previousPosition = new Vector2(this.position.x, this.position.y);
+
+				// p.fill(255, 0, 0);
+				// p.rect(previousPosition.x, previousPosition.y, this.objectSize.x, this.objectSize.y);
+
+				this.handleTileCollision(p, closeTiles[i]);
+
+				// p.fill(0, 0, 255);
+				// p.rect(this.position.x, this.position.y, this.objectSize.x, this.objectSize.y);
+
+				if (previousPosition.x !== this.position.x || previousPosition.y !== this.position.y)
+					collisionOccurred = true;
+			}
+
+			passCount++;
+		}
 
 		if (this.position.x < 0)
 		{
@@ -220,38 +252,47 @@ export class Player
 	handleTileCollision(p, tile)
 	{
 		let oldPlayer = new Collider
-		(
-			new Vector2(this.collider.position.x - this.velocity.x, this.collider.position.y + this.velocity.y),
-			this.collider.size
-		)
+			(
+				new Vector2(this.collider.position.x - this.velocity.x, this.collider.position.y + this.velocity.y),
+				this.collider.size
+			)
 
 		if (!tile.collider.checkCollision(tile.collider, this.collider))
 			return;
 
 		tile.collider.draw(p);
 
-		const offset = .1;
+		const offset = .01;
 
 		if (oldPlayer.b <= tile.collider.t && this.collider.b > tile.collider.t)
 		{
 			this.position.y = tile.collider.t - this.objectSize.y - offset;
 			this.velocity.y = 0;
 			this.grounded = true;
-		}
-		else if (oldPlayer.t >= tile.collider.b && this.collider.t < tile.collider.b)
-		{
-			this.position.y = tile.collider.b + offset;
-			this.velocity.y = 0;
+
+			//console.log("bottom collision");
 		}
 		else if (oldPlayer.r <= tile.collider.l && this.collider.r > tile.collider.l)
 		{
 			this.position.x = tile.collider.l - this.objectSize.x - offset;
 			this.velocity.x = 0;
+
+			//console.log("right collision");
 		}
 		else if (oldPlayer.l >= tile.collider.r && this.collider.l < tile.collider.r)
 		{
 			this.position.x = tile.collider.r + offset;
 			this.velocity.x = 0;
+
+			//console.log("left collision");
+		}
+		else if (oldPlayer.t >= tile.collider.b && this.collider.t < tile.collider.b)
+		{
+			this.position.y = tile.collider.b + offset;
+			this.velocity.y = 0;
+			this.appliedVerticalForce = 10;
+
+			//console.log("top collision");
 		}
 	}
 }

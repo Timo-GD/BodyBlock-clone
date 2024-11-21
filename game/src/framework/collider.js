@@ -38,9 +38,9 @@ export class Collider
         return false;
     }
 
-    draw(p)
+    draw(p, r = 0, g = 255, b = 0)
     {
-        p.fill(0, 255, 0, 25);
+        p.fill(r, g, b, 25);
         p.rect(this.position.x, this.position.y, this.size.x, this.size.y);
     }
 }
