@@ -1,5 +1,5 @@
-import { Vector2 } from "./framework/vector2";
-import { Collider } from "./framework/collider";
+import { Vector2 } from "../../framework/vector2";
+import { Collider } from "../../framework/collider";
 
 export class Player
 {

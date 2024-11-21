@@ -1,4 +1,4 @@
-import { Player } from './player.js'
+import { Player } from './player/movement/playerMovement.js'
 import { Vector2 } from './framework/vector2.js';
 import { TilesetManager } from './level editor/tilesetManager.js';
 import { parseTileMap, renderTileMap } from './level editor/tileMapParser.js';
