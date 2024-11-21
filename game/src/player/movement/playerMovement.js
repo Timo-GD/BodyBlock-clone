@@ -1,7 +1,7 @@
 import { Vector2 } from "../../framework/vector2";
 import { Collider } from "../../framework/collider";
 
-export class Player
+export class PlayerMovement
 {
 	constructor(position, objectSize)
 	{
@@ -33,12 +33,6 @@ export class Player
 
 		// Collider
 		this.collider = new Collider(position, objectSize);
-	}
-
-	create(p)
-	{
-		p.fill(255)
-		p.rect(this.position.x, this.position.y, this.objectSize.x, this.objectSize.y);
 	}
 
 	input(p)
@@ -84,7 +78,7 @@ export class Player
 		this.position.x += this.velocity.x;
 		this.position.y -= this.velocity.y;
 
-		console.log(this.velocity.y, this.appliedVerticalForce);
+		return this.position;
 	}
 
 

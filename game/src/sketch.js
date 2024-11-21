@@ -1,4 +1,4 @@
-import { Player } from './player/movement/playerMovement.js'
+import { Player } from './player/player.js';
 import { Vector2 } from './framework/vector2.js';
 import { TilesetManager } from './level editor/tilesetManager.js';
 import { parseTileMap, renderTileMap } from './level editor/tileMapParser.js';
@@ -43,7 +43,6 @@ export default function sketch(p)
 
         const collidableTiles = renderTileMap(p, tileMap, tilesetManager);
 
-        player.movement(p, gravitationalConstant, collidableTiles, p.width);
-        player.create(p);
+        player.update(p, gravitationalConstant, collidableTiles);
     };
 }
