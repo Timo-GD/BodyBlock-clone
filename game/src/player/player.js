@@ -1,14 +1,15 @@
 import { PlayerMovement } from "./movement/playerMovement";
+import { Vector2 } from "../framework/vector2";
 
 export class Player
 {
     constructor(position, size, displaySize)
     {
         this.position = position;
-        this.Xvelocity = 0;
+        this.velocity = new Vector2(0, 0);
         this.size = size;
         this.displaySize = displaySize;
-        this.lastDirection = 1; // 1 for right, -1 for left
+        this.lastDirection = 1;
         this.setup();
     }
 
@@ -19,11 +20,11 @@ export class Player
 
     update(p, gravitationalConstant, collidableTiles, playerImage)
     {
-        this.Xvelocity = this.playerMovement.movement(p, gravitationalConstant, collidableTiles, p.width);
+        this.velocity = this.playerMovement.movement(p, gravitationalConstant, collidableTiles, p.width);
 
-        if (this.Xvelocity > 0)
+        if (this.velocity.x > 0)
             this.lastDirection = 1;
-        else if (this.Xvelocity < 0)
+        else if (this.velocity.x < 0)
             this.lastDirection = -1;
 
         this.draw(p, playerImage);
@@ -31,7 +32,7 @@ export class Player
 
     draw(p, playerImage)
     {
-        let angle = Math.atan2(this.Xvelocity, 35);
+        let angle = Math.atan2(this.velocity.x, 35);
         p.push();
         p.translate(this.position.x + this.size.x / 2, this.position.y + this.size.y / 2);
         p.rotate(angle);
