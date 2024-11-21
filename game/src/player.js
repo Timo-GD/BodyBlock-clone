@@ -5,30 +5,35 @@ export class Player
 {
 	constructor(position, objectSize)
 	{
+		// Transform
 		this.position = position;
+		this.objectSize = objectSize;
+
+		// Movement
 		this.velocity = new Vector2(0, 0);
 		this.acceleration = 0.75;
 		this.deceleration = 0.5;
-		this.airAcceleration = 0.5;
-		this.airDeceleration = 0.35;
-		this.objectSize = objectSize;
 		this.maxVelocity = 7;
 		this.minVelocity = -7;
-		this.grounded = false;
+
+		// Physics
 		this.mass = 1;
 		this.gravity = 0;
+
+		// Jumping
+		this.grounded = false;
 		this.jumping = false;
 		this.jumpTime = 0;
-		//this.isJumpBuffering = false;
 		this.jumpBufferTime = .05;
 		this.jumpBufferTimer = 0;
 		this.hasJumpBuffer = false;
-
 		this.appliedVerticalForce = 0;
+		this.airAcceleration = 0.5;
+		this.airDeceleration = 0.35;
 
+		// Collider
 		this.collider = new Collider(position, objectSize);
 	}
-
 
 	create(p)
 	{
@@ -39,24 +44,21 @@ export class Player
 	input(p)
 	{
 		let input = new Vector2(0, 0);
-		//keycodes: 68 = 'd', 39 = RIGHT ARROW, 65 = 'a', 37 = LEFT ARROW, 87 = 'w', 38 = UP ARROW, 32 = SPACE
-		if (p.keyIsDown(68) || p.keyIsDown(39))
-		{
-			input.x = 1.1;
-		}
-		if (p.keyIsDown(65) || p.keyIsDown(37))
-		{
-			input.x = -1.1;
-		}
 
-		if (p.keyIsDown(87) || p.keyIsDown(38) || p.keyIsDown(32))
-		{
+		let isJumping = p.keyIsDown(87) || p.keyIsDown(38) || p.keyIsDown(32); // W, UP ARROW, SPACE
+		let isFalling = p.keyIsDown(83) || p.keyIsDown(40); // S, DOWN ARROW
+		let isMovingLeft = p.keyIsDown(65) || p.keyIsDown(37); // A, LEFT ARROW
+		let isMovingRight = p.keyIsDown(68) || p.keyIsDown(39); // D, RIGHT ARROW
+
+		if (isMovingRight)
+			input.x = 1.1;
+		if (isMovingLeft)
+			input.x = -1.1;
+
+		if (isJumping)
 			input.y = 1;
-		}
-		if (p.keyIsDown(83) || p.keyIsDown(40))
-		{
+		if (isFalling)
 			input.y = -1;
-		}
 
 		return input;
 	}
@@ -73,7 +75,7 @@ export class Player
 
 		this.checkCollisions(p, collidableTiles, canvasWidth)
 		this.horizontalMovement(p, gravitationalConstant, input)
-		this.verticcalMovement(p, shouldJump, shouldFall)
+		this.verticalMovement(p, shouldJump, shouldFall)
 
 		//when grounded reset the gravity to zero
 		this.gravity = this.grounded ? 0 : this.mass * gravitationalConstant;
@@ -86,7 +88,7 @@ export class Player
 	}
 
 
-	verticcalMovement(p, shouldJump, shouldFall)
+	verticalMovement(p, shouldJump, shouldFall)
 	{
 		//when you press up enable jumping and start adding to the jumptime
 		if (shouldJump)
@@ -97,7 +99,8 @@ export class Player
 				this.jumpTime += 0.5;
 				this.hasJumpBuffer = false;
 				this.jumpBufferTimer = 0;
-			} else
+			}
+			else
 			{
 				this.hasJumpBuffer = true;
 				this.jumpBufferTimer = this.jumpBufferTime;
@@ -119,37 +122,16 @@ export class Player
 		if (this.jumpBufferTimer > 0)
 		{
 			this.jumpBufferTimer -= p.deltaTime / 1000;
-		} else
+		}
+		else
 		{
 			this.hasJumpBuffer = false;
 			this.jumpBufferTimer = 0;
 
 		}
 
-		/*if(this.isJumpBuffering){
-			if(p.height/2 - this.position.y <= 100){
-				if(this.velocity.y < 1){
-					this.bufferTimer = p.millis();
-
-				}
-				if(this.grounded == true){
-					this.jumpTime = true;
-					this.jumpTime += 0.5;
-					this.isJumpBuffering = false;
-				}
-			}
-		}*/
-		//console.log(this.isJumpBuffering);
-		// console.log(this.jumpBufferTimer);
-		//console.log(p.height/2 - this.position.y)
-
-		if (shouldFall)
-		{
-			if (this.grounded == false)
-			{
-				this.appliedVerticalForce = -5;
-			}
-		}
+		if (shouldFall && this.grounded == false)
+			this.appliedVerticalForce = -5;
 
 		//when you jump apply the force of 25, as soon as you go into the air reduce the force which is applied after jumptime is to high stop the adding forces
 		if (this.jumping == true)
@@ -159,16 +141,15 @@ export class Player
 				this.appliedVerticalForce = 25;
 				this.jumping = false;
 			}
-		} else if (this.appliedVerticalForce >= 0)
+		}
+		else if (this.appliedVerticalForce >= 0)
 		{
 			this.appliedVerticalForce -= 1;
 		}
 
 		//after the jump reset the jumptime to zero (might not be necessary)
 		if (this.jumping == false)
-		{
 			this.jumpTime = 0;
-		}
 	}
 
 
@@ -183,43 +164,34 @@ export class Player
 			if (this.velocity.magnitude() >= 1.1)
 			{
 				if (this.grounded)
-				{
 					this.velocity.x += this.deceleration * input.x;
-				} else
-				{
+				else
 					this.velocity.x += this.airDeceleration * input.x;
-				}
-			} else
+			}
+			else
 			{
 				if (this.grounded)
-				{
 					this.velocity.x += this.acceleration * input.x;
-				} else
-				{
+				else
 					this.velocity.x += this.airAcceleration * input.x;
-				}
 			}
 
-			//console.log(this.velocity)
-
 			//works the same as going right
-		} else
+		}
+		else
 		{
 			//when you stop moving you will slowly slow down until you are standing still
 			if (this.velocity.x >= 0)
 			{
 				this.velocity.x -= this.deceleration;
 				if (this.velocity.x <= 0)
-				{
 					this.velocity.x = 0;
-				}
-			} else if (this.velocity.x <= 0)
+			}
+			else if (this.velocity.x <= 0)
 			{
 				this.velocity.x += this.deceleration;
 				if (this.velocity.x >= 0)
-				{
 					this.velocity.x = 0;
-				}
 			}
 		}
 	}
