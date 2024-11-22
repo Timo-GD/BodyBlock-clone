@@ -1,5 +1,7 @@
 import { PlayerMovement } from "./movement/playerMovement";
 import { Vector2 } from "../framework/vector2";
+import { HealthSystem } from "./healthSystem";
+import { Vector } from "p5";
 
 export class Player
 {
@@ -16,16 +18,30 @@ export class Player
     setup()
     {
         this.playerMovement = new PlayerMovement(this.position, this.size);
+        this.healthSystem = new HealthSystem(100);
     }
 
     update(p, gravitationalConstant, collidableTiles, playerImage)
     {
-        this.velocity = this.playerMovement.movement(p, gravitationalConstant, collidableTiles, p.width);
+        if (!this.healthSystem.isDead())
+            this.velocity = this.playerMovement.movement(p, gravitationalConstant, collidableTiles, p.width);
 
         if (this.velocity.x > 0)
             this.lastDirection = 1;
         else if (this.velocity.x < 0)
             this.lastDirection = -1;
+
+        let collisionTiles = this.playerMovement.collisionTiles;
+
+        for (let i = 0; i < collisionTiles.length; i++)
+        {
+            if (collisionTiles[i].tileIndex == 12)
+            {
+                this.velocity.y = 0;
+                this.position = new Vector2(this.position.x, collisionTiles[i].position.y - (this.size.y/2));
+                this.healthSystem.kill();
+            }
+        }
 
         this.draw(p, playerImage);
     }

@@ -8,6 +8,7 @@ export class TilesetManager
         this.displayTileSize = tileSize * scaleFactor;
         this.tiles = [];
         this.solidTiles = [1, 2, 3, 5, 7, 12, 13, 14, 9, 10, 11, 8];
+        this.damageTiles = [12];
         this.sliceTileset();
     }
 
