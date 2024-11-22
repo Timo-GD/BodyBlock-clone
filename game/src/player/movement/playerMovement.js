@@ -33,6 +33,7 @@ export class PlayerMovement
 
 		// Collider
 		this.collider = new Collider(position, objectSize);
+		this.collisionTiles = [];
 	}
 
 	input(p)
@@ -182,6 +183,7 @@ export class PlayerMovement
 	checkCollisions(p, collidableTiles, canvasWidth)
 	{
 		this.grounded = false;
+		this.collisionTiles = [];
 
 		const closeTiles = collidableTiles.filter
 		(tile =>
@@ -204,7 +206,8 @@ export class PlayerMovement
 			{
 				const previousPosition = new Vector2(this.position.x, this.position.y);
 
-				this.handleTileCollision(p, closeTiles[i]);
+				if (this.handleTileCollision(p, closeTiles[i]))
+					this.collisionTiles.push(closeTiles[i]);
 
 				if (previousPosition.x !== this.position.x || previousPosition.y !== this.position.y)
 					collisionOccurred = true;
@@ -234,7 +237,7 @@ export class PlayerMovement
 		)
 
 		if (!tile.collider.checkCollision(tile.collider, this.collider))
-			return;
+			return false;
 
 		tile.collider.draw(p);
 
@@ -263,5 +266,7 @@ export class PlayerMovement
 			this.velocity.y = 0;
 			this.appliedVerticalForce = 10;
 		}
+
+		return true;
 	}
 }
