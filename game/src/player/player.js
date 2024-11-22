@@ -33,6 +33,7 @@ export class Player
     draw(p, playerImage)
     {
         let angle = Math.atan2(this.velocity.x, 35);
+
         p.push();
         p.translate(this.position.x + this.size.x / 2, this.position.y + this.size.y / 2);
         p.rotate(angle);

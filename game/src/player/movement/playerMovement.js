@@ -219,13 +219,7 @@ export class PlayerMovement
 			{
 				const previousPosition = new Vector2(this.position.x, this.position.y);
 
-				// p.fill(255, 0, 0);
-				// p.rect(previousPosition.x, previousPosition.y, this.objectSize.x, this.objectSize.y);
-
 				this.handleTileCollision(p, closeTiles[i]);
-
-				// p.fill(0, 0, 255);
-				// p.rect(this.position.x, this.position.y, this.objectSize.x, this.objectSize.y);
 
 				if (previousPosition.x !== this.position.x || previousPosition.y !== this.position.y)
 					collisionOccurred = true;
@@ -249,10 +243,10 @@ export class PlayerMovement
 	handleTileCollision(p, tile)
 	{
 		let oldPlayer = new Collider
-			(
-				new Vector2(this.collider.position.x - this.velocity.x, this.collider.position.y + this.velocity.y),
-				this.collider.size
-			)
+		(
+			new Vector2(this.collider.position.x - this.velocity.x, this.collider.position.y + this.velocity.y),
+			this.collider.size
+		)
 
 		if (!tile.collider.checkCollision(tile.collider, this.collider))
 			return;
@@ -265,31 +259,24 @@ export class PlayerMovement
 		{
 			this.position.y = tile.collider.t - this.objectSize.y - offset;
 			this.velocity.y = 0;
+			this.appliedVerticalForce = 0;
 			this.grounded = true;
-
-			//console.log("bottom collision");
 		}
 		else if (oldPlayer.r <= tile.collider.l && this.collider.r > tile.collider.l)
 		{
 			this.position.x = tile.collider.l - this.objectSize.x - offset;
 			this.velocity.x = 0;
-
-			//console.log("right collision");
 		}
 		else if (oldPlayer.l >= tile.collider.r && this.collider.l < tile.collider.r)
 		{
 			this.position.x = tile.collider.r + offset;
 			this.velocity.x = 0;
-
-			//console.log("left collision");
 		}
 		else if (oldPlayer.t >= tile.collider.b && this.collider.t < tile.collider.b)
 		{
 			this.position.y = tile.collider.b + offset;
 			this.velocity.y = 0;
 			this.appliedVerticalForce = 10;
-
-			//console.log("top collision");
 		}
 	}
 }
