@@ -38,14 +38,13 @@ export class Player
             this.lastDirection = -1;
 
         let collisionTiles = this.playerMovement.collisionTiles;
-
         for (let i = 0; i < collisionTiles.length; i++)
         {
             if (collisionTiles[i].tileIndex == 12)
             {
                 this.playerMovement.setPosition(new Vector2(500, 500    ));
-                let playerBodyOffset = 1;
-                let playerBody = new PlayerBody(new Vector2(this.position.x, this.position.y - playerBodyOffset), this.size, this.displaySize);
+                let playerBodyOffset = new Vector2(collisionTiles[i].position.x > this.position.x ? collisionTiles[i].displaySize : -collisionTiles[i].displaySize, 1);
+                let playerBody = new PlayerBody(new Vector2(this.position.x + playerBodyOffset.x, this.position.y - playerBodyOffset.y), this.size, this.displaySize);
                 this.playerBodies.push(playerBody);
             }
         }
