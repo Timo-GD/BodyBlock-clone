@@ -36,6 +36,11 @@ export class PlayerMovement
 		this.collisionTiles = [];
 	}
 
+	setPosition(newPosition)
+	{
+		this.position = newPosition;
+	}
+
 	input(p)
 	{
 		let input = new Vector2(0, 0);

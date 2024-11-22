@@ -2,6 +2,7 @@ import { PlayerMovement } from "./movement/playerMovement";
 import { Vector2 } from "../framework/vector2";
 import { HealthSystem } from "./healthSystem";
 import { Vector } from "p5";
+import { PlayerBody } from "./playerBody";
 
 export class Player
 {
@@ -13,6 +14,7 @@ export class Player
         this.displaySize = displaySize;
         this.lastDirection = 1;
         this.setup();
+        this.playerBodies = [];
     }
 
     setup()
@@ -23,8 +25,12 @@ export class Player
 
     update(p, gravitationalConstant, collidableTiles, playerImage)
     {
-        if (!this.healthSystem.isDead())
-            this.velocity = this.playerMovement.movement(p, gravitationalConstant, collidableTiles, p.width);
+        //this.updatePlayerBodies(p, gravitationalConstant, collidableTiles, playerImage);
+        
+        this.playerMovement.movement(p, gravitationalConstant, collidableTiles, p.width);
+
+        this.position = this.playerMovement.position;
+        this.velocity = this.playerMovement.velocity;
 
         if (this.velocity.x > 0)
             this.lastDirection = 1;
@@ -37,13 +43,22 @@ export class Player
         {
             if (collisionTiles[i].tileIndex == 12)
             {
-                this.velocity.y = 0;
-                this.position = new Vector2(this.position.x, collisionTiles[i].position.y - (this.size.y/2));
-                this.healthSystem.kill();
+                this.playerMovement.setPosition(new Vector2(500,500));
+                
+                // let playerBody = new PlayerBody(this.position, this.size, this.displaySize);
+                // this.playerBodies.push(playerBody);
             }
         }
 
         this.draw(p, playerImage);
+    }
+
+    updatePlayerBodies(p, gravitationalConstant, collidableTiles, playerImage){
+        console.log(this.playerBodies.length);
+        
+        for(let i = 0; i < this.playerBodies.length; i++){
+            this.playerBodies[i].update(p, gravitationalConstant, collidableTiles, playerImage);
+        }
     }
 
     draw(p, playerImage)
