@@ -14,10 +14,10 @@ export class Collider
         this.aMin = new Vector2(this.position.x, this.position.y);
         this.aMax = new Vector2(this.position.x + this.size.x, this.position.y + this.size.y);
 
-        this.t = this.position.y;
-        this.b = this.position.y + this.size.y;
-        this.l = this.position.x;
-        this.r = this.position.x + this.size.x;
+        this.t = this.position.y;               // top
+        this.b = this.position.y + this.size.y; // bottom
+        this.l = this.position.x;               // left
+        this.r = this.position.x + this.size.x; // right
     }
 
     checkCollision(a, b)

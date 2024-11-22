@@ -84,35 +84,22 @@ export class PlayerMovement
 		return this.velocity;
 	}
 
-
 	verticalMovement(p, shouldJump, shouldFall)
 	{
 		//when you press up enable jumping and start adding to the jumptime
-		if (shouldJump)
+		if (shouldJump || this.hasJumpBuffer)
 		{
-			if (this.grounded == true)
+			if (this.grounded)
 			{
 				this.jumping = true;
 				this.jumpTime += 0.5;
 				this.hasJumpBuffer = false;
 				this.jumpBufferTimer = 0;
 			}
-			else
+			else if (shouldJump)
 			{
 				this.hasJumpBuffer = true;
 				this.jumpBufferTimer = this.jumpBufferTime;
-			}
-		}
-
-		if (shouldJump || this.hasJumpBuffer)
-		{
-			if (this.grounded == true)
-			{
-				this.jumping = true;
-				this.jumpTime += 0.5
-				this.hasJumpBuffer = false;
-				this.jumpBufferTimer = 0;
-
 			}
 		}
 
@@ -124,7 +111,6 @@ export class PlayerMovement
 		{
 			this.hasJumpBuffer = false;
 			this.jumpBufferTimer = 0;
-
 		}
 
 		if (shouldFall && this.grounded == false)
@@ -192,7 +178,6 @@ export class PlayerMovement
 			}
 		}
 	}
-
 
 	checkCollisions(p, collidableTiles, canvasWidth)
 	{
