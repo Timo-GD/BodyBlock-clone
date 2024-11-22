@@ -2,11 +2,13 @@ import { Player } from './player/player.js';
 import { Vector2 } from './framework/vector2.js';
 import { TilesetManager } from './level editor/tilesetManager.js';
 import { parseTileMap, renderTileMap } from './level editor/tileMapParser.js';
+import { PlayerBody } from './player/playerBody.js';
 
 export default function sketch(p)
 {
     let img;
     let player;
+    let playerBody;
     let playerImage;
     let gravitationalConstant = -9.81;
     let tileset;
@@ -33,6 +35,7 @@ export default function sketch(p)
         p.createCanvas(canvasWidth, canvasHeight);
 
         player = new Player(new Vector2(canvasWidth/2, canvasHeight/2), new Vector2(DISPLAY_TILE_SIZE * 1.35, DISPLAY_TILE_SIZE * 2), PLAYER_SIZE);
+        playerBody = new PlayerBody(new Vector2(canvasWidth/2, canvasHeight/2), new Vector2(DISPLAY_TILE_SIZE * 1.35, DISPLAY_TILE_SIZE * 2), PLAYER_SIZE);
 
         tilesetManager = new TilesetManager(tileset, ORIGINAL_TILE_SIZE, SCALE_FACTOR);
         tileMap = parseTileMap(mapData);
@@ -47,5 +50,6 @@ export default function sketch(p)
         const collidableTiles = renderTileMap(p, tileMap, tilesetManager);
 
         player.update(p, gravitationalConstant, collidableTiles, playerImage);
+        playerBody.update(p, gravitationalConstant, collidableTiles, playerImage);
     };
 }
