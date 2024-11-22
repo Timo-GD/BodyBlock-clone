@@ -53,6 +53,8 @@ export function renderTileMap(p, tileMap, tilesetManager)
                         isSolid
                     );
 
+                    tile.collider.tile = tile;
+
                     tile.render(p);
 
                     if (tile.isSolid)
