@@ -36,8 +36,8 @@ export class Player
             this.lastDirection = 1;
         else if (this.velocity.x < 0)
             this.lastDirection = -1;
-
         let collisionTiles = this.playerMovement.collisionTiles;
+        console.log(collisionTiles);
         for (let i = 0; i < collisionTiles.length; i++)
         {
             if (collisionTiles[i].tileIndex == 12)

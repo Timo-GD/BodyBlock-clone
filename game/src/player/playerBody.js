@@ -48,8 +48,8 @@ export class PlayerBody{
 
 		const closeTiles = collidableTiles.filter
 		(tile =>
-			Math.abs(tile.collider.position.x - this.position.x) < this.objectSize.x * 2 &&
-			Math.abs(tile.collider.position.y - this.position.y) < this.objectSize.y * 2
+			Math.abs(tile.position.x - this.position.x) < this.objectSize.x * 2 &&
+			Math.abs(tile.position.y - this.position.y) < this.objectSize.y * 2
 		);
 
 
@@ -97,33 +97,33 @@ export class PlayerBody{
 			this.collider.size
 		)
 
-		if (!tile.collider.checkCollision(tile.collider, this.collider))
+		if (!tile.checkCollision(tile, this.collider))
 			return;
 
-		tile.collider.draw(p);
+		tile.draw(p);
 
 		const offset = .01;
 
-		if (oldPlayer.b <= tile.collider.t && this.collider.b > tile.collider.t)
+		if (oldPlayer.b <= tile.t && this.collider.b > tile.t)
 		{
-			this.position.y = tile.collider.t - this.objectSize.y - offset;
+			this.position.y = tile.t - this.objectSize.y - offset;
 			this.velocity.y = 0;
 			this.appliedVerticalForce = 0;
 			this.grounded = true;
 		}
-		else if (oldPlayer.r <= tile.collider.l && this.collider.r > tile.collider.l)
+		else if (oldPlayer.r <= tile.l && this.collider.r > tile.l)
 		{
-			this.position.x = tile.collider.l - this.objectSize.x - offset;
+			this.position.x = tile.l - this.objectSize.x - offset;
 			this.velocity.x = 0;
 		}
-		else if (oldPlayer.l >= tile.collider.r && this.collider.l < tile.collider.r)
+		else if (oldPlayer.l >= tile.r && this.collider.l < tile.r)
 		{
-			this.position.x = tile.collider.r + offset;
+			this.position.x = tile.r + offset;
 			this.velocity.x = 0;
 		}
-		else if (oldPlayer.t >= tile.collider.b && this.collider.t < tile.collider.b)
+		else if (oldPlayer.t >= tile.b && this.collider.t < tile.b)
 		{
-			this.position.y = tile.collider.b + offset;
+			this.position.y = tile.b + offset;
 			this.velocity.y = 0;
 			this.appliedVerticalForce = 10;
 		}

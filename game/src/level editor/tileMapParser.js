@@ -56,7 +56,7 @@ export function renderTileMap(p, tileMap, tilesetManager)
                     tile.render(p);
 
                     if (tile.isSolid)
-                        collidableTiles.push(tile);
+                        collidableTiles.push(tile.collider);
                 }
             }
         }
