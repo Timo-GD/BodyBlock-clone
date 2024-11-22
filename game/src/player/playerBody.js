@@ -54,7 +54,7 @@ export class PlayerBody{
 
 
         for (let i = 0; i < closeTiles.length; i++)
-			closeTiles[i].collider.draw(p, 255, 0, 0);
+			closeTiles[i].draw(p, 255, 0, 0);
 
 		const maxCollisionPasses = 3;
 		let collisionOccurred = true;
