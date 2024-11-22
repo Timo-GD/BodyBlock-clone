@@ -36,9 +36,9 @@ export class PlayerMovement
 		this.collisionTiles = [];
 	}
 
-	reset()
+	setPosition(newPosition)
 	{
-		this.position = new Vector2(500, 500);
+		this.position = newPosition;
 		this.velocity = new Vector2(0, 0);
 		this.appliedVerticalForce = 0;
 		this.gravity = 0;

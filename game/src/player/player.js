@@ -43,7 +43,7 @@ export class Player
         {
             if (collisionTiles[i].tileIndex == 12)
             {
-                this.playerMovement.reset();
+                this.playerMovement.setPosition(new Vector2(500, 500    ));
 
                 let playerBody = new PlayerBody(this.position, this.size, this.displaySize);
                 this.playerBodies.push(playerBody);
