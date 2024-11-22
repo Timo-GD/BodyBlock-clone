@@ -44,8 +44,8 @@ export class Player
             if (collisionTiles[i].tileIndex == 12)
             {
                 this.playerMovement.setPosition(new Vector2(500, 500    ));
-
-                let playerBody = new PlayerBody(this.position, this.size, this.displaySize);
+                let playerBodyOffset = 1;
+                let playerBody = new PlayerBody(new Vector2(this.position.x, this.position.y - playerBodyOffset), this.size, this.displaySize);
                 this.playerBodies.push(playerBody);
             }
         }
