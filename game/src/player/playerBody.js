@@ -52,7 +52,7 @@ export class PlayerBody{
 			Math.abs(tile.collider.position.y - this.position.y) < this.objectSize.y * 2
 		);
 
-		
+
         for (let i = 0; i < closeTiles.length; i++)
 			closeTiles[i].collider.draw(p, 255, 0, 0);
 
@@ -91,15 +91,11 @@ export class PlayerBody{
 
 	handleTileCollision(p, tile)
 	{
-        console.log(tile);
-
 		let oldPlayer = new Collider
 		(
 			new Vector2(this.collider.position.x - this.velocity.x, this.collider.position.y + this.velocity.y),
 			this.collider.size
 		)
-
-        console.log(oldPlayer);
 
 		if (!tile.collider.checkCollision(tile.collider, this.collider))
 			return;
