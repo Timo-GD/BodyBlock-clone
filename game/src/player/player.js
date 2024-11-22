@@ -35,7 +35,7 @@ export class Player
 
         for (let i = 0; i < collisionTiles.length; i++)
         {
-            if (collisionTiles[i].tileIndex == 12)
+            if (collisionTiles[i].tileIndex == 99)
             {
                 this.velocity.y = 0;
                 this.position = new Vector2(this.position.x, collisionTiles[i].position.y - (this.size.y/2));
