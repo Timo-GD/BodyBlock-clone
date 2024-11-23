@@ -54,7 +54,7 @@ export class Player
             }
             if (collisionTiles[i].tile.tileIndex == 12)
             {
-                let playerBodyOffset = new Vector2(collisionTiles[i].tile.position.x > this.position.x ? this.playerMovement.velocity.x : -this.playerMovement.velocity.x, this.playerMovement.appliedVerticalForce > -1 ? collisionTiles[i].tile.displaySize : -1);
+                let playerBodyOffset = new Vector2(collisionTiles[i].tile.position.x > this.position.x ? this.playerMovement.velocity.x : -this.playerMovement.velocity.x, collisionTiles[i].tile.position.y > this.position.y ? collisionTiles[i].tile.displaySize - 1 : -1);
                 this.playerMovement.setPosition(new Vector2(500, 500));
                 let playerBody = new PlayerBody(new Vector2(this.position.x + playerBodyOffset.x, this.position.y + playerBodyOffset.y), this.size, this.displaySize);
                 this.playerBodies.push(playerBody);
