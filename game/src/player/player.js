@@ -47,7 +47,7 @@ export class Player
             if(collisionTiles[i].tile == "body"){
                 for(let j = 0; j < this.playerBodies.length; j++){
                     if(collisionTiles[i].position == this.playerBodies[j].position){
-                        if(this.position.y >= this.playerBodies[j].position.y)
+                        if(this.position.y + this.displaySize.y/2>= this.playerBodies[j].position.y)
                             this.playerBodies[j].horizontalMovement(p, this.playerMovement.velocity.x, collidableTiles);
                         }
                     }
