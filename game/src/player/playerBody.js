@@ -28,7 +28,7 @@ export class PlayerBody{
 
     movement(p, gravitationalConstant, collidableTiles, canvasWidth){
         this.verticalMovement(p, gravitationalConstant);
-        this.horizontalMovement(p);
+        //this.horizontalMovement(p);
         this.checkCollisions(p, collidableTiles, p.width);
     }
 
@@ -39,8 +39,8 @@ export class PlayerBody{
 		this.position.y -= this.velocity.y;
     }
 
-    horizontalMovement(p){
-        return;
+    horizontalMovement(p, velocityX){
+		this.position.x += velocityX
     }
     checkCollisions(p, collidableTiles, canvasWidth)
 	{
