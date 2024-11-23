@@ -26,9 +26,9 @@ export class Player
     update(p, gravitationalConstant, collidableTiles, playerImage)
     {
         for(let i = 0; i < this.playerBodies.length; i ++){
+            this.playerBodies[i].collider.tile = 1;
             collidableTiles.push(this.playerBodies[i].collider); //collidableTiles.concat(this.playerBodies[i].collider);
         }
-        //console.log(collidableTiles);
         this.updatePlayerBodies(p, gravitationalConstant, collidableTiles, playerImage);
 
         this.playerMovement.movement(p, gravitationalConstant, collidableTiles, p.width);
@@ -42,16 +42,13 @@ export class Player
             this.lastDirection = -1;
 
         let collisionTiles = this.playerMovement.collisionTiles;
-        console.log(this.playerMovement.appliedVerticalForce)
         for (let i = 0; i < collisionTiles.length; i++)
         {
             if (collisionTiles[i].tile.tileIndex == 12)
             {
                 let playerBodyOffset = new Vector2(collisionTiles[i].tile.position.x > this.position.x ? this.playerMovement.velocity.x : -this.playerMovement.velocity.x, this.playerMovement.appliedVerticalForce > -1 ? collisionTiles[i].tile.displaySize : -1);
-                console.log(this.playerMovement.velocity.x);
                 this.playerMovement.setPosition(new Vector2(500, 500));
                 let playerBody = new PlayerBody(new Vector2(this.position.x + playerBodyOffset.x, this.position.y + playerBodyOffset.y), this.size, this.displaySize);
-                console.log(playerBody)
                 this.playerBodies.push(playerBody);
             }
         }
