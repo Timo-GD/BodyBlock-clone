@@ -22,6 +22,7 @@ export class PlayerBody{
     }
 
     update(p, gravitationalConstant, collidableTiles, playerImage){
+		this.collider.position = this.position;
         this.movement(p, gravitationalConstant, collidableTiles);
         this.draw(p, playerImage);
     }
@@ -39,12 +40,16 @@ export class PlayerBody{
 		this.position.y -= this.velocity.y;
     }
 
-    horizontalMovement(p, velocityX, collidableTiles){
-		this.position.x += velocityX;
+    horizontalMovement(p, velocityX){
+		//console.log(this.noPush)
+		if(!this.noPush){
+			this.position.x += velocityX;
+		}
     }
     checkCollisions(p, collidableTiles, canvasWidth)
 	{
 		this.grounded = false;
+		this.noPush = false;
 
 		const closeTiles = collidableTiles.filter
 		(tile =>
@@ -113,13 +118,17 @@ export class PlayerBody{
 		}
 		else if (oldPlayer.r <= tile.l && this.collider.r > tile.l)
 		{
+			console.log("1")
 			this.position.x = tile.l - this.objectSize.x - offset;
 			this.velocity.x = 0;
+			this.noPush = true;
 		}
 		else if (oldPlayer.l >= tile.r && this.collider.l < tile.r)
 		{
+			console.log("2")
 			this.position.x = tile.r + offset;
 			this.velocity.x = 0;
+			this.noPush = true;
 		}
 		else if (oldPlayer.t >= tile.b && this.collider.t < tile.b)
 		{
