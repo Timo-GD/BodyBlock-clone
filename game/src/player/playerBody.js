@@ -12,39 +12,18 @@ export class PlayerBody
 		// Movement
 		this.velocity = new Vector2(0, 0);
 		this.acceleration = 0.75;
-		this.deceleration = 0.5;
-		this.maxVelocity = 7;
-		this.minVelocity = -7;
+		this.deceleration = .1;
+		this.grounded = false;
+		this.appliedVerticalForce = 0;
 
 		// Physics
 		this.mass = 1;
 		this.gravity = 0;
 
-		// Jumping
-		this.grounded = false;
-		this.jumping = false;
-		this.jumpTime = 0;
-		this.jumpBufferTime = .05;
-		this.jumpBufferTimer = 0;
-		this.hasJumpBuffer = false;
-		this.appliedVerticalForce = 0;
-		this.airAcceleration = 0.5;
-		this.airDeceleration = 0.35;
-
-		// Collider
+		// Collision
 		this.collider = new Collider(position, objectSize);
 		this.collisionTiles = [];
-
 		this.isPushable = true;
-	}
-
-	setPosition(newPosition)
-	{
-		this.position = newPosition;
-		this.velocity = new Vector2(0, 0);
-		this.appliedVerticalForce = 0;
-		this.gravity = 0;
-		this.collider = new Collider(this.position, this.objectSize);
 	}
 
 	draw(p, image, drawSize)
@@ -55,113 +34,32 @@ export class PlayerBody
 		p.pop();
 	}
 
-
-	input(p)
-	{
-		let input = new Vector2(0, 0);
-
-		let isJumping = p.keyIsDown(87) || p.keyIsDown(38) || p.keyIsDown(32); // W, UP ARROW, SPACE
-		let isFalling = p.keyIsDown(83) || p.keyIsDown(40); // S, DOWN ARROW
-		let isMovingLeft = p.keyIsDown(65) || p.keyIsDown(37); // A, LEFT ARROW
-		let isMovingRight = p.keyIsDown(68) || p.keyIsDown(39); // D, RIGHT ARROW
-
-		if (isMovingRight)
-			input.x = 1.1;
-		if (isMovingLeft)
-			input.x = -1.1;
-
-		if (isJumping)
-			input.y = 1;
-		if (isFalling)
-			input.y = -1;
-
-		return input;
-	}
-
 	update(p, gravitationalConstant, collidableTiles, canvasWidth)
 	{
-		let input = new Vector2(0, 0);
-		let shouldJump = input.y == 1;
-		let shouldFall = input.y == -1;
-
-		//the velocity can not pass the maximum or minimum velocity.
-		this.velocity.x = Math.max(this.minVelocity, Math.min(this.maxVelocity, this.velocity.x));
-
 		this.checkCollisions(p, collidableTiles, canvasWidth);
-		this.horizontalMovement(input);
-		this.verticalMovement(p, shouldJump, shouldFall);
+		this.horizontalMovement();
+		this.verticalMovement(gravitationalConstant);
 
-		//when grounded reset the gravity to zero
-		this.gravity = this.grounded ? 0 : this.mass * gravitationalConstant;
-
-		//add all the forces to the locations
 		this.velocity.y = this.appliedVerticalForce + this.gravity
 		this.position.x += this.velocity.x;
 		this.position.y -= this.velocity.y;
 
-		p.push();
-		p.translate(this.position.x, this.position.y);
-		p.fill(255, 0, 0, 10);
-		p.rect(0, 0, this.objectSize.x, this.objectSize.y);
-		p.pop();
-
 		return this.velocity;
 	}
 
-	verticalMovement(p, shouldJump, shouldFall)
+	verticalMovement(gravitationalConstant)
 	{
-		//when you press up enable jumping and start adding to the jumptime
-		if (shouldJump || this.hasJumpBuffer)
-		{
-			if (this.grounded)
-			{
-				this.jumping = true;
-				this.jumpTime += 0.5;
-				this.hasJumpBuffer = false;
-				this.jumpBufferTimer = 0;
-			}
-			else if (shouldJump)
-			{
-				this.hasJumpBuffer = true;
-				this.jumpBufferTimer = this.jumpBufferTime;
-			}
-		}
-
-		if (this.jumpBufferTimer > 0)
-		{
-			this.jumpBufferTimer -= p.deltaTime / 1000;
-		}
-		else
-		{
-			this.hasJumpBuffer = false;
-			this.jumpBufferTimer = 0;
-		}
-
-		if (shouldFall && this.grounded == false)
-			this.appliedVerticalForce = -5;
-
-		if (this.jumping == true)
-		{
-			if (this.jumpTime <= 1)
-			{
-				this.appliedVerticalForce = 25;
-				this.jumping = false;
-			}
-		}
-		else if (this.appliedVerticalForce >= 0)
-		{
+		if (this.appliedVerticalForce >= 0)
 			this.appliedVerticalForce -= 1;
-		}
 
-		if (this.jumping == false)
-			this.jumpTime = 0;
+		this.gravity = this.grounded ? 0 : this.mass * gravitationalConstant;
 	}
 
 
-	horizontalMovement(input)
+	horizontalMovement(input = 0)
 	{
 		if (!this.isPushable)
-			input.x = 0;
+			input = 0;
 
 		if (input > .1 || input < -.1)
 		{
