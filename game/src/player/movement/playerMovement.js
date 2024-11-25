@@ -243,7 +243,7 @@ export class PlayerMovement
 		(
 			new Vector2(this.collider.position.x - this.velocity.x, this.collider.position.y + this.velocity.y),
 			this.collider.size
-		)
+		);
 
 		if (!tile.checkCollision(tile, this.collider))
 			return false;

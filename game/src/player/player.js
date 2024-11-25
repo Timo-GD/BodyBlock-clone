@@ -25,7 +25,8 @@ export class Player
 
     update(p, gravitationalConstant, collidableTiles, playerImage)
     {
-        for(let i = 0; i < this.playerBodies.length; i ++){
+        for (let i = 0; i < this.playerBodies.length; i++)
+        {
             this.playerBodies[i].collider.tile = "body";
             collidableTiles.push(this.playerBodies[i].collider);
         }
@@ -44,17 +45,20 @@ export class Player
         let collisionTiles = this.playerMovement.collisionTiles;
         for (let i = 0; i < collisionTiles.length; i++)
         {
-            if(collisionTiles[i].tile == "body"){
-                for(let j = 0; j < this.playerBodies.length; j++){
-                    if(collisionTiles[i].position == this.playerBodies[j].position){
-                        if(this.position.y + this.displaySize.y/2>= this.playerBodies[j].position.y)
+            if (collisionTiles[i].tile == "body")
+            {
+                for (let j = 0; j < this.playerBodies.length; j++)
+                {
+                    if (collisionTiles[i].position == this.playerBodies[j].position)
+                    {
+                        if (this.position.y + this.displaySize.y / 2 >= this.playerBodies[j].position.y)
                             this.playerBodies[j].horizontalMovement(p, this.playerMovement.velocity.x, collidableTiles);
-                        }
                     }
+                }
             }
             if (collisionTiles[i].tile.tileIndex == 12)
             {
-                let playerBodyOffset = new Vector2(collisionTiles[i].tile.position.x > this.position.x ? this.playerMovement.velocity.x : -this.playerMovement.velocity.x, collisionTiles[i].tile.position.y > this.position.y  + this.displaySize.y/2 ? collisionTiles[i].tile.displaySize - 1 : -1);
+                let playerBodyOffset = new Vector2(collisionTiles[i].tile.position.x > this.position.x ? this.playerMovement.velocity.x : -this.playerMovement.velocity.x, collisionTiles[i].tile.position.y > this.position.y + this.displaySize.y / 2 ? collisionTiles[i].tile.displaySize - 1 : -1);
                 this.playerMovement.setPosition(new Vector2(500, 500));
                 console.log(playerBodyOffset);
                 let playerBody = new PlayerBody(new Vector2(this.position.x + playerBodyOffset.x, this.position.y + playerBodyOffset.y), this.size, this.displaySize);
@@ -65,8 +69,10 @@ export class Player
         this.draw(p, playerImage);
     }
 
-    updatePlayerBodies(p, gravitationalConstant, collidableTiles, playerImage){
-        for(let i = 0; i < this.playerBodies.length; i++){
+    updatePlayerBodies(p, gravitationalConstant, collidableTiles, playerImage)
+    {
+        for (let i = 0; i < this.playerBodies.length; i++)
+        {
             this.playerBodies[i].update(p, gravitationalConstant, collidableTiles, playerImage);
         }
     }
