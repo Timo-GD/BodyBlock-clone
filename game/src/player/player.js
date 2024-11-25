@@ -30,6 +30,7 @@ export class Player
             this.playerBodies[i].collider.tile = "body";
             collidableTiles.push(this.playerBodies[i].collider);
         }
+
         this.updatePlayerBodies(p, gravitationalConstant, collidableTiles, playerImage);
 
         this.playerMovement.movement(p, gravitationalConstant, collidableTiles, p.width);
@@ -52,7 +53,7 @@ export class Player
                     if (collisionTiles[i].position == this.playerBodies[j].position)
                     {
                         if (this.position.y + this.displaySize.y / 2 >= this.playerBodies[j].position.y)
-                            this.playerBodies[j].horizontalMovement(p, this.playerMovement.velocity.x, collidableTiles);
+                            this.playerBodies[j].horizontalMovement(this.playerMovement.velocity.x);
                     }
                 }
             }
@@ -73,7 +74,9 @@ export class Player
     {
         for (let i = 0; i < this.playerBodies.length; i++)
         {
-            this.playerBodies[i].update(p, gravitationalConstant, collidableTiles, playerImage);
+            this.playerBodies[i].update(p, gravitationalConstant, collidableTiles);
+            this.playerBodies[i].draw(p, playerImage, this.displaySize);
+
         }
     }
 
