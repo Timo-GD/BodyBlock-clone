@@ -48,6 +48,6 @@ export default function sketch(p)
 
         const collidableTiles = renderTileMap(p, tileMap, tilesetManager);
 
-        player.update(p, gravitationalConstant, collidableTiles, playerImage);
+        player.update(p, gravitationalConstant, collidableTiles, playerImage, tilesetManager);
     };
 }
