@@ -111,9 +111,6 @@ export class PlayerBody
 			closeTiles.splice(selfTileIndex, 1);
 		}
 
-		// for (let i = 0; i < closeTiles.length; i++)
-		// 	closeTiles[i].draw(p, 0, 255, 255);
-
 		const maxCollisionPasses = 3;
 		let collisionOccurred = true;
 		let passCount = 0;
@@ -158,8 +155,6 @@ export class PlayerBody
 
 		if (!tile.checkCollision(tile, this.collider))
 			return false;
-
-		//tile.draw(p, 255, 0, 0);
 
 		const offset = .01;
 
