@@ -2,6 +2,7 @@ import { PlayerMovement } from "./movement/playerMovement";
 import { Vector2 } from "../framework/vector2";
 import { HealthSystem } from "./healthSystem";
 import { PlayerBody } from "./playerBody";
+import { Collider } from "../framework/collider";
 
 export class Player
 {
@@ -22,7 +23,7 @@ export class Player
         this.healthSystem = new HealthSystem(100);
     }
 
-    update(p, gravitationalConstant, collidableTiles, playerImage, tilesetManager)
+    update(p, gravitationalConstant, collidableTiles, playerImage, tilesetManager, deadPlayerImage)
     {
         for (let i = 0; i < this.playerBodies.length; i++)
         {
@@ -35,7 +36,7 @@ export class Player
         // collidableTiles.push(collider);
         
 
-        this.updatePlayerBodies(p, gravitationalConstant, collidableTiles, playerImage);
+        this.updatePlayerBodies(p, gravitationalConstant, collidableTiles, deadPlayerImage);
         this.playerMovement.movement(p, gravitationalConstant, collidableTiles, p.width);
 
 
@@ -61,7 +62,7 @@ export class Player
                     }
                 }
             }
-            
+
             if (tilesetManager.damageTiles.includes(collisionTiles[i].tile.tileIndex))
             {
                 let playerBodyOffset = new Vector2(collisionTiles[i].tile.position.x > this.position.x ? this.playerMovement.velocity.x : -this.playerMovement.velocity.x, collisionTiles[i].tile.position.y > this.position.y + this.displaySize.y / 2 ? collisionTiles[i].tile.displaySize - 1 : -1);
@@ -75,12 +76,12 @@ export class Player
         this.draw(p, playerImage);
     }
 
-    updatePlayerBodies(p, gravitationalConstant, collidableTiles, playerImage)
+    updatePlayerBodies(p, gravitationalConstant, collidableTiles, deadPlayerImage)
     {
         for (let i = 0; i < this.playerBodies.length; i++)
         {
             this.playerBodies[i].update(p, gravitationalConstant, collidableTiles);
-            this.playerBodies[i].draw(p, playerImage, this.displaySize);
+            this.playerBodies[i].draw(p, deadPlayerImage, this.displaySize);
 
         }
     }
