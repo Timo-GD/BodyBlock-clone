@@ -59,10 +59,21 @@ export class Player
 
             if (tilesetManager.damageTiles.includes(collisionTiles[i].tile.tileIndex))
             {
-                let playerBodyOffset = new Vector2(collisionTiles[i].tile.position.x > this.position.x ? this.playerMovement.velocity.x : -this.playerMovement.velocity.x, collisionTiles[i].tile.position.y > this.position.y + this.displaySize.y / 2 ? collisionTiles[i].tile.displaySize - 1 : -1);
                 this.playerMovement.setPosition(new Vector2(500, 500));
-                console.log(playerBodyOffset);
-                let playerBody = new PlayerBody(new Vector2(this.position.x + playerBodyOffset.x, this.position.y + playerBodyOffset.y), this.size, this.lastDirection);
+
+                let playerBodyOffset = new Vector2
+                (
+                    collisionTiles[i].tile.position.x > this.position.x ? this.playerMovement.velocity.x : -this.playerMovement.velocity.x,
+                    collisionTiles[i].tile.position.y > this.position.y + this.displaySize.y / 2 ? collisionTiles[i].tile.displaySize - 1 : -1
+                );
+
+                let playerBody = new PlayerBody
+                (
+                    new Vector2(this.position.x + playerBodyOffset.x, this.position.y + playerBodyOffset.y),
+                    this.size,
+                    this.lastDirection
+                );
+
                 this.playerBodies.push(playerBody);
             }
         }
