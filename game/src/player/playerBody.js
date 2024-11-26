@@ -3,11 +3,12 @@ import { Collider } from "../framework/collider";
 
 export class PlayerBody
 {
-	constructor(position, objectSize)
+	constructor(position, objectSize, playerDirection)
 	{
 		// Transform
 		this.position = position;
 		this.objectSize = objectSize;
+		this.playerDirection = playerDirection;
 
 		// Movement
 		this.velocity = new Vector2(0, 0);
@@ -29,9 +30,15 @@ export class PlayerBody
 	draw(p, image, drawSize)
 	{
 		p.push();
-		p.translate(this.position.x - this.objectSize.x/4, this.position.y);
+		
+		let newPosition = new Vector2(this.position.x, this.position.y);
+		let addition = this.playerDirection > 0 ? -this.objectSize.x/4 : this.objectSize.x * 1.2;
+		newPosition.x += addition;
+
+		p.translate(newPosition.x, newPosition.y);
+		p.scale(this.playerDirection, 1);
 		p.image(image, 0, 0, drawSize.x, drawSize.y);
-		p.pop();
+		p.pop(); 
 	}
 
 	update(p, gravitationalConstant, collidableTiles, canvasWidth)
