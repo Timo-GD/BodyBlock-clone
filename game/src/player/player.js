@@ -1,7 +1,6 @@
 import { PlayerMovement } from "./movement/playerMovement";
 import { Vector2 } from "../framework/vector2";
 import { HealthSystem } from "./healthSystem";
-import { Vector } from "p5";
 import { PlayerBody } from "./playerBody";
 
 export class Player
@@ -23,7 +22,7 @@ export class Player
         this.healthSystem = new HealthSystem(100);
     }
 
-    update(p, gravitationalConstant, collidableTiles, playerImage)
+    update(p, gravitationalConstant, collidableTiles, playerImage, tilesetManager)
     {
         for (let i = 0; i < this.playerBodies.length; i++)
         {
@@ -31,9 +30,9 @@ export class Player
             collidableTiles.push(this.playerBodies[i].collider);
         }
 
-        let collider = new Collider(new Vector2(this.position.x, this.position.y + 2));
-        collider.tile = "player";
-        collidableTiles.push(collider);
+        // let collider = new Collider(new Vector2(this.position.x, this.position.y + 2));
+        // collider.tile = "player";
+        // collidableTiles.push(collider);
         
 
         this.updatePlayerBodies(p, gravitationalConstant, collidableTiles, playerImage);
@@ -62,7 +61,8 @@ export class Player
                     }
                 }
             }
-            if (collisionTiles[i].tile.tileIndex == 12)
+            
+            if (tilesetManager.damageTiles.includes(collisionTiles[i].tile.tileIndex))
             {
                 let playerBodyOffset = new Vector2(collisionTiles[i].tile.position.x > this.position.x ? this.playerMovement.velocity.x : -this.playerMovement.velocity.x, collisionTiles[i].tile.position.y > this.position.y + this.displaySize.y / 2 ? collisionTiles[i].tile.displaySize - 1 : -1);
                 this.playerMovement.setPosition(new Vector2(500, 500));
