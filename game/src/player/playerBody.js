@@ -30,7 +30,7 @@ export class PlayerBody
 	draw(p, image, drawSize)
 	{
 		p.push();
-		
+
 		let newPosition = new Vector2(this.position.x, this.position.y);
 		let addition = this.playerDirection > 0 ? -this.objectSize.x/4 : this.objectSize.x * 1.2;
 		newPosition.x += addition;
@@ -38,7 +38,7 @@ export class PlayerBody
 		p.translate(newPosition.x, newPosition.y);
 		p.scale(this.playerDirection, 1);
 		p.image(image, 0, 0, drawSize.x, drawSize.y);
-		p.pop(); 
+		p.pop();
 	}
 
 	update(p, gravitationalConstant, collidableTiles, canvasWidth)
@@ -111,8 +111,8 @@ export class PlayerBody
 			closeTiles.splice(selfTileIndex, 1);
 		}
 
-		for (let i = 0; i < closeTiles.length; i++)
-			closeTiles[i].draw(p, 0, 255, 255);
+		// for (let i = 0; i < closeTiles.length; i++)
+		// 	closeTiles[i].draw(p, 0, 255, 255);
 
 		const maxCollisionPasses = 3;
 		let collisionOccurred = true;
@@ -159,7 +159,7 @@ export class PlayerBody
 		if (!tile.checkCollision(tile, this.collider))
 			return false;
 
-		tile.draw(p, 255, 0, 0);
+		//tile.draw(p, 255, 0, 0);
 
 		const offset = .01;
 
@@ -174,13 +174,12 @@ export class PlayerBody
 		{
 			this.position.x = tile.l - this.objectSize.x - offset;
 			this.velocity.x = 0;
-			console.log("left");
+			this.isPushable = false;
 		}
 		else if (oldPlayer.l >= tile.r && this.collider.l < tile.r)
 		{
 			this.position.x = tile.r + offset;
 			this.velocity.x = 0;
-			console.log("right");
 			this.isPushable = false;
 		}
 		else if (oldPlayer.t >= tile.b && this.collider.t < tile.b)
@@ -188,8 +187,6 @@ export class PlayerBody
 			this.position.y = tile.b + offset;
 			this.velocity.y = 0;
 			this.appliedVerticalForce = 10;
-			console.log("top");
-			this.isPushable = false;
 		}
 
 		return true;

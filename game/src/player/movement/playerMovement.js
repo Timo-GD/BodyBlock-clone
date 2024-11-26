@@ -200,8 +200,8 @@ export class PlayerMovement
 			Math.abs(tile.position.y - this.position.y) < this.objectSize.y * 2
 		);
 
-		for (let i = 0; i < closeTiles.length; i++)
-			closeTiles[i].draw(p, 0, 255, 255);
+		// for (let i = 0; i < closeTiles.length; i++)
+		// 	closeTiles[i].draw(p, 0, 255, 255);
 
 		const maxCollisionPasses = 3;
 		let collisionOccurred = true;
@@ -248,7 +248,7 @@ export class PlayerMovement
 		if (!tile.checkCollision(tile, this.collider))
 			return false;
 
-		tile.draw(p);
+		//tile.draw(p);
 
 		const offset = .01;
 

@@ -44,6 +44,7 @@ export default function sketch(p)
         tileMap = parseTileMap(mapData);
 
         p.noSmooth();
+        p.frameRate(58);
     };
 
     p.draw = () =>

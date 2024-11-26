@@ -34,7 +34,6 @@ export class Player
         this.updatePlayerBodies(p, gravitationalConstant, collidableTiles, deadPlayerImage);
         this.playerMovement.movement(p, gravitationalConstant, collidableTiles, p.width);
 
-
         this.position = this.playerMovement.position;
         this.velocity = this.playerMovement.velocity;
 
