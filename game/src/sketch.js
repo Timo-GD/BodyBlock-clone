@@ -11,6 +11,7 @@ export default function sketch(p)
     let playerBody;
     let playerImage;
     let deadPlayerImage;
+    let playerArmImage;
     let backgroundImage;
     let gravitationalConstant = -9.81;
     let tileset;
@@ -30,6 +31,7 @@ export default function sketch(p)
         playerImage = p.loadImage('assets/images/player.png');
         deadPlayerImage = p.loadImage('assets/images/playerDead.png');
         backgroundImage = p.loadImage('assets/images/background.png');
+        playerArmImage = p.loadImage('assets/images/playerArm.png');
     };
 
     p.setup = () =>
@@ -53,6 +55,6 @@ export default function sketch(p)
 
         const collidableTiles = renderTileMap(p, tileMap, tilesetManager);
 
-        player.update(p, gravitationalConstant, collidableTiles, playerImage, tilesetManager, deadPlayerImage);
+        player.update(p, gravitationalConstant, collidableTiles, playerImage, tilesetManager, deadPlayerImage, playerArmImage);
     };
 }
