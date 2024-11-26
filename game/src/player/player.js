@@ -1,6 +1,8 @@
 import { PlayerMovement } from "./movement/playerMovement";
 import { Vector2 } from "../framework/vector2";
 import { HealthSystem } from "./healthSystem";
+import { PlayerBody } from "./playerBody";
+import { Collider } from "../framework/collider";
 
 export class Player
 {
@@ -12,6 +14,7 @@ export class Player
         this.displaySize = displaySize;
         this.lastDirection = 1;
         this.setup();
+        this.playerBodies = [];
     }
 
     setup()
@@ -20,10 +23,19 @@ export class Player
         this.healthSystem = new HealthSystem(100);
     }
 
-    update(p, gravitationalConstant, collidableTiles, playerImage, tilesetManager)
+    update(p, gravitationalConstant, collidableTiles, playerImage, tilesetManager, deadPlayerImage)
     {
-        if (!this.healthSystem.isDead())
-            this.velocity = this.playerMovement.movement(p, gravitationalConstant, collidableTiles, p.width);
+        for (let i = 0; i < this.playerBodies.length; i++)
+        {
+            this.playerBodies[i].collider.tile = "body";
+            collidableTiles.push(this.playerBodies[i].collider);
+        }
+
+        this.updatePlayerBodies(p, gravitationalConstant, collidableTiles, deadPlayerImage);
+        this.playerMovement.movement(p, gravitationalConstant, collidableTiles, p.width);
+
+        this.position = this.playerMovement.position;
+        this.velocity = this.playerMovement.velocity;
 
         if (this.velocity.x > 0)
             this.lastDirection = 1;
@@ -31,18 +43,52 @@ export class Player
             this.lastDirection = -1;
 
         let collisionTiles = this.playerMovement.collisionTiles;
-
         for (let i = 0; i < collisionTiles.length; i++)
         {
-            if (tilesetManager.damageTiles.includes(collisionTiles[i].tileIndex))
+            if (collisionTiles[i].tile == "body")
             {
-                this.velocity.y = 0;
-                this.position = new Vector2(this.position.x, collisionTiles[i].position.y - (this.size.y/2));
-                this.healthSystem.kill();
+                for (let j = 0; j < this.playerBodies.length; j++)
+                {
+                    if (collisionTiles[i].position == this.playerBodies[j].position)
+                    {
+                        if (this.position.y + this.displaySize.y / 2 >= this.playerBodies[j].position.y)
+                            this.playerBodies[j].horizontalMovement(this.playerMovement.velocity.x);
+                    }
+                }
+            }
+
+            if (tilesetManager.damageTiles.includes(collisionTiles[i].tile.tileIndex))
+            {
+                this.playerMovement.setPosition(new Vector2(500, 500));
+
+                let playerBodyOffset = new Vector2
+                (
+                    collisionTiles[i].tile.position.x > this.position.x ? this.playerMovement.velocity.x : -this.playerMovement.velocity.x,
+                    collisionTiles[i].tile.position.y > this.position.y + this.displaySize.y / 2 ? collisionTiles[i].tile.displaySize - 1 : -1
+                );
+
+                let playerBody = new PlayerBody
+                (
+                    new Vector2(this.position.x + playerBodyOffset.x, this.position.y + playerBodyOffset.y),
+                    this.size,
+                    this.lastDirection
+                );
+
+                this.playerBodies.push(playerBody);
             }
         }
 
         this.draw(p, playerImage);
+    }
+
+    updatePlayerBodies(p, gravitationalConstant, collidableTiles, deadPlayerImage)
+    {
+        for (let i = 0; i < this.playerBodies.length; i++)
+        {
+            this.playerBodies[i].update(p, gravitationalConstant, collidableTiles);
+            this.playerBodies[i].draw(p, deadPlayerImage, this.displaySize);
+
+        }
     }
 
     draw(p, playerImage)

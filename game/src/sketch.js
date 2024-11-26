@@ -2,12 +2,15 @@ import { Player } from './player/player.js';
 import { Vector2 } from './framework/vector2.js';
 import { TilesetManager } from './level editor/tilesetManager.js';
 import { parseTileMap, renderTileMap } from './level editor/tileMapParser.js';
+import { PlayerBody } from './player/playerBody.js';
 
 export default function sketch(p)
 {
     let img;
     let player;
+    let playerBody;
     let playerImage;
+    let deadPlayerImage;
     let backgroundImage;
     let gravitationalConstant = -9.81;
     let tileset;
@@ -25,6 +28,7 @@ export default function sketch(p)
         tileset = p.loadImage('assets/images/BasicTileset.png');
         mapData = p.loadJSON('assets/levels/TestLevel.json');
         playerImage = p.loadImage('assets/images/player.png');
+        deadPlayerImage = p.loadImage('assets/images/playerDead.png');
         backgroundImage = p.loadImage('assets/images/background.png');
     };
 
@@ -34,12 +38,13 @@ export default function sketch(p)
         const canvasHeight = mapData.height * DISPLAY_TILE_SIZE;
         p.createCanvas(canvasWidth, canvasHeight);
 
-        player = new Player(new Vector2(canvasWidth/2, canvasHeight/2), new Vector2(DISPLAY_TILE_SIZE * 1.35, DISPLAY_TILE_SIZE * 2), PLAYER_SIZE);
+        player = new Player(new Vector2(canvasWidth/2, canvasHeight/2), new Vector2(DISPLAY_TILE_SIZE * 1.35, DISPLAY_TILE_SIZE * 1.9), PLAYER_SIZE);
 
         tilesetManager = new TilesetManager(tileset, ORIGINAL_TILE_SIZE, SCALE_FACTOR);
         tileMap = parseTileMap(mapData);
 
         p.noSmooth();
+        p.frameRate(58);
     };
 
     p.draw = () =>
@@ -48,6 +53,6 @@ export default function sketch(p)
 
         const collidableTiles = renderTileMap(p, tileMap, tilesetManager);
 
-        player.update(p, gravitationalConstant, collidableTiles, playerImage, tilesetManager);
+        player.update(p, gravitationalConstant, collidableTiles, playerImage, tilesetManager, deadPlayerImage);
     };
 }

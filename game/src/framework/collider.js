@@ -6,6 +6,7 @@ export class Collider
     {
         this.position = position;
         this.size = size;
+        this.tile = null;
         this.updateBounds();
     }
 
