@@ -10,6 +10,10 @@ export class PlayerBody
 		this.objectSize = objectSize;
 		this.playerDirection = playerDirection;
 
+		// Rotating
+		this.rotation = 0;
+		this.hasRotated = false;
+
 		// Movement
 		this.velocity = new Vector2(0, 0);
 		this.acceleration = 0.75;
@@ -29,6 +33,12 @@ export class PlayerBody
 
 	draw(p, image, drawSize)
 	{
+		if (!this.hasRotated)
+		{
+			this.rotation = p.random(-.1, .1);
+			this.hasRotated = true;
+		}
+
 		p.push();
 
 		let newPosition = new Vector2(this.position.x, this.position.y);
@@ -36,6 +46,7 @@ export class PlayerBody
 		newPosition.x += addition;
 
 		p.translate(newPosition.x, newPosition.y);
+		p.rotate(this.rotation);
 		p.scale(this.playerDirection, 1);
 		p.image(image, 0, 0, drawSize.x, drawSize.y);
 		p.pop();

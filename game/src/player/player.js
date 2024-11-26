@@ -23,7 +23,7 @@ export class Player
         this.healthSystem = new HealthSystem(100);
     }
 
-    update(p, gravitationalConstant, collidableTiles, playerImage, tilesetManager, deadPlayerImage)
+    update(p, gravitationalConstant, collidableTiles, playerImage, tilesetManager, deadPlayerImage, playerArmImage)
     {
         for (let i = 0; i < this.playerBodies.length; i++)
         {
@@ -78,7 +78,7 @@ export class Player
             }
         }
 
-        this.draw(p, playerImage);
+        this.draw(p, playerImage, playerArmImage);
     }
 
     updatePlayerBodies(p, gravitationalConstant, collidableTiles, deadPlayerImage)
@@ -91,19 +91,27 @@ export class Player
         }
     }
 
-    draw(p, playerImage)
+    draw(p, playerImage, playerArmImage)
     {
         let angle = Math.atan2(this.velocity.x, 35);
+        let Armangle = Math.atan2(this.velocity.x, 15);
 
         p.push();
         p.translate(this.position.x + this.size.x / 2, this.position.y + this.size.y / 2);
         p.rotate(angle);
-
         if (this.lastDirection < 0)
             p.scale(-1, 1);
-
         p.image(playerImage, -this.displaySize.x / 2, -this.displaySize.y / 2, this.displaySize.x, this.displaySize.y);
+        p.pop();
 
+        p.push();
+        p.translate(this.position.x + this.size.x / 2, this.position.y + this.size.y / 2);
+        p.rotate(Armangle);
+
+        let yScale = this.velocity.y < 0 ? 1 : -1;
+        let xScale = this.lastDirection < 0 ? -1 : 1;
+        p.scale(xScale, yScale);
+        p.image(playerArmImage, -this.displaySize.x / 2, -this.displaySize.y / 2, this.displaySize.x, this.displaySize.y);
         p.pop();
     }
 }
