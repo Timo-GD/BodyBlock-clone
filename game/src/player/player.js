@@ -31,11 +31,6 @@ export class Player
             collidableTiles.push(this.playerBodies[i].collider);
         }
 
-        let collider = new Collider(new Vector2(this.position.x, this.position.y + 3), new Vector2(this.displaySize.x/2, this.displaySize.y));
-        collider.tile = "player";
-        collidableTiles.push(collider);
-        
-
         this.updatePlayerBodies(p, gravitationalConstant, collidableTiles, deadPlayerImage);
         this.playerMovement.movement(p, gravitationalConstant, collidableTiles, p.width);
 
