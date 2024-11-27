@@ -31,7 +31,6 @@ export class LevelSelector{
         if(this.levelSelected == -1){
             p.push();
             p.fill(255);
-            //console.log(this.buttonPositions[1].x)
             p.rect(this.position.x, this.position.y, this.size.x, this.size.y);
             for(let button = 0; button < this.buttonPositions.length; button++){
                 p.fill(0);
