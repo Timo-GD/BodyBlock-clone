@@ -14,6 +14,7 @@ export class TilesetManager
             21, 24, 25, 26, 27
         ];
         this.damageTiles = [6, 7, 8, 9, 26, 27];
+        this.spawnTile = 65;
         this.sliceTileset();
     }
 

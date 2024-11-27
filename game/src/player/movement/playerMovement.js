@@ -67,7 +67,7 @@ export class PlayerMovement
 		return input;
 	}
 
-	movement(p, gravitationalConstant, collidableTiles, canvasWidth)
+	movement(p, level, canvasWidth)
 	{
 		let input = this.input(p);
 		let shouldJump = input.y == 1;
@@ -76,20 +76,17 @@ export class PlayerMovement
 		//the velocity can not pass the maximum or minimum velocity.
 		this.velocity.x = Math.max(this.minVelocity, Math.min(this.maxVelocity, this.velocity.x));
 
-		this.checkCollisions(p, collidableTiles, canvasWidth);
+		this.checkCollisions(p, level.collidableTiles, canvasWidth);
 		this.horizontalMovement(input);
 		this.verticalMovement(p, shouldJump, shouldFall);
 
 		//when grounded reset the gravity to zero
-		this.gravity = this.grounded ? 0 : this.mass * gravitationalConstant;
+		this.gravity = this.grounded ? 0 : this.mass * level.gravity;
 
 		//add all the forces to the locations
 		this.velocity.y = this.appliedVerticalForce + this.gravity
 		this.position.x += this.velocity.x;
 		this.position.y -= this.velocity.y;
-
-		// p.fill(255, 0, 0);
-		// p.rect(this.position.x, this.position.y, this.objectSize.x, this.objectSize.y);
 
 		return this.velocity;
 	}
