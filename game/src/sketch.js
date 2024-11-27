@@ -63,9 +63,11 @@ export default function sketch(p)
     p.draw = () =>
     {
         p.background(backgroundImage);
-
-        level.collidableTiles = renderTileMap(p, level);
-        player.update(p, level, playerImage, deadPlayerImage, playerArmImage);
+        if(levelSelector.levelSelected != -1){
+            level.collidableTiles = renderTileMap(p, level);
+            player.update(p, level, playerImage, deadPlayerImage, playerArmImage);
+        }
+        
 
         levelSelector.update(p, levels, DISPLAY_TILE_SIZE, levels);
 
