@@ -5,6 +5,8 @@ export class LevelSelector{
         this.position = position;
         this.size = size;
         this.buttonPositions = [];
+        this.previousButtonPositions = [];
+        this.previousButtonSize = [];
         this.buttonSizes = [];
     }
 
@@ -13,20 +15,44 @@ export class LevelSelector{
         p.fill(255);
         p.rect(this.position.x, this.position.y, this.size.x, this.size.y); 
         for(let i = 0; i < 2; i++){
-            p.fill(0)
             let buttonPosition = new Vector2(this.position.x + tileSize * (5 + (i * 3)), this.position.y + tileSize * (5 + (i * 3)));
             this.buttonPositions.push(buttonPosition);
-            this.buttonSizes.push(buttonPosition);
+            this.previousButtonPositions.push(buttonPosition);
             let buttonSize = new Vector2(tileSize * 2, tileSize * 2);
-            p.rect(buttonPosition.x, buttonPosition.y, buttonSize.x, buttonSize.y);
+            this.buttonSizes.push(buttonSize);
+            this.previousButtonSize.push(buttonSize);
         }
+        for(let button = 0; button < this.buttonPositions.length; button++){
+            p.fill(0);
+            p.rect(this.buttonPositions[button].x, this.buttonPositions[button].y, this.buttonSizes[button].x, this.buttonSizes[button].y);
+        }
+        
+
         p.pop();
     }
 
     update(p, levels, tileSize){
         this.draw(p, levels, tileSize);
+        this.selector(p, tileSize);
     }
 
-    selector(){
+    selector(p, tileSize){
+        for(let i = 0; i < this.buttonPositions.length; i++){
+            if(p.mouseX >= this.buttonPositions[i].x &&
+                p.mouseX <= this.buttonPositions[i].x + this.buttonSizes[i].x &&
+                p.mouseY >= this.buttonPositions[i].y &&
+                p.mouseY <= this.buttonPositions[i].y + this.buttonSizes[i].y
+            ){
+                if(this.buttonSizes[i].x <= tileSize * 2.2){
+                    this.buttonSizes[i].x += 1;
+                    this.buttonSizes[i].y += 1;
+                    this.buttonPositions[i].x -= .5;
+                    this.buttonPositions[i].y -= .5;
+                }
+            } else {
+                this.buttonSizes[i] = this.previousButtonSize[i];
+                this.buttonPositions[i] = this.previousButtonSize[i];
+            }
+        }
     }
 }
