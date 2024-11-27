@@ -19,8 +19,8 @@ export default function sketch(p)
     let tileMap;
     let mapData;
 
-    const ORIGINAL_TILE_SIZE = 16;
-    const SCALE_FACTOR = 1.5;
+    const ORIGINAL_TILE_SIZE = 32;
+    const SCALE_FACTOR = 0.75;
     const DISPLAY_TILE_SIZE = ORIGINAL_TILE_SIZE * SCALE_FACTOR;
     const PLAYER_SIZE = new Vector2(DISPLAY_TILE_SIZE * 2, DISPLAY_TILE_SIZE * 2);
 

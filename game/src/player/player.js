@@ -59,7 +59,7 @@ export class Player
 
             if (tilesetManager.damageTiles.includes(collisionTiles[i].tile.tileIndex))
             {
-                this.playerMovement.setPosition(new Vector2(500, 500));
+                this.playerMovement.setPosition(new Vector2(30, 500));
 
                 let playerBodyOffset = new Vector2
                 (
