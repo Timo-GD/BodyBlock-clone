@@ -53,7 +53,8 @@ export default function sketch(p)
 
         level = new Level(tilesetManager, tileMap, gravitationalConstant);
         levels.push(level);
-        levelSelector = new LevelSelector(new Vector2(0, 0), new Vector2(canvasWidth, canvasHeight));
+        let amountOfLevels = levels.length;
+        levelSelector = new LevelSelector(new Vector2(0, 0), new Vector2(canvasWidth, canvasHeight), DISPLAY_TILE_SIZE, amountOfLevels);
 
         p.noSmooth();
         p.frameRate(58);
@@ -66,8 +67,7 @@ export default function sketch(p)
         level.collidableTiles = renderTileMap(p, level);
         player.update(p, level, playerImage, deadPlayerImage, playerArmImage);
 
-
-        levelSelector.update(p, levels, DISPLAY_TILE_SIZE);
+        levelSelector.update(p, levels, DISPLAY_TILE_SIZE, levels);
 
     };
 }
