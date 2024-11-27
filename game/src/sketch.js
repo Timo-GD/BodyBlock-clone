@@ -4,6 +4,7 @@ import { TilesetManager } from './level editor/tilesetManager.js';
 import { parseTileMap, renderTileMap } from './level editor/tileMapParser.js';
 import { PlayerBody } from './player/playerBody.js';
 import { Level } from './level editor/level.js';
+import { LevelSelector } from './level editor/levelSelector.js';
 
 export default function sketch(p)
 {
@@ -21,6 +22,8 @@ export default function sketch(p)
     let mapData;
 
     let level;
+    let levelSelector;
+    let levels = [];
 
     const ORIGINAL_TILE_SIZE = 32;
     const SCALE_FACTOR = 0.75;
@@ -49,6 +52,8 @@ export default function sketch(p)
         tileMap = parseTileMap(mapData);
 
         level = new Level(tilesetManager, tileMap, gravitationalConstant);
+        levels.push(level);
+        levelSelector = new LevelSelector(new Vector2(0, 0), new Vector2(canvasWidth, canvasHeight));
 
         p.noSmooth();
         p.frameRate(58);
@@ -59,7 +64,10 @@ export default function sketch(p)
         p.background(backgroundImage);
 
         level.collidableTiles = renderTileMap(p, level);
-
         player.update(p, level, playerImage, deadPlayerImage, playerArmImage);
+
+
+        levelSelector.update(p, levels, DISPLAY_TILE_SIZE);
+
     };
 }
