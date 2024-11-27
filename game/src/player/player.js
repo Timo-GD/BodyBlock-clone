@@ -23,16 +23,16 @@ export class Player
         this.healthSystem = new HealthSystem(100);
     }
 
-    update(p, gravitationalConstant, collidableTiles, playerImage, tilesetManager, deadPlayerImage, playerArmImage)
+    update(p, level, playerImage, deadPlayerImage, playerArmImage)
     {
         for (let i = 0; i < this.playerBodies.length; i++)
         {
             this.playerBodies[i].collider.tile = "body";
-            collidableTiles.push(this.playerBodies[i].collider);
+            level.collidableTiles.push(this.playerBodies[i].collider);
         }
 
-        this.updatePlayerBodies(p, gravitationalConstant, collidableTiles, deadPlayerImage);
-        this.playerMovement.movement(p, gravitationalConstant, collidableTiles, p.width);
+        this.updatePlayerBodies(p, level, deadPlayerImage);
+        this.playerMovement.movement(p, level, p.width);
 
         this.position = this.playerMovement.position;
         this.velocity = this.playerMovement.velocity;
@@ -57,10 +57,8 @@ export class Player
                 }
             }
 
-            if (tilesetManager.damageTiles.includes(collisionTiles[i].tile.tileIndex))
+            if (level.tilesetManager.damageTiles.includes(collisionTiles[i].tile.tileIndex))
             {
-                this.playerMovement.setPosition(new Vector2(500, 500));
-
                 let playerBodyOffset = new Vector2
                 (
                     collisionTiles[i].tile.position.x > this.position.x ? this.playerMovement.velocity.x : -this.playerMovement.velocity.x,
@@ -75,19 +73,27 @@ export class Player
                 );
 
                 this.playerBodies.push(playerBody);
+
+                let spawnLocation = level.findTile(level.tilesetManager.spawnTile);
+
+                spawnLocation.x *= level.tilesetManager.displayTileSize;
+                spawnLocation.y *= level.tilesetManager.displayTileSize;
+                spawnLocation.y -= this.size.y;
+
+                this.position = spawnLocation;
+                this.playerMovement.setPosition(spawnLocation);
             }
         }
 
         this.draw(p, playerImage, playerArmImage);
     }
 
-    updatePlayerBodies(p, gravitationalConstant, collidableTiles, deadPlayerImage)
+    updatePlayerBodies(p, level, deadPlayerImage)
     {
         for (let i = 0; i < this.playerBodies.length; i++)
         {
-            this.playerBodies[i].update(p, gravitationalConstant, collidableTiles);
+            this.playerBodies[i].update(p, level.gravity, level.collidableTiles);
             this.playerBodies[i].draw(p, deadPlayerImage, this.displaySize);
-
         }
     }
 
