@@ -229,8 +229,10 @@ export class PlayerMovement
 		}
 		else if (this.position.x + this.objectSize.x > canvasWidth)
 		{
-			this.position.x = canvasWidth - this.objectSize.x;
-			this.velocity.x = 0;
+			console.log("next Level");
+
+			// this.position.x = canvasWidth - this.objectSize.x;
+			// this.velocity.x = 0;
 		}
 	}
 

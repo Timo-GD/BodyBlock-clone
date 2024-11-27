@@ -82,8 +82,6 @@ export class Player
 
                 this.position = spawnLocation;
                 this.playerMovement.setPosition(spawnLocation);
-
-                console.log(level.spawnLocation);
             }
         }
 
@@ -96,7 +94,6 @@ export class Player
         {
             this.playerBodies[i].update(p, level.gravity, level.collidableTiles);
             this.playerBodies[i].draw(p, deadPlayerImage, this.displaySize);
-
         }
     }
 
