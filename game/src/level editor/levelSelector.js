@@ -47,13 +47,14 @@ export class LevelSelector{
         this.draw(p, levels, levelButtonImage);
         if (p.keyIsDown(27))
             this.levelSelected = -1;
+        
         if(this.levelSelected == -1){
             player.playerBodies = [];
-            this.selector(p, levels);
+            this.selector(p, levels, player);
         }
     }
 
-    selector(p, levels){
+    selector(p, levels, player){
 
        
         for(let i = 0; i < this.buttonPositions.length; i++){
@@ -66,6 +67,7 @@ export class LevelSelector{
                     if(levels[i] == null){
                         return;
                     }
+                    player.spawnPlayer(levels[i])
                     this.levelSelected = i;
                     
                 } 
