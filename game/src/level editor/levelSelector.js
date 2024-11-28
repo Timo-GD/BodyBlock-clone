@@ -10,13 +10,11 @@ export class LevelSelector{
         this.previousButtonSize = [];
         this.buttonSizes = [];
         this.levelSelected = -1;
-        console.log(amountOfLevels)
         this.amountOfLevels = amountOfLevels;
         this.setup(this.tileSize, this.amountOfLevels);
     }
 
     setup(tileSize, amountOfLevels){
-        //console.log(amountOfLevels)
         for(let i = 0; i < amountOfLevels; i++){
             let buttonPosition = new Vector2(this.position.x + tileSize * (5 + (i * 3)), this.position.y + tileSize * (5 + (i * 3)));
             this.buttonPositions.push(buttonPosition);
@@ -57,12 +55,15 @@ export class LevelSelector{
                 }
 
                 // if(this.buttonSizes[i].x <= tileSize * 2.2){
-                //     this.buttonSizes[i].x += 1;
-                //     this.buttonSizes[i].y += 1;
-                //     this.buttonPositions[i].x -= .5;
-                //     this.buttonPositions[i].y -= .5;
+                //     console.log(this.buttonSizes[i]);
+                //     console.log(this.buttonPositions[i]);
+                //     this.buttonSizes[i].x += 5;
+                //     this.buttonSizes[i].y += 5;
+                //     this.buttonPositions[i].x -= 2.5;
+                //     this.buttonPositions[i].y -= 2.5;
                 // }
             } //else {
+                
             //     this.buttonSizes[i] = this.previousButtonSize[i];
             //     this.buttonPositions[i] = this.previousButtonSize[i];
             // }
