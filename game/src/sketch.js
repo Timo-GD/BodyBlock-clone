@@ -71,11 +71,12 @@ export default function sketch(p)
         if(levelSelector.levelSelected != -1)
         {
             let currentLevel = levels[levelSelector.levelSelected];
+            let nextLevel = levels[levelSelector.levelSelected + 1]
             currentLevel.collidableTiles = renderTileMap(p, currentLevel);
-            player.update(p, currentLevel, playerImage, deadPlayerImage, playerArmImage, levelSelector);
+            player.update(p, currentLevel, playerImage, deadPlayerImage, playerArmImage, levelSelector, nextLevel);
         }
 
-        levelSelector.update(p, levels, levelButtonImage);
+        levelSelector.update(p, levels, levelButtonImage, player);
 
     };
 }

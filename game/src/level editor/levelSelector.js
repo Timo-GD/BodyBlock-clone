@@ -43,11 +43,12 @@ export class LevelSelector{
         }
     }
 
-    update(p, levels, levelButtonImage){
+    update(p, levels, levelButtonImage, player){
         this.draw(p, levels, levelButtonImage);
         if (p.keyIsDown(27))
             this.levelSelected = -1;
         if(this.levelSelected == -1){
+            player.playerBodies = [];
             this.selector(p, levels);
         }
     }

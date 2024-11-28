@@ -24,7 +24,7 @@ export class Player
         this.healthSystem = new HealthSystem(100);
     }
 
-    update(p, level, playerImage, deadPlayerImage, playerArmImage, levelSelector)
+    update(p, level, playerImage, deadPlayerImage, playerArmImage, levelSelector, nextLevel)
     {
         for (let i = 0; i < this.playerBodies.length; i++)
         {
@@ -85,6 +85,7 @@ export class Player
                 this.playerMovement.setPosition(spawnLocation);
             }
         }
+
         if (this.position.x < 0)
         {
             this.position.x = 0;
@@ -93,7 +94,8 @@ export class Player
         else if (this.position.x + this.size.x > p.width)
         {
             this.playerBodies = [];
-            levelSelector.levelSelected += 1;
+            if(nextLevel != null)
+                levelSelector.levelSelected += 1;
 
             let spawnLocation = level.findTile(level.tilesetManager.spawnTile);
 
@@ -109,6 +111,8 @@ export class Player
         }
         this.draw(p, playerImage, playerArmImage);
     }
+
+    
 
     updatePlayerBodies(p, level, deadPlayerImage)
     {
