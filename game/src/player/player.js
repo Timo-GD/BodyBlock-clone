@@ -75,14 +75,8 @@ export class Player
 
                 this.playerBodies.push(playerBody);
 
-                let spawnLocation = level.findTile(level.tilesetManager.spawnTile);
-
-                spawnLocation.x *= level.tilesetManager.displayTileSize;
-                spawnLocation.y *= level.tilesetManager.displayTileSize;
-                spawnLocation.y -= this.size.y;
-
-                this.position = spawnLocation;
-                this.playerMovement.setPosition(spawnLocation);
+                this.spawnPlayer(level);
+                
             }
         }
 
@@ -97,7 +91,13 @@ export class Player
             if(nextLevel != null)
                 levelSelector.levelSelected += 1;
 
-            let spawnLocation = level.findTile(level.tilesetManager.spawnTile);
+            this.spawnPlayer(level);
+        }
+        this.draw(p, playerImage, playerArmImage);
+    }
+
+    spawnPlayer(level){
+        let spawnLocation = level.findTile(level.tilesetManager.spawnTile);
 
             spawnLocation.x *= level.tilesetManager.displayTileSize;
             spawnLocation.y *= level.tilesetManager.displayTileSize;
@@ -105,14 +105,7 @@ export class Player
 
             this.position = spawnLocation;
             this.playerMovement.setPosition(spawnLocation);
-
-            // this.position.x = canvasWidth - this.objectSize.x;
-            // this.velocity.x = 0;
-        }
-        this.draw(p, playerImage, playerArmImage);
     }
-
-    
 
     updatePlayerBodies(p, level, deadPlayerImage)
     {
