@@ -14,6 +14,7 @@ export default function sketch(p)
     let deadPlayerImage;
     let playerArmImage;
     let backgroundImage;
+    let levelButtonImage;
     let gravitationalConstant = -9.81;
     let tileset;
     let tilesetManager;
@@ -34,6 +35,7 @@ export default function sketch(p)
         deadPlayerImage = p.loadImage('assets/images/playerDead.png');
         backgroundImage = p.loadImage('assets/images/background.png');
         playerArmImage = p.loadImage('assets/images/playerArm.png');
+        levelButtonImage = p.loadImage('assets/images/levelButton.png')
 
         levelMaps = LoadLevelMaps(p, 2);
     };
@@ -73,7 +75,7 @@ export default function sketch(p)
             player.update(p, currentLevel, playerImage, deadPlayerImage, playerArmImage, levelSelector);
         }
 
-        levelSelector.update(p, levels);
+        levelSelector.update(p, levels, levelButtonImage);
 
     };
 }

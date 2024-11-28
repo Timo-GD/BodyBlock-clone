@@ -6,9 +6,7 @@ export class LevelSelector{
         this.size = size;
         this.tileSize = tileSize;
         this.buttonPositions = [];
-        this.previousButtonPositions = [];
-        this.previousButtonSize = [];
-        this.buttonSizes = [];
+        this.buttonSize = 0;
         this.levelSelected = -1;
         this.amountOfLevels = amountOfLevels;
         this.setup(this.tileSize, this.amountOfLevels);
@@ -19,15 +17,12 @@ export class LevelSelector{
             for(let height = 0; height < 3; height++){
                 let buttonPosition = new Vector2(this.position.x + tileSize * (5 + (height * 15)), this.position.y + tileSize * (5 + (width * 15 + 2)));
                 this.buttonPositions.push(buttonPosition);
-                this.previousButtonPositions.push(buttonPosition);
-                let buttonSize = new Vector2(tileSize * 7.5, tileSize * 7.5);
-                this.buttonSizes.push(buttonSize);
-                this.previousButtonSize.push(buttonSize);
+                this.buttonSize = new Vector2(tileSize * 7.5, tileSize * 7.5);
             }
         }
     }
 
-    draw(p, levels){
+    draw(p, levels, levelButtonImage){
         if(this.levelSelected == -1){
             p.push();
             p.fill(255);
@@ -38,49 +33,42 @@ export class LevelSelector{
                     return;
 
                 p.fill(0);
-                p.rect(this.buttonPositions[button].x, this.buttonPositions[button].y, this.buttonSizes[button].x, this.buttonSizes[button].y);
+                p.image(levelButtonImage, this.buttonPositions[button].x, this.buttonPositions[button].y, this.buttonSize.x, this.buttonSize.y);
                 p.fill(255);
                 p.textSize(100);
                 p.textAlign(p.CENTER);
-                p.text(button + 1, this.buttonPositions[button].x, this.buttonPositions[button].y + this.buttonSizes[button].y/8, this.buttonSizes[button].x, this.buttonSizes[button].y);
+                p.text(button + 1, this.buttonPositions[button].x, this.buttonPositions[button].y + this.buttonSize.y/8, this.buttonSize.x, this.buttonSize.y);
             }
             p.pop();
         }
     }
 
-    update(p, levels){
-        this.draw(p, levels);
-        this.selector(p);
-    }
-
-    selector(p){
-
+    update(p, levels, levelButtonImage){
+        this.draw(p, levels, levelButtonImage);
         if (p.keyIsDown(27))
             this.levelSelected = -1;
+        if(this.levelSelected == -1){
+            this.selector(p, levels);
+        }
+    }
 
+    selector(p, levels){
+
+       
         for(let i = 0; i < this.buttonPositions.length; i++){
             if(p.mouseX >= this.buttonPositions[i].x &&
-                p.mouseX <= this.buttonPositions[i].x + this.buttonSizes[i].x &&
+                p.mouseX <= this.buttonPositions[i].x + this.buttonSize.x &&
                 p.mouseY >= this.buttonPositions[i].y &&
-                p.mouseY <= this.buttonPositions[i].y + this.buttonSizes[i].y
+                p.mouseY <= this.buttonPositions[i].y + this.buttonSize.y
             ){
                 if(p.mouseIsPressed){
+                    if(levels[i] == null){
+                        return;
+                    }
                     this.levelSelected = i;
-                }
-
-                // if(this.buttonSizes[i].x <= tileSize * 2.2){
-                //     console.log(this.buttonSizes[i]);
-                //     console.log(this.buttonPositions[i]);
-                //     this.buttonSizes[i].x += 5;
-                //     this.buttonSizes[i].y += 5;
-                //     this.buttonPositions[i].x -= 2.5;
-                //     this.buttonPositions[i].y -= 2.5;
-                // }
-            } //else {
-                
-            //     this.buttonSizes[i] = this.previousButtonSize[i];
-            //     this.buttonPositions[i] = this.previousButtonSize[i];
-            // }
+                    
+                } 
+            } 
         }
     }
 }

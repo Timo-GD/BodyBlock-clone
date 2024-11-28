@@ -93,7 +93,7 @@ export class Player
         else if (this.position.x + this.size.x > p.width)
         {
             this.playerBodies = [];
-            levelSelector.levelSelected = 1;
+            levelSelector.levelSelected += 1;
 
             let spawnLocation = level.findTile(level.tilesetManager.spawnTile);
 
