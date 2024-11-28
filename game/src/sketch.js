@@ -53,8 +53,7 @@ export default function sketch(p)
 
         level = new Level(tilesetManager, tileMap, gravitationalConstant);
         levels.push(level);
-        let amountOfLevels = levels.length;
-        levelSelector = new LevelSelector(new Vector2(0, 0), new Vector2(canvasWidth, canvasHeight), DISPLAY_TILE_SIZE, amountOfLevels);
+        levelSelector = new LevelSelector(new Vector2(0, 0), new Vector2(canvasWidth, canvasHeight), DISPLAY_TILE_SIZE, levels.length);
 
         p.noSmooth();
         p.frameRate(58);
@@ -69,7 +68,7 @@ export default function sketch(p)
         }
         
 
-        levelSelector.update(p, levels, DISPLAY_TILE_SIZE, levels);
+        levelSelector.update(p, levels, DISPLAY_TILE_SIZE);
 
     };
 }
