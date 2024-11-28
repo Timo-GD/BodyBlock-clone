@@ -18,7 +18,8 @@ export default function sketch(p)
     let tileset;
     let tilesetManager;
     let tileMap;
-    let mapData;
+    let level01;
+    let level02;
 
     let level;
 
@@ -30,7 +31,8 @@ export default function sketch(p)
     p.preload = () =>
     {
         tileset = p.loadImage('assets/images/BasicTileset.png');
-        mapData = p.loadJSON('assets/levels/TestLevel.json');
+        level01 = p.loadJSON('assets/levels/bb-01.json');
+        level02 = p.loadJSON('assets/levels/bb-02.json');
         playerImage = p.loadImage('assets/images/player.png');
         deadPlayerImage = p.loadImage('assets/images/playerDead.png');
         backgroundImage = p.loadImage('assets/images/background.png');
@@ -39,16 +41,24 @@ export default function sketch(p)
 
     p.setup = () =>
     {
-        const canvasWidth = mapData.width * DISPLAY_TILE_SIZE;
-        const canvasHeight = mapData.height * DISPLAY_TILE_SIZE;
+        const canvasWidth = level01.width * DISPLAY_TILE_SIZE;
+        const canvasHeight = level01.height * DISPLAY_TILE_SIZE;
         p.createCanvas(canvasWidth, canvasHeight);
 
-        player = new Player(new Vector2(canvasWidth/2, canvasHeight/2), new Vector2(DISPLAY_TILE_SIZE * 1.35, DISPLAY_TILE_SIZE * 1.9), PLAYER_SIZE);
-
         tilesetManager = new TilesetManager(tileset, ORIGINAL_TILE_SIZE, SCALE_FACTOR);
-        tileMap = parseTileMap(mapData);
+        tileMap = parseTileMap(level01);
 
         level = new Level(tilesetManager, tileMap, gravitationalConstant);
+
+        let size = new Vector2(DISPLAY_TILE_SIZE * 1.35, DISPLAY_TILE_SIZE * 1.9);
+
+        let spawnLocation = level.findTile(level.tilesetManager.spawnTile);
+
+        spawnLocation.x *= level.tilesetManager.displayTileSize;
+        spawnLocation.y *= level.tilesetManager.displayTileSize;
+        spawnLocation.y -= size.y;
+
+        player = new Player(spawnLocation, size, PLAYER_SIZE);
 
         p.noSmooth();
         p.frameRate(58);
