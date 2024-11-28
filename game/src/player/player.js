@@ -92,7 +92,17 @@ export class Player
         }
         else if (this.position.x + this.size.x > p.width)
         {
-            levelSelector.levelSelected = 1
+            this.playerBodies = [];
+            levelSelector.levelSelected = 1;
+
+            let spawnLocation = level.findTile(level.tilesetManager.spawnTile);
+
+            spawnLocation.x *= level.tilesetManager.displayTileSize;
+            spawnLocation.y *= level.tilesetManager.displayTileSize;
+            spawnLocation.y -= this.size.y;
+
+            this.position = spawnLocation;
+            this.playerMovement.setPosition(spawnLocation);
 
             // this.position.x = canvasWidth - this.objectSize.x;
             // this.velocity.x = 0;
