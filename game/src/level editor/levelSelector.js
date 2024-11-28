@@ -15,13 +15,15 @@ export class LevelSelector{
     }
 
     setup(tileSize, amountOfLevels){
-        for(let i = 0; i < amountOfLevels; i++){
-            let buttonPosition = new Vector2(this.position.x + tileSize * (5 + (i * 3)), this.position.y + tileSize * (5 + (i * 3)));
-            this.buttonPositions.push(buttonPosition);
-            this.previousButtonPositions.push(buttonPosition);
-            let buttonSize = new Vector2(tileSize * 2, tileSize * 2);
-            this.buttonSizes.push(buttonSize);
-            this.previousButtonSize.push(buttonSize);
+        for(let width = 0; width < 2; width++){
+            for(let height = 0; height < 3; height++){
+                let buttonPosition = new Vector2(this.position.x + tileSize * (5 + (height * 15)), this.position.y + tileSize * (5 + (width * 15 + 2)));
+                this.buttonPositions.push(buttonPosition);
+                this.previousButtonPositions.push(buttonPosition);
+                let buttonSize = new Vector2(tileSize * 7.5, tileSize * 7.5);
+                this.buttonSizes.push(buttonSize);
+                this.previousButtonSize.push(buttonSize);
+            }
         }
     }
 
@@ -33,6 +35,10 @@ export class LevelSelector{
             for(let button = 0; button < this.buttonPositions.length; button++){
                 p.fill(0);
                 p.rect(this.buttonPositions[button].x, this.buttonPositions[button].y, this.buttonSizes[button].x, this.buttonSizes[button].y);
+                p.fill(255);
+                p.textSize(100);
+                p.textAlign(p.CENTER);
+                p.text(button + 1, this.buttonPositions[button].x, this.buttonPositions[button].y + this.buttonSizes[button].y/8, this.buttonSizes[button].x, this.buttonSizes[button].y);
             }
             p.pop();
         }
