@@ -27,12 +27,16 @@ export class LevelSelector{
         }
     }
 
-    draw(p, levels, tileSize){
+    draw(p, levels){
         if(this.levelSelected == -1){
             p.push();
             p.fill(255);
-            p.rect(this.position.x, this.position.y, this.size.x, this.size.y);
+            //p.rect(this.position.x, this.position.y, this.size.x, this.size.y);
             for(let button = 0; button < this.buttonPositions.length; button++){
+
+                if (levels[button] == null)
+                    return;
+
                 p.fill(0);
                 p.rect(this.buttonPositions[button].x, this.buttonPositions[button].y, this.buttonSizes[button].x, this.buttonSizes[button].y);
                 p.fill(255);
@@ -44,12 +48,16 @@ export class LevelSelector{
         }
     }
 
-    update(p, levels, tileSize){
-        this.draw(p, levels, tileSize);
-        this.selector(p, tileSize);
+    update(p, levels){
+        this.draw(p, levels);
+        this.selector(p);
     }
 
-    selector(p, tileSize){
+    selector(p){
+
+        if (p.keyIsDown(27))
+            this.levelSelected = -1;
+
         for(let i = 0; i < this.buttonPositions.length; i++){
             if(p.mouseX >= this.buttonPositions[i].x &&
                 p.mouseX <= this.buttonPositions[i].x + this.buttonSizes[i].x &&

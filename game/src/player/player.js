@@ -3,6 +3,7 @@ import { Vector2 } from "../framework/vector2";
 import { HealthSystem } from "./healthSystem";
 import { PlayerBody } from "./playerBody";
 import { Collider } from "../framework/collider";
+import { LevelSelector } from "../level editor/levelSelector";
 
 export class Player
 {
@@ -23,7 +24,7 @@ export class Player
         this.healthSystem = new HealthSystem(100);
     }
 
-    update(p, level, playerImage, deadPlayerImage, playerArmImage)
+    update(p, level, playerImage, deadPlayerImage, playerArmImage, levelSelector)
     {
         for (let i = 0; i < this.playerBodies.length; i++)
         {
@@ -84,7 +85,18 @@ export class Player
                 this.playerMovement.setPosition(spawnLocation);
             }
         }
+        if (this.position.x < 0)
+        {
+            this.position.x = 0;
+            this.velocity.x = 0;
+        }
+        else if (this.position.x + this.size.x > p.width)
+        {
+            levelSelector.levelSelected = 1
 
+            // this.position.x = canvasWidth - this.objectSize.x;
+            // this.velocity.x = 0;
+        }
         this.draw(p, playerImage, playerArmImage);
     }
 
