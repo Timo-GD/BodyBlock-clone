@@ -112,14 +112,11 @@ export class PlayerMovement
 				this.jumpBufferTimer = this.jumpBufferTime;
 			}
 		}
-		console.log(this.appliedVerticalForce);
-		if(this.grounded && !this.jumping){
-			console.log("a")
+		
+		if(this.grounded && !this.jumping)
 			this.coyoteCounter = this.coyoteTime;
-		} else{
-			console.log("b")
+		else
 			this.coyoteCounter -= p.deltaTime / 1000;
-		}
 
 		if(this.coyoteCounter >= 0 && this.appliedVerticalForce <= 0 && shouldJump){
 			this.jumping = true;
