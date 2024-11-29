@@ -24,7 +24,6 @@ export function parseTileMap(mapData)
 
 export function renderTileMap(p, level)
 {
-    console.log(level);
 
     const tileSize = level.tilesetManager.getDisplaySize();
 

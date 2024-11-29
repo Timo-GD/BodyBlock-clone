@@ -1,23 +1,23 @@
 import { Vector2 } from "../framework/vector2";
 
 export class LevelSelector{
-    constructor(position, size, tileSize, amountOfLevels){
+    constructor(position, size, canvasWidth, canvasHeight){
         this.position = position;
         this.size = size;
-        this.tileSize = tileSize;
+        this.canvasWidth = canvasWidth;
+        this.canvasHeight = canvasHeight;
         this.buttonPositions = [];
         this.buttonSize = 0;
         this.levelSelected = -1;
-        this.amountOfLevels = amountOfLevels;
-        this.setup(this.tileSize, this.amountOfLevels);
+        this.setup();
     }
 
-    setup(tileSize, amountOfLevels){
+    setup(){
         for(let width = 0; width < 2; width++){
             for(let height = 0; height < 3; height++){
-                let buttonPosition = new Vector2(this.position.x + tileSize * (5 + (height * 15)), this.position.y + tileSize * (5 + (width * 15 + 2)));
+                let buttonPosition = new Vector2(this.position.x + (this.canvasWidth/48) * (5 + (height * 15)), this.position.y + (this.canvasHeight/32) * (5 + (width * 15 + 2)));
                 this.buttonPositions.push(buttonPosition);
-                this.buttonSize = new Vector2(tileSize * 7.5, tileSize * 7.5);
+                this.buttonSize = new Vector2(this.canvasWidth/48 * 7.5, this.canvasHeight/32 * 7.5);
             }
         }
     }

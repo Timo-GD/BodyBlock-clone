@@ -49,7 +49,7 @@ export default function sketch(p)
         const canvasHeight = 36 * DISPLAY_TILE_SIZE;
         p.createCanvas(canvasWidth, canvasHeight);
 
-        levelSelector = new LevelSelector(new Vector2(0, 0), new Vector2(canvasWidth, canvasHeight), DISPLAY_TILE_SIZE, levels.length);
+        levelSelector = new LevelSelector(new Vector2(0, 0), new Vector2(canvasWidth, canvasHeight), canvasWidth, canvasHeight);
 
         let size = new Vector2(DISPLAY_TILE_SIZE * 1.35, DISPLAY_TILE_SIZE * 1.9);
 
