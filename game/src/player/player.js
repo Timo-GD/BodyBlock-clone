@@ -93,8 +93,17 @@ export class Player
 
             this.spawnPlayer(level);
         }
+        this.deathCount(p);
         this.draw(p, playerImage, playerArmImage);
         this.restart(p, level);
+    }
+
+    deathCount(p){
+        p.push();
+        p.textSize(30)
+        p.textAlign(p.CENTER);
+        p.text(this.playerBodies.length, p.width - 20, 30);
+        p.pop();
     }
 
     restart(p, level){
