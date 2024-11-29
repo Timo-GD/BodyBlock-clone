@@ -94,6 +94,14 @@ export class Player
             this.spawnPlayer(level);
         }
         this.draw(p, playerImage, playerArmImage);
+        this.restart(p, level);
+    }
+
+    restart(p, level){
+        if(p.keyIsDown(82)){
+            this.spawnPlayer(level);
+            this.playerBodies = [];
+        }
     }
 
     spawnPlayer(level){
