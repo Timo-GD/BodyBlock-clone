@@ -222,18 +222,7 @@ export class PlayerMovement
 			passCount++;
 		}
 
-		if (this.position.x < 0)
-		{
-			this.position.x = 0;
-			this.velocity.x = 0;
-		}
-		else if (this.position.x + this.objectSize.x > canvasWidth)
-		{
-			console.log("next Level");
-
-			// this.position.x = canvasWidth - this.objectSize.x;
-			// this.velocity.x = 0;
-		}
+		
 	}
 
 	handleTileCollision(p, tile)

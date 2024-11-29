@@ -24,6 +24,7 @@ export function parseTileMap(mapData)
 
 export function renderTileMap(p, level)
 {
+
     const tileSize = level.tilesetManager.getDisplaySize();
 
     const collidableTiles = [];

@@ -4,24 +4,24 @@ import { TilesetManager } from './level editor/tilesetManager.js';
 import { parseTileMap, renderTileMap } from './level editor/tileMapParser.js';
 import { PlayerBody } from './player/playerBody.js';
 import { Level } from './level editor/level.js';
+import { LevelSelector } from './level editor/levelSelector.js';
+import { LoadLevelMaps, LoadLevels } from './level/levelLoader.js';
 
 export default function sketch(p)
 {
-    let img;
     let player;
-    let playerBody;
     let playerImage;
     let deadPlayerImage;
     let playerArmImage;
     let backgroundImage;
+    let levelButtonImage;
     let gravitationalConstant = -9.81;
     let tileset;
     let tilesetManager;
-    let tileMap;
-    let level01;
-    let level02;
 
-    let level;
+    let levelSelector;
+    let levels = [];
+    let levelMaps = [];
 
     const ORIGINAL_TILE_SIZE = 32;
     const SCALE_FACTOR = 0.75;
@@ -31,31 +31,32 @@ export default function sketch(p)
     p.preload = () =>
     {
         tileset = p.loadImage('assets/images/BasicTileset.png');
-        level01 = p.loadJSON('assets/levels/bb-01.json');
-        level02 = p.loadJSON('assets/levels/bb-02.json');
         playerImage = p.loadImage('assets/images/player.png');
         deadPlayerImage = p.loadImage('assets/images/playerDead.png');
         backgroundImage = p.loadImage('assets/images/background.png');
         playerArmImage = p.loadImage('assets/images/playerArm.png');
+        levelButtonImage = p.loadImage('assets/images/levelButton.png')
+
+        levelMaps = LoadLevelMaps(p, 2);
     };
 
     p.setup = () =>
     {
-        const canvasWidth = level01.width * DISPLAY_TILE_SIZE;
-        const canvasHeight = level01.height * DISPLAY_TILE_SIZE;
+        tilesetManager = new TilesetManager(tileset, ORIGINAL_TILE_SIZE, SCALE_FACTOR);
+        levels = LoadLevels(p, levelMaps, tilesetManager, gravitationalConstant);
+
+        const canvasWidth = 48 * DISPLAY_TILE_SIZE;
+        const canvasHeight = 36 * DISPLAY_TILE_SIZE;
         p.createCanvas(canvasWidth, canvasHeight);
 
-        tilesetManager = new TilesetManager(tileset, ORIGINAL_TILE_SIZE, SCALE_FACTOR);
-        tileMap = parseTileMap(level01);
-
-        level = new Level(tilesetManager, tileMap, gravitationalConstant);
+        levelSelector = new LevelSelector(new Vector2(0, 0), new Vector2(canvasWidth, canvasHeight), canvasWidth, canvasHeight);
 
         let size = new Vector2(DISPLAY_TILE_SIZE * 1.35, DISPLAY_TILE_SIZE * 1.9);
 
-        let spawnLocation = level.findTile(level.tilesetManager.spawnTile);
+        let spawnLocation = levels[0].findTile(levels[0].tilesetManager.spawnTile);
 
-        spawnLocation.x *= level.tilesetManager.displayTileSize;
-        spawnLocation.y *= level.tilesetManager.displayTileSize;
+        spawnLocation.x *= levels[0].tilesetManager.displayTileSize;
+        spawnLocation.y *= levels[0].tilesetManager.displayTileSize;
         spawnLocation.y -= size.y;
 
         player = new Player(spawnLocation, size, PLAYER_SIZE);
@@ -67,9 +68,15 @@ export default function sketch(p)
     p.draw = () =>
     {
         p.background(backgroundImage);
+        if(levelSelector.levelSelected != -1)
+        {
+            let currentLevel = levels[levelSelector.levelSelected];
+            let nextLevel = levels[levelSelector.levelSelected + 1]
+            currentLevel.collidableTiles = renderTileMap(p, currentLevel);
+            player.update(p, currentLevel, playerImage, deadPlayerImage, playerArmImage, levelSelector, nextLevel);
+        }
 
-        level.collidableTiles = renderTileMap(p, level);
+        levelSelector.update(p, levels, levelButtonImage, player);
 
-        player.update(p, level, playerImage, deadPlayerImage, playerArmImage);
     };
 }
