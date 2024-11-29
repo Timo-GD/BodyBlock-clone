@@ -14,6 +14,7 @@ export class PlayerMovement
 		this.airDeceleration = 0.35;
 		this.jumpForce = 27.5;
 		this.jumpBufferTime = .05;
+		this.coyoteTime = .08;
 
 		this.fallMultiplier = -5;
 		this.mass = 1.25;
@@ -34,6 +35,8 @@ export class PlayerMovement
 		this.jumpBufferTimer = 0;
 		this.hasJumpBuffer = false;
 		this.verticalForce = 0;
+		this.coyoteCounter = 0;
+		this.startCoyoteTimer = false;
 
 		// Collider
 		this.collider = new Collider(position, objectSize);
@@ -107,6 +110,19 @@ export class PlayerMovement
 				this.hasJumpBuffer = true;
 				this.jumpBufferTimer = this.jumpBufferTime;
 			}
+		}
+
+		if(this.grounded && !this.jumping)
+			this.coyoteCounter = this.coyoteTime;
+		else
+			this.coyoteCounter -= p.deltaTime / 1000;
+
+		if(this.coyoteCounter >= 0 && this.verticalForce <= 0 && shouldJump){
+			this.jumping = true;
+			this.jumpTime += 0.5;
+			this.hasJumpBuffer = false;
+			this.jumpBufferTimer = 0;
+			this.coyoteCounter = 0;
 		}
 
 		if (this.jumpBufferTimer > 0)
