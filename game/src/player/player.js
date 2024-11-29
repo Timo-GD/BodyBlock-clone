@@ -24,7 +24,7 @@ export class Player
         this.healthSystem = new HealthSystem(100);
     }
 
-    update(p, level, playerImage, deadPlayerImage, playerArmImage, levelSelector, nextLevel)
+    update(p, level, playerImage, deadPlayerImage, playerArmImage, skullImage, levelSelector, nextLevel)
     {
         for (let i = 0; i < this.playerBodies.length; i++)
         {
@@ -93,16 +93,17 @@ export class Player
 
             this.spawnPlayer(level);
         }
-        this.deathCount(p);
+        this.deathCount(p, skullImage);
         this.draw(p, playerImage, playerArmImage);
         this.restart(p, level);
     }
 
-    deathCount(p){
+    deathCount(p, skullImage){
         p.push();
         p.textSize(30)
         p.textAlign(p.CENTER);
-        p.text(this.playerBodies.length, p.width - 20, 30);
+        p.image(skullImage, p.width - 100, 1);
+        p.text(this.playerBodies.length, p.width - 30, 30);
         p.pop();
     }
 
