@@ -37,7 +37,7 @@ export default function sketch(p)
         playerArmImage = p.loadImage('assets/images/playerArm.png');
         levelButtonImage = p.loadImage('assets/images/levelButton.png')
 
-        levelMaps = LoadLevelMaps(p, 2);
+        levelMaps = LoadLevelMaps(p, 3);
     };
 
     p.setup = () =>

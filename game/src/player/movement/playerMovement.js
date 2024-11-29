@@ -14,7 +14,7 @@ export class PlayerMovement
 		this.airDeceleration = 0.35;
 		this.jumpForce = 27.5;
 		this.jumpBufferTime = .05;
-		this.coyoteTime = .08;
+		this.coyoteTime = .075;
 
 		this.fallMultiplier = -5;
 		this.mass = 1.25;
@@ -112,12 +112,13 @@ export class PlayerMovement
 			}
 		}
 
-		if(this.grounded && !this.jumping)
+		if (this.grounded && !this.jumping)
 			this.coyoteCounter = this.coyoteTime;
 		else
 			this.coyoteCounter -= p.deltaTime / 1000;
 
-		if(this.coyoteCounter >= 0 && this.verticalForce <= 0 && shouldJump){
+		if (this.coyoteCounter >= 0 && this.verticalForce <= 0 && input.y == 1)
+		{
 			this.jumping = true;
 			this.jumpTime += 0.5;
 			this.hasJumpBuffer = false;
