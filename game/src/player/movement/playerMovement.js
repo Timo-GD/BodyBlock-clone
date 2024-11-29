@@ -5,42 +5,47 @@ export class PlayerMovement
 {
 	constructor(position, objectSize)
 	{
+		// Constants
+		this.speed = 5.5;
+		this.acceleration = 0.75;
+		this.deceleration = 0.5;
+
+		this.airAcceleration = 0.5;
+		this.airDeceleration = 0.35;
+		this.jumpForce = 27.5;
+		this.jumpBufferTime = .05;
+
+		this.fallMultiplier = -5;
+		this.mass = 1.25;
+
+
 		// Transform
 		this.position = position;
 		this.objectSize = objectSize;
 
-		// Movement
-		this.velocity = new Vector2(0, 0);
-		this.acceleration = 0.75;
-		this.deceleration = 0.5;
-		this.maxVelocity = 7;
-		this.minVelocity = -7;
-
 		// Physics
-		this.mass = 1;
 		this.gravity = 0;
+		this.velocity = new Vector2(0, 0);
 
 		// Jumping
 		this.grounded = false;
 		this.jumping = false;
 		this.jumpTime = 0;
-		this.jumpBufferTime = .05;
 		this.jumpBufferTimer = 0;
 		this.hasJumpBuffer = false;
-		this.appliedVerticalForce = 0;
-		this.airAcceleration = 0.5;
-		this.airDeceleration = 0.35;
+		this.verticalForce = 0;
 
 		// Collider
 		this.collider = new Collider(position, objectSize);
 		this.collisionTiles = [];
+
 	}
 
 	setPosition(newPosition)
 	{
 		this.position = newPosition;
 		this.velocity = new Vector2(0, 0);
-		this.appliedVerticalForce = 0;
+		this.verticalForce = 0;
 		this.gravity = 0;
 		this.collider = new Collider(this.position, this.objectSize);
 	}
@@ -67,34 +72,28 @@ export class PlayerMovement
 		return input;
 	}
 
-	movement(p, level, canvasWidth)
+	movement(p, level)
 	{
 		let input = this.input(p);
-		let shouldJump = input.y == 1;
-		let shouldFall = input.y == -1;
 
-		//the velocity can not pass the maximum or minimum velocity.
-		this.velocity.x = Math.max(this.minVelocity, Math.min(this.maxVelocity, this.velocity.x));
+		this.velocity.x = Math.max(-this.speed, Math.min(this.speed, this.velocity.x));
 
-		this.checkCollisions(p, level.collidableTiles, canvasWidth);
+		this.checkCollisions(p, level.collidableTiles);
 		this.horizontalMovement(input);
-		this.verticalMovement(p, shouldJump, shouldFall);
+		this.verticalMovement(p, input);
 
-		//when grounded reset the gravity to zero
 		this.gravity = this.grounded ? 0 : this.mass * level.gravity;
 
-		//add all the forces to the locations
-		this.velocity.y = this.appliedVerticalForce + this.gravity
+		this.velocity.y = this.verticalForce + this.gravity
 		this.position.x += this.velocity.x;
 		this.position.y -= this.velocity.y;
 
 		return this.velocity;
 	}
 
-	verticalMovement(p, shouldJump, shouldFall)
+	verticalMovement(p, input)
 	{
-		//when you press up enable jumping and start adding to the jumptime
-		if (shouldJump || this.hasJumpBuffer)
+		if (input.y == 1 || this.hasJumpBuffer)
 		{
 			if (this.grounded)
 			{
@@ -103,7 +102,7 @@ export class PlayerMovement
 				this.hasJumpBuffer = false;
 				this.jumpBufferTimer = 0;
 			}
-			else if (shouldJump)
+			else if (input.y == 1)
 			{
 				this.hasJumpBuffer = true;
 				this.jumpBufferTimer = this.jumpBufferTime;
@@ -120,24 +119,22 @@ export class PlayerMovement
 			this.jumpBufferTimer = 0;
 		}
 
-		if (shouldFall && this.grounded == false)
-			this.appliedVerticalForce = -5;
+		if (input.y == -1 && this.grounded == false)
+			this.verticalForce = this.fallMultiplier;
 
-		//when you jump apply the force of 25, as soon as you go into the air reduce the force which is applied after jumptime is to high stop the adding forces
 		if (this.jumping == true)
 		{
 			if (this.jumpTime <= 1)
 			{
-				this.appliedVerticalForce = 25;
+				this.verticalForce = this.jumpForce;
 				this.jumping = false;
 			}
 		}
-		else if (this.appliedVerticalForce >= 0)
+		else if (this.verticalForce >= 0)
 		{
-			this.appliedVerticalForce -= 1;
+			this.verticalForce -= 1;
 		}
 
-		//after the jump reset the jumptime to zero (might not be necessary)
 		if (this.jumping == false)
 			this.jumpTime = 0;
 	}
@@ -186,7 +183,7 @@ export class PlayerMovement
 		}
 	}
 
-	checkCollisions(p, collidableTiles, canvasWidth)
+	checkCollisions(p, collidableTiles)
 	{
 		this.grounded = false;
 		this.collisionTiles = [];
@@ -222,7 +219,7 @@ export class PlayerMovement
 			passCount++;
 		}
 
-		
+
 	}
 
 	handleTileCollision(p, tile)
@@ -236,15 +233,13 @@ export class PlayerMovement
 		if (!tile.checkCollision(tile, this.collider))
 			return false;
 
-		//tile.draw(p);
-
 		const offset = .01;
 
 		if (oldPlayer.b <= tile.t && this.collider.b > tile.t)
 		{
 			this.position.y = tile.t - this.objectSize.y - offset;
 			this.velocity.y = 0;
-			this.appliedVerticalForce = 0;
+			this.verticalForce = 0;
 			this.grounded = true;
 		}
 		else if (oldPlayer.r <= tile.l && this.collider.r > tile.l)
@@ -261,7 +256,7 @@ export class PlayerMovement
 		{
 			this.position.y = tile.b + offset;
 			this.velocity.y = 0;
-			this.appliedVerticalForce = 10;
+			this.verticalForce = 10;
 		}
 
 		return true;
