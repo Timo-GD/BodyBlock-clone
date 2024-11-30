@@ -76,7 +76,7 @@ export class Player
                 this.playerBodies.push(playerBody);
 
                 this.spawnPlayer(level);
-                
+
             }
         }
 
@@ -93,6 +93,12 @@ export class Player
 
             this.spawnPlayer(level);
         }
+
+        if (this.position.y > p.height)
+        {
+            this.spawnPlayer(level);
+        }
+
         this.draw(p, playerImage, playerArmImage);
     }
 
