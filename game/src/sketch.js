@@ -82,7 +82,7 @@ export default function sketch(p)
             player.update(p, currentLevel, playerImage, deadPlayerImage, playerArmImage, skullImage, levelSelector, nextLevel);
         }
 
-        levelSelector.update(p, levels, levelButtonImage, player);
+        levelSelector.update(p, levels, levelButtonImage, skullImage, player);
 
     };
 }
