@@ -37,7 +37,7 @@ export class LevelSelector{
                 p.fill(255);
                 p.textSize(100);
                 p.textAlign(p.CENTER);
-                p.text(button + 1, this.buttonPositions[button].x, this.buttonPositions[button].y + this.buttonSize.y/8, this.buttonSize.x, this.buttonSize.y);
+                p.text(button + 1, this.buttonPositions[button].x + this.buttonSize.y/32, this.buttonPositions[button].y + this.buttonSize.y/1.8, this.buttonSize.x, this.buttonSize.y);
             }
             p.pop();
         }
