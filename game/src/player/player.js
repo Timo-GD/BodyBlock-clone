@@ -102,8 +102,8 @@ export class Player
         p.push();
         p.textSize(30)
         p.textAlign(p.CENTER);
-        p.image(skullImage, p.width - 100, 1);
-        p.text(this.playerBodies.length, p.width - 30, 30);
+        p.image(skullImage, p.width - 90, 51);
+        p.text(this.playerBodies.length, p.width - 30, 80);
         p.pop();
     }
 
