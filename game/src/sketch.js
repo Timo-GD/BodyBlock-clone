@@ -14,7 +14,9 @@ export default function sketch(p)
     let deadPlayerImage;
     let playerArmImage;
     let backgroundImage;
+    let skullImage;
     let levelButtonImage;
+    let font;
     let gravitationalConstant = -9.81;
     let tileset;
     let tilesetManager;
@@ -35,7 +37,9 @@ export default function sketch(p)
         deadPlayerImage = p.loadImage('assets/images/playerDead.png');
         backgroundImage = p.loadImage('assets/images/background.png');
         playerArmImage = p.loadImage('assets/images/playerArm.png');
-        levelButtonImage = p.loadImage('assets/images/levelButton.png')
+        levelButtonImage = p.loadImage('assets/images/levelButton.png');
+        skullImage = p.loadImage('assets/images/skull.png');
+        font = p.loadFont('assets/fonts/dogica.ttf');
 
         levelMaps = LoadLevelMaps(p, 2);
     };
@@ -48,6 +52,8 @@ export default function sketch(p)
         const canvasWidth = 48 * DISPLAY_TILE_SIZE;
         const canvasHeight = 36 * DISPLAY_TILE_SIZE;
         p.createCanvas(canvasWidth, canvasHeight);
+
+        p.textFont(font);
 
         levelSelector = new LevelSelector(new Vector2(0, 0), new Vector2(canvasWidth, canvasHeight), canvasWidth, canvasHeight);
 
@@ -73,7 +79,7 @@ export default function sketch(p)
             let currentLevel = levels[levelSelector.levelSelected];
             let nextLevel = levels[levelSelector.levelSelected + 1]
             currentLevel.collidableTiles = renderTileMap(p, currentLevel);
-            player.update(p, currentLevel, playerImage, deadPlayerImage, playerArmImage, levelSelector, nextLevel);
+            player.update(p, currentLevel, playerImage, deadPlayerImage, playerArmImage, skullImage, levelSelector, nextLevel);
         }
 
         levelSelector.update(p, levels, levelButtonImage, player);
