@@ -112,7 +112,7 @@ export class PlayerMovement
 				this.jumpBufferTimer = this.jumpBufferTime;
 			}
 		}
-		
+
 		if(this.grounded && !this.jumping)
 			this.coyoteCounter = this.coyoteTime;
 		else
@@ -214,7 +214,13 @@ export class PlayerMovement
 		);
 
 		// for (let i = 0; i < closeTiles.length; i++)
-		// 	closeTiles[i].draw(p, 0, 255, 255);
+		// {
+		// 	if (closeTiles[i] == undefined)
+		// 	{
+		// 		closeTiles.splice(i, 1);
+		// 		i--;
+		// 	}
+		// }
 
 		const maxCollisionPasses = 3;
 		let collisionOccurred = true;
@@ -238,7 +244,7 @@ export class PlayerMovement
 			passCount++;
 		}
 
-		
+
 	}
 
 	handleTileCollision(p, tile)
