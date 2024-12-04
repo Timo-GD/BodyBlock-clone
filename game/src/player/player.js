@@ -33,7 +33,7 @@ export class Player
         }
 
         this.updatePlayerBodies(p, level, deadPlayerImage);
-        this.playerMovement.movement(p, level, p.width);
+        this.playerMovement.movement(p, level);
 
         this.position = this.playerMovement.position;
         this.velocity = this.playerMovement.velocity;
