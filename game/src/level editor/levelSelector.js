@@ -22,7 +22,7 @@ export class LevelSelector{
         }
     }
 
-    draw(p, levels, levelButtonImage){
+    draw(p, levels, levelButtonImage, skullImage, player){
         if(this.levelSelected == -1){
             p.push();
             p.fill(255);
@@ -37,14 +37,17 @@ export class LevelSelector{
                 p.fill(255);
                 p.textSize(100);
                 p.textAlign(p.CENTER);
-                p.text(button + 1, this.buttonPositions[button].x, this.buttonPositions[button].y + this.buttonSize.y/8, this.buttonSize.x, this.buttonSize.y);
+                p.text(button + 1, this.buttonPositions[button].x + this.buttonSize.y/32, this.buttonPositions[button].y + this.buttonSize.y/1.8, this.buttonSize.x, this.buttonSize.y);
+                p.image(skullImage, this.buttonPositions[button].x + this.buttonSize.x/4, this.buttonPositions[button].y + this.buttonSize.y/1.55, this.buttonSize.x/4, this.buttonSize.y/4.5);
+                p.textSize(30);
+                p.text(player.playerBodies.length, this.buttonPositions[button].x + this.buttonSize.x/1.55, this.buttonPositions[button].y + this.buttonSize.y/1.22);
             }
             p.pop();
         }
     }
 
-    update(p, levels, levelButtonImage, player){
-        this.draw(p, levels, levelButtonImage);
+    update(p, levels, levelButtonImage, skullImage, player){
+        this.draw(p, levels, levelButtonImage, skullImage, player);
         if (p.keyIsDown(27))
             this.levelSelected = -1;
         
