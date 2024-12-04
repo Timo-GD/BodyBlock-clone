@@ -6,7 +6,7 @@ export class PlayerMovement
 	constructor(position, objectSize)
 	{
 		// Constants
-		this.speed = 5.5;
+		this.speed = 6;
 		this.acceleration = 0.75;
 		this.deceleration = 0.5;
 
@@ -79,11 +79,11 @@ export class PlayerMovement
 	{
 		let input = this.input(p);
 
-		this.velocity.x = Math.max(-this.speed, Math.min(this.speed, this.velocity.x));
-
 		this.checkCollisions(p, level.collidableTiles);
 		this.horizontalMovement(input);
 		this.verticalMovement(p, input);
+
+		this.velocity.x = Math.max(-this.speed, Math.min(this.speed, this.velocity.x));
 
 		this.gravity = this.grounded ? 0 : this.mass * level.gravity;
 
