@@ -41,7 +41,7 @@ export default function sketch(p)
         skullImage = p.loadImage('assets/images/skull.png');
         font = p.loadFont('assets/fonts/dogica.ttf');
 
-        levelMaps = LoadLevelMaps(p, 3);
+        levelMaps = LoadLevelMaps(p, 2);
     };
 
     p.setup = () =>
