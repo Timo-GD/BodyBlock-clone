@@ -212,7 +212,13 @@ export class PlayerMovement
 		);
 
 		// for (let i = 0; i < closeTiles.length; i++)
-		// 	closeTiles[i].draw(p, 0, 255, 255);
+		// {
+		// 	if (closeTiles[i] == undefined)
+		// 	{
+		// 		closeTiles.splice(i, 1);
+		// 		i--;
+		// 	}
+		// }
 
 		const maxCollisionPasses = 3;
 		let collisionOccurred = true;

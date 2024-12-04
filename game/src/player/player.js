@@ -93,6 +93,12 @@ export class Player
 
             this.spawnPlayer(level);
         }
+
+        if (this.position.y > p.height)
+        {
+            this.spawnPlayer(level);
+        }
+
         this.deathCount(p, skullImage);
         this.draw(p, playerImage, playerArmImage);
         this.restart(p, level);
