@@ -22,27 +22,28 @@ export function parseTileMap(mapData)
     return array2D;
 }
 
-export function renderTileMap(p, tileMap, tilesetManager)
+export function renderTileMap(p, level)
 {
-    const tileSize = tilesetManager.getDisplaySize();
+
+    const tileSize = level.tilesetManager.getDisplaySize();
 
     const collidableTiles = [];
 
-    for (let y = 0; y < tileMap.length; y++)
+    for (let y = 0; y < level.tileMap.length; y++)
     {
-        for (let x = 0; x < tileMap[y].length; x++)
+        for (let x = 0; x < level.tileMap[y].length; x++)
         {
-            const tileIndex = tileMap[y][x];
+            const tileIndex = level.tileMap[y][x];
             const tileX = x * tileSize;
             const tileY = y * tileSize;
 
             if (tileIndex !== 0)
             {
-                const tileImage = tilesetManager.getTile(tileIndex);
+                const tileImage = level.tilesetManager.getTile(tileIndex);
 
                 if (tileImage)
                 {
-                    const isSolid = tilesetManager.solidTiles.includes(tileIndex);
+                    const isSolid = level.tilesetManager.solidTiles.includes(tileIndex);
 
                     const tile = new Tile
                     (
@@ -53,10 +54,12 @@ export function renderTileMap(p, tileMap, tilesetManager)
                         isSolid
                     );
 
+                    tile.collider.tile = tile;
+
                     tile.render(p);
 
                     if (tile.isSolid)
-                        collidableTiles.push(tile);
+                        collidableTiles.push(tile.collider);
                 }
             }
         }
