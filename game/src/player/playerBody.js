@@ -9,10 +9,13 @@ export class PlayerBody
 		this.position = position;
 		this.objectSize = objectSize;
 		this.playerDirection = playerDirection;
+		this.oldVelocityY = 0;
 
 		// Rotating
 		this.rotation = 0;
 		this.hasRotated = false;
+		this.hasRotatedCount = 10;
+		this.turnAngle = 0.35;
 
 		// Movement
 		this.velocity = new Vector2(0, 0);
@@ -34,22 +37,25 @@ export class PlayerBody
 
 	draw(p, image, drawSize)
 	{
-		if (!this.hasRotated)
+		if (!this.hasRotated || this.velocity.y !== this.oldVelocityY && this.hasRotatedCount <= 0)
 		{
-			this.rotation = p.random(-.1, .1);
+			this.rotation = p.random(-this.turnAngle, this.turnAngle);
 			this.hasRotated = true;
+			this.hasRotatedCount = 10;
 		}
+
+		if (this.hasRotatedCount > 0)
+			this.hasRotatedCount--;
+
+		this.oldVelocityY = this.velocity.y;
 
 		p.push();
 
-		let newPosition = new Vector2(this.position.x, this.position.y);
-		let addition = this.playerDirection > 0 ? -this.objectSize.x/4 : this.objectSize.x * 1.2;
-		newPosition.x += addition;
-
-		p.translate(newPosition.x, newPosition.y);
+		let newPosition = new Vector2(this.position.x - this.objectSize.x / 4, this.position.y);
+		p.translate(newPosition.x + drawSize.x / 2, newPosition.y + drawSize.y / 2);
 		p.rotate(this.rotation);
 		p.scale(this.playerDirection, 1);
-		p.image(image, 0, 0, drawSize.x, drawSize.y);
+		p.image(image, -drawSize.x / 2, -drawSize.y / 2, drawSize.x, drawSize.y);
 		p.pop();
 	}
 
@@ -58,6 +64,8 @@ export class PlayerBody
 		this.checkCollisions(p, collidableTiles, canvasWidth);
 		this.horizontalMovement();
 		this.verticalMovement(gravitationalConstant);
+
+		this.oldPosition = this.position;
 
 		this.velocity.y = this.appliedVerticalForce + this.gravity
 		this.position.x += this.velocity.x;

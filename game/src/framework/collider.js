@@ -41,7 +41,9 @@ export class Collider
 
     draw(p, r = 0, g = 255, b = 0)
     {
+        p.push();
         p.fill(r, g, b, 25);
         p.rect(this.position.x, this.position.y, this.size.x, this.size.y);
+        p.pop();
     }
 }
