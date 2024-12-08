@@ -28,7 +28,8 @@ export class PlayerBody
 		// Collision
 		this.collider = new Collider(position, objectSize);
 		this.collisionTiles = [];
-		this.isPushable = true;
+		this.isPushableLeft = true;
+		this.isPushableRight = true;
 	}
 
 	draw(p, image, drawSize)
@@ -62,6 +63,11 @@ export class PlayerBody
 		this.position.x += this.velocity.x;
 		this.position.y -= this.velocity.y;
 
+		if (this.velocity.x > 0)
+			this.isPushableLeft = true;
+		else if (this.velocity.x < 0)
+			this.isPushableRight = true;
+
 		return this.velocity;
 	}
 
@@ -76,8 +82,13 @@ export class PlayerBody
 
 	horizontalMovement(input = 0)
 	{
-		if (!this.isPushable)
+		console.log(input);
+
+		if (input < 0 && !this.isPushableLeft)
 			input = 0;
+		else if (input > 0 && !this.isPushableRight)
+			input = 0;
+
 
 		if (input > .1 || input < -.1)
 		{
@@ -180,13 +191,13 @@ export class PlayerBody
 		{
 			this.position.x = tile.l - this.objectSize.x - offset;
 			this.velocity.x = 0;
-			this.isPushable = false;
+			this.isPushableRight = false;
 		}
 		else if (oldPlayer.l >= tile.r && this.collider.l < tile.r)
 		{
 			this.position.x = tile.r + offset;
 			this.velocity.x = 0;
-			this.isPushable = false;
+			this.isPushableLeft = false;
 		}
 		else if (oldPlayer.t >= tile.b && this.collider.t < tile.b)
 		{
