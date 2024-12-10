@@ -6,6 +6,7 @@ import { PlayerBody } from './player/playerBody.js';
 import { Level } from './level editor/level.js';
 import { LevelSelector } from './level editor/levelSelector.js';
 import { LoadLevelMaps, LoadLevels } from './level/levelLoader.js';
+import { setupDatabaseConnection, getPlayerData, updatePlayerData } from './framework/apiManager.js';
 
 export default function sketch(p)
 {
@@ -69,12 +70,14 @@ export default function sketch(p)
 
         p.noSmooth();
         p.frameRate(58);
+
+        setupDatabaseConnection();
     };
 
     p.draw = () =>
     {
         p.background(backgroundImage);
-        if(levelSelector.levelSelected != -1)
+        if (levelSelector.levelSelected != -1)
         {
             let currentLevel = levels[levelSelector.levelSelected];
             let nextLevel = levels[levelSelector.levelSelected + 1]
