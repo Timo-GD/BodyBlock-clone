@@ -131,3 +131,5 @@ HICCloud.API = (function () {
 
     return exports;
 })();
+
+export { HICCloud };
