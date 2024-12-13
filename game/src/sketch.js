@@ -70,8 +70,6 @@ export default function sketch(p)
 
         p.noSmooth();
         p.frameRate(58);
-        //let nameInput = p.createInput();
-        //nameInput.position(canvasWidth/2, canvasHeight/2);
 
         setupDatabaseConnection();
     };
