@@ -21,6 +21,7 @@ export default function sketch(p)
     let gravitationalConstant = -9.81;
     let tileset;
     let tilesetManager;
+    let gameisPaused = false;
 
     let levelSelector;
     let levels = [];
@@ -86,6 +87,26 @@ export default function sketch(p)
         }
 
         levelSelector.update(p, levels, levelButtonImage, skullImage, player);
+        if(gameisPaused == true){
+            p.push();
+            p.fill(0, 0, 0, 200);
+            p.rect(0, 0, p.width, p.height);
+            p.fill(255)
+            p.rect(p.width / 2 - 40, p.height / 2 - 50, 40, 150);
+            p.rect(p.width / 2 + 40, p.height / 2 - 50, 40, 150);
+            p.pop();
+        }
 
+    };
+
+    p.keyPressed = () =>
+    {
+        if(p.keyCode == 80 && gameisPaused == false){
+            p.noLoop();
+            gameisPaused = true;
+        } else if(p.keyCode == 80 && gameisPaused == true) {
+            p.loop();
+            gameisPaused = false;
+        }
     };
 }
