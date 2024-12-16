@@ -91,7 +91,7 @@ export default function sketch(p)
             p.push();
             p.fill(0, 0, 0, 200);
             p.rect(0, 0, p.width, p.height);
-            p.fill(255)
+            p.fill(255);
             p.rect(p.width / 2 - 40, p.height / 2 - 50, 40, 150);
             p.rect(p.width / 2 + 40, p.height / 2 - 50, 40, 150);
             p.pop();
