@@ -6,7 +6,7 @@ import { PlayerBody } from './player/playerBody.js';
 import { Level } from './level editor/level.js';
 import { LevelSelector } from './level editor/levelSelector.js';
 import { LoadLevelMaps, LoadLevels } from './level/levelLoader.js';
-import { setupDatabaseConnection, getPlayerData, updatePlayerData } from './framework/apiManager.js';
+import { setupDatabaseConnection, getPlayerData, updatePlayerData, insertPlayerData } from './framework/apiManager.js';
 
 export default function sketch(p)
 {

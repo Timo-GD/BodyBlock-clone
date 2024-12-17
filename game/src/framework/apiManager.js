@@ -58,3 +58,16 @@ export async function updatePlayerData(playerName, levelDeaths)
         console.error('Failed to update player data:', error);
     }
 }
+
+export async function insertPlayerData(playerName){
+    try
+    {
+        let insertQuery = `INSERT INTO PLAYER_DATA (player_name) VALUES (?)`
+        console.log('insertQuery', insertQuery)
+        return HICCloud.API.queryDatabase(insertQuery, playerName);
+    }
+    catch(error)
+    {
+        console.error('Failed to insert player data:', error);
+    }
+}
