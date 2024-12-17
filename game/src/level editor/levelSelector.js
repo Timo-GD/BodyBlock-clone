@@ -39,7 +39,7 @@ export class LevelSelector{
                 p.text(i + 1, this.buttonPositions[i].x + this.buttonSize.y/32, this.buttonPositions[i].y + this.buttonSize.y/1.8, this.buttonSize.x, this.buttonSize.y);
                 p.image(skullImage, this.buttonPositions[i].x + this.buttonSize.x/4, this.buttonPositions[i].y + this.buttonSize.y/1.55, this.buttonSize.x/4, this.buttonSize.y/4.5);
                 p.textSize(30);
-                let deathCount = playerDeaths[i] == -1 ? "x" : playerDeaths[i]; 
+                let deathCount = playerDeaths[i] == -1 ? "x" : playerDeaths[i];
                 p.text(deathCount, this.buttonPositions[i].x + this.buttonSize.x/1.55, this.buttonPositions[i].y + this.buttonSize.y/1.22);
                 p.pop();
             }
@@ -50,7 +50,7 @@ export class LevelSelector{
         this.draw(p, levels, levelButtonImage, skullImage, player, playerDeaths);
         if (p.keyIsDown(27))
             this.levelSelected = -1;
-        
+
         if(this.levelSelected == -1){
             player.playerBodies = [];
             this.selector(p, levels, player);
@@ -59,7 +59,7 @@ export class LevelSelector{
 
     selector(p, levels, player){
 
-       
+
         for(let i = 0; i < this.buttonPositions.length; i++){
             if(p.mouseX >= this.buttonPositions[i].x &&
                 p.mouseX <= this.buttonPositions[i].x + this.buttonSize.x &&
@@ -72,9 +72,9 @@ export class LevelSelector{
                     }
                     player.spawnPlayer(levels[i])
                     this.levelSelected = i;
-                    
-                } 
-            } 
+
+                }
+            }
         }
     }
 }

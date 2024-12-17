@@ -110,6 +110,7 @@ export class Player
     deathCount(p, skullImage){
         p.push();
         p.textSize(30)
+        p.fill(255);
         p.textAlign(p.CENTER);
         p.image(skullImage, p.width - 90, 51);
         p.text(this.playerBodies.length, p.width - 30, 80);
