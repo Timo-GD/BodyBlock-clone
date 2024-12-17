@@ -1,3 +1,4 @@
+import { getPlayerData } from "../framework/apiManager";
 import { Vector2 } from "../framework/vector2";
 
 export class LevelSelector{
@@ -22,32 +23,31 @@ export class LevelSelector{
         }
     }
 
-    draw(p, levels, levelButtonImage, skullImage, player){
-        if(this.levelSelected == -1){
-            p.push();
-            p.fill(255);
-            //p.rect(this.position.x, this.position.y, this.size.x, this.size.y);
-            for(let button = 0; button < this.buttonPositions.length; button++){
-
-                if (levels[button] == null)
+    draw(p, levels, levelButtonImage, skullImage, player, playerDeaths){
+        if(this.levelSelected == -1)
+        {
+            for(let i = 0; i < this.buttonPositions.length; i++)
+            {
+                if (levels[i] == null)
                     return;
 
-                p.fill(0);
-                p.image(levelButtonImage, this.buttonPositions[button].x, this.buttonPositions[button].y, this.buttonSize.x, this.buttonSize.y);
+                p.push();
+                p.image(levelButtonImage, this.buttonPositions[i].x, this.buttonPositions[i].y, this.buttonSize.x, this.buttonSize.y);
                 p.fill(255);
                 p.textSize(100);
                 p.textAlign(p.CENTER);
-                p.text(button + 1, this.buttonPositions[button].x + this.buttonSize.y/32, this.buttonPositions[button].y + this.buttonSize.y/1.8, this.buttonSize.x, this.buttonSize.y);
-                p.image(skullImage, this.buttonPositions[button].x + this.buttonSize.x/4, this.buttonPositions[button].y + this.buttonSize.y/1.55, this.buttonSize.x/4, this.buttonSize.y/4.5);
+                p.text(i + 1, this.buttonPositions[i].x + this.buttonSize.y/32, this.buttonPositions[i].y + this.buttonSize.y/1.8, this.buttonSize.x, this.buttonSize.y);
+                p.image(skullImage, this.buttonPositions[i].x + this.buttonSize.x/4, this.buttonPositions[i].y + this.buttonSize.y/1.55, this.buttonSize.x/4, this.buttonSize.y/4.5);
                 p.textSize(30);
-                p.text(player.playerBodies.length, this.buttonPositions[button].x + this.buttonSize.x/1.55, this.buttonPositions[button].y + this.buttonSize.y/1.22);
+                let deathCount = playerDeaths[i] == -1 ? "x" : playerDeaths[i]; 
+                p.text(deathCount, this.buttonPositions[i].x + this.buttonSize.x/1.55, this.buttonPositions[i].y + this.buttonSize.y/1.22);
+                p.pop();
             }
-            p.pop();
         }
     }
 
-    update(p, levels, levelButtonImage, skullImage, player){
-        this.draw(p, levels, levelButtonImage, skullImage, player);
+    update(p, levels, levelButtonImage, skullImage, player, playerDeaths){
+        this.draw(p, levels, levelButtonImage, skullImage, player, playerDeaths);
         if (p.keyIsDown(27))
             this.levelSelected = -1;
         

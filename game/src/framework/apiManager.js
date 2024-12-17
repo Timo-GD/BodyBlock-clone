@@ -63,7 +63,6 @@ export async function insertPlayerData(playerName){
     try
     {
         let insertQuery = `INSERT INTO PLAYER_DATA (player_name) VALUES (?)`
-        console.log('insertQuery', insertQuery)
         return HICCloud.API.queryDatabase(insertQuery, playerName);
     }
     catch(error)
