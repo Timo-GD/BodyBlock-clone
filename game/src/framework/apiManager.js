@@ -59,6 +59,19 @@ export async function updatePlayerData(playerName, levelDeaths)
     }
 }
 
+export async function updatePlayerLevelDeath(playerName, levelIndex, levelDeaths)
+{
+    try
+    {
+        let updateQuery = `UPDATE PLAYER_DATA SET level_${levelIndex}_deaths = ? WHERE player_name = ?`;
+        return HICCloud.API.queryDatabase(updateQuery, levelDeaths, playerName);
+    }
+    catch (error)
+    {
+        console.error('Failed to update player level death:', error);
+    }
+}
+
 export async function insertPlayerData(playerName){
     try
     {

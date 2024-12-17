@@ -73,14 +73,14 @@ export default function sketch(p)
 
         p.noSmooth();
         p.frameRate(58);
-        
+
         setupDatabaseConnection();
 
         let person = prompt("Please enter your name", "");
 
         if (person != "" && person != null)
         {
-            getPlayerData(person).then( (response) => 
+            getPlayerData(person).then( (response) =>
             {
                 if (response == null || response.length <= 0)
                     insertPlayerData(person);
@@ -91,23 +91,40 @@ export default function sketch(p)
 
         playerName = person;
 
-        getPlayerData(playerName).then((response) => 
+        getPlayerData(playerName).then((response) =>
         {
             let { level_1_deaths, level_2_deaths, level_3_deaths, level_4_deaths, level_5_deaths, level_6_deaths, level_7_deaths, level_8_deaths, level_9_deaths } = response[0];
             playerDeaths = [level_1_deaths, level_2_deaths, level_3_deaths, level_4_deaths, level_5_deaths, level_6_deaths, level_7_deaths, level_8_deaths, level_9_deaths];
         })
 
+        player.playerName = playerName;
+
     };
+
+    let wasPlaying = false;
 
     p.draw = () =>
     {
         p.background(backgroundImage);
+
         if (levelSelector.levelSelected != -1)
         {
             let currentLevel = levels[levelSelector.levelSelected];
             let nextLevel = levels[levelSelector.levelSelected + 1]
             currentLevel.collidableTiles = renderTileMap(p, currentLevel);
             player.update(p, currentLevel, playerImage, deadPlayerImage, playerArmImage, skullImage, levelSelector, nextLevel);
+            wasPlaying = true;
+        }
+
+        if (wasPlaying && levelSelector.levelSelected == -1)
+        {
+            getPlayerData(playerName).then((response) =>
+            {
+                let { level_1_deaths, level_2_deaths, level_3_deaths, level_4_deaths, level_5_deaths, level_6_deaths, level_7_deaths, level_8_deaths, level_9_deaths } = response[0];
+                playerDeaths = [level_1_deaths, level_2_deaths, level_3_deaths, level_4_deaths, level_5_deaths, level_6_deaths, level_7_deaths, level_8_deaths, level_9_deaths];
+            })
+
+            wasPlaying = false;
         }
 
         levelSelector.update(p, levels, levelButtonImage, skullImage, player, playerDeaths);
