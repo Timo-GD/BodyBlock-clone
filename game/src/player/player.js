@@ -2,8 +2,7 @@ import { PlayerMovement } from "./movement/playerMovement";
 import { Vector2 } from "../framework/vector2";
 import { HealthSystem } from "./healthSystem";
 import { PlayerBody } from "./playerBody";
-import { Collider } from "../framework/collider";
-import { LevelSelector } from "../level editor/levelSelector";
+import { updatePlayerLevelDeath } from "../framework/apiManager";
 
 export class Player
 {
@@ -16,6 +15,7 @@ export class Player
         this.lastDirection = 1;
         this.setup();
         this.playerBodies = [];
+        this.playerName;
     }
 
     setup()
@@ -87,7 +87,10 @@ export class Player
         }
         else if (this.position.x + this.size.x > p.width)
         {
+            updatePlayerLevelDeath(this.playerName, levelSelector.levelSelected + 1, this.playerBodies.length);
+
             this.playerBodies = [];
+
             if(nextLevel != null)
                 levelSelector.levelSelected += 1;
 
@@ -107,6 +110,7 @@ export class Player
     deathCount(p, skullImage){
         p.push();
         p.textSize(30)
+        p.fill(255);
         p.textAlign(p.CENTER);
         p.image(skullImage, p.width - 90, 51);
         p.text(this.playerBodies.length, p.width - 30, 80);

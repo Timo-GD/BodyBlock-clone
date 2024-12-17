@@ -36,26 +36,16 @@ export async function getPlayerData(playerName)
     }
 }
 
-export async function updatePlayerData(playerName, levelDeaths)
+export async function updatePlayerLevelDeath(playerName, levelIndex, levelDeaths)
 {
     try
     {
-        let updateQuery = 'UPDATE PLAYER_DATA SET '
-        for (let i = 0; i < levelDeaths.length; i++)
-        {
-            updateQuery += `level_${i + 1}_deaths = ?`;
-            if (i < levelDeaths.length - 1)
-                updateQuery += ', ';
-        }
-        updateQuery += ' WHERE player_name = ?';
-
-        console.log('Update Query:', updateQuery);
-
-        return HICCloud.API.queryDatabase(updateQuery, ...levelDeaths, playerName);
+        let updateQuery = `UPDATE PLAYER_DATA SET level_${levelIndex}_deaths = ? WHERE player_name = ?`;
+        return HICCloud.API.queryDatabase(updateQuery, levelDeaths, playerName);
     }
     catch (error)
     {
-        console.error('Failed to update player data:', error);
+        console.error('Failed to update player level death:', error);
     }
 }
 
@@ -63,7 +53,6 @@ export async function insertPlayerData(playerName){
     try
     {
         let insertQuery = `INSERT INTO PLAYER_DATA (player_name) VALUES (?)`
-        console.log('insertQuery', insertQuery)
         return HICCloud.API.queryDatabase(insertQuery, playerName);
     }
     catch(error)

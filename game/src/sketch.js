@@ -1,12 +1,10 @@
 import { Player } from './player/player.js';
 import { Vector2 } from './framework/vector2.js';
 import { TilesetManager } from './level editor/tilesetManager.js';
-import { parseTileMap, renderTileMap } from './level editor/tileMapParser.js';
-import { PlayerBody } from './player/playerBody.js';
-import { Level } from './level editor/level.js';
+import { renderTileMap } from './level editor/tileMapParser.js';
 import { LevelSelector } from './level editor/levelSelector.js';
 import { LoadLevelMaps, LoadLevels } from './level/levelLoader.js';
-import { setupDatabaseConnection, getPlayerData, updatePlayerData, insertPlayerData } from './framework/apiManager.js';
+import { setupDatabaseConnection, getPlayerData, insertPlayerData } from './framework/apiManager.js';
 
 export default function sketch(p)
 {
@@ -25,6 +23,9 @@ export default function sketch(p)
     let levelSelector;
     let levels = [];
     let levelMaps = [];
+
+    let playerName;
+    let playerDeaths = [-1, -1, -1, -1, -1, -1, -1, -1, -1];
 
     const ORIGINAL_TILE_SIZE = 32;
     const SCALE_FACTOR = 0.75;
@@ -72,20 +73,59 @@ export default function sketch(p)
         p.frameRate(58);
 
         setupDatabaseConnection();
+
+        let person = prompt("Please enter your name", "");
+
+        if (person != "" && person != null)
+        {
+            getPlayerData(person).then( (response) =>
+            {
+                if (response == null || response.length <= 0)
+                    insertPlayerData(person);
+                else
+                    console.log("EXISTS");
+            });
+        }
+
+        playerName = person;
+
+        getPlayerData(playerName).then((response) =>
+        {
+            let { level_1_deaths, level_2_deaths, level_3_deaths, level_4_deaths, level_5_deaths, level_6_deaths, level_7_deaths, level_8_deaths, level_9_deaths } = response[0];
+            playerDeaths = [level_1_deaths, level_2_deaths, level_3_deaths, level_4_deaths, level_5_deaths, level_6_deaths, level_7_deaths, level_8_deaths, level_9_deaths];
+        })
+
+        player.playerName = playerName;
+
     };
+
+    let wasPlaying = false;
 
     p.draw = () =>
     {
         p.background(backgroundImage);
+
         if (levelSelector.levelSelected != -1)
         {
             let currentLevel = levels[levelSelector.levelSelected];
             let nextLevel = levels[levelSelector.levelSelected + 1]
             currentLevel.collidableTiles = renderTileMap(p, currentLevel);
             player.update(p, currentLevel, playerImage, deadPlayerImage, playerArmImage, skullImage, levelSelector, nextLevel);
+            wasPlaying = true;
         }
 
-        levelSelector.update(p, levels, levelButtonImage, skullImage, player);
+        if (wasPlaying && levelSelector.levelSelected == -1)
+        {
+            getPlayerData(playerName).then((response) =>
+            {
+                let { level_1_deaths, level_2_deaths, level_3_deaths, level_4_deaths, level_5_deaths, level_6_deaths, level_7_deaths, level_8_deaths, level_9_deaths } = response[0];
+                playerDeaths = [level_1_deaths, level_2_deaths, level_3_deaths, level_4_deaths, level_5_deaths, level_6_deaths, level_7_deaths, level_8_deaths, level_9_deaths];
+            })
+
+            wasPlaying = false;
+        }
+
+        levelSelector.update(p, levels, levelButtonImage, skullImage, player, playerDeaths);
 
     };
 }
