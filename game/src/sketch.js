@@ -1,12 +1,10 @@
 import { Player } from './player/player.js';
 import { Vector2 } from './framework/vector2.js';
 import { TilesetManager } from './level editor/tilesetManager.js';
-import { parseTileMap, renderTileMap } from './level editor/tileMapParser.js';
-import { PlayerBody } from './player/playerBody.js';
-import { Level } from './level editor/level.js';
+import { renderTileMap } from './level editor/tileMapParser.js';
 import { LevelSelector } from './level editor/levelSelector.js';
 import { LoadLevelMaps, LoadLevels } from './level/levelLoader.js';
-import { setupDatabaseConnection, getPlayerData, updatePlayerData, insertPlayerData } from './framework/apiManager.js';
+import { setupDatabaseConnection, getPlayerData, insertPlayerData } from './framework/apiManager.js';
 
 export default function sketch(p)
 {

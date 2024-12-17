@@ -2,9 +2,7 @@ import { PlayerMovement } from "./movement/playerMovement";
 import { Vector2 } from "../framework/vector2";
 import { HealthSystem } from "./healthSystem";
 import { PlayerBody } from "./playerBody";
-import { Collider } from "../framework/collider";
-import { LevelSelector } from "../level editor/levelSelector";
-import { updatePlayerData, updatePlayerLevelDeath } from "../framework/apiManager";
+import { updatePlayerLevelDeath } from "../framework/apiManager";
 
 export class Player
 {
