@@ -1,18 +1,23 @@
 image: python:3.9-slim
 
 before_script:
-  # install Git for the mkdocs revision plugin
+  # Install Git for the mkdocs revision plugin
   - time apt update && apt-get install -y git
+  # Install Node.js and npm
+  - time apt-get install -y nodejs npm
   # Install mkdocs and theme
   - time pip install -r requirements.txt
+  # Install npm dependencies
+  - time cd game && npm install
 
 test:
   stage: test
   tags:
     - hva
   script:
-  - time mkdocs build --site-dir test
-  - time cp -rf game public
+  - time npm run build
+  - time cd ../ && mkdocs build --site-dir test
+  - time mkdir -p ./public/game && cp -rf ./game/public/* ./public/game
   artifacts:
     paths:
     - test
@@ -28,8 +33,9 @@ pages:
     ENABLED_GIT_REVISION_DATE: "true"
     GIT_DEPTH: 1000
   script:
-  - time mkdocs build --site-dir public
-  - time cp -rf game public
+  - time npm run build
+  - time cd ../ && mkdocs build --site-dir public
+  - time mkdir -p ./public/game && cp -rf ./game/public/* ./public/game
   artifacts:
     paths:
     - public
