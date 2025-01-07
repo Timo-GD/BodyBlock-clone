@@ -55,8 +55,22 @@ export async function insertPlayerData(playerName){
         let insertQuery = `INSERT INTO PLAYER_DATA (player_name) VALUES (?)`
         return HICCloud.API.queryDatabase(insertQuery, playerName);
     }
-    catch(error)
+    catch (error)
     {
         console.error('Failed to insert player data:', error);
+    }
+}
+
+export async function getHighScores(levelIndex)
+{
+    try
+    {
+        let highScoresQuery = `SELECT * FROM PLAYER_DATA WHERE level_${levelIndex}_deaths > 0 ORDER BY level_${levelIndex}_deaths ASC LIMIT 5`;
+        return HICCloud.API.queryDatabase(highScoresQuery);
+    }
+    catch (error)
+    {
+        console.error('Failed to fetch high scores:', error);
+        return null;
     }
 }

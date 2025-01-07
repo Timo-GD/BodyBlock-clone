@@ -23,7 +23,8 @@ export class LevelSelector{
         }
     }
 
-    draw(p, levels, levelButtonImage, skullImage, player, playerDeaths){
+    draw(p, levels, levelButtonImage, skullImage, player, playerDeaths, levelHighScores)
+    {
         if(this.levelSelected == -1)
         {
             for(let i = 0; i < this.buttonPositions.length; i++)
@@ -42,12 +43,33 @@ export class LevelSelector{
                 let deathCount = playerDeaths[i] == -1 ? "x" : playerDeaths[i];
                 p.text(deathCount, this.buttonPositions[i].x + this.buttonSize.x/1.55, this.buttonPositions[i].y + this.buttonSize.y/1.22);
                 p.pop();
+
+                if (levelHighScores[i] == null)
+                    continue;
+
+                p.push();
+                p.fill(255);
+                p.rect(this.buttonPositions[i].x - 10, this.buttonPositions[i].y + this.buttonSize.y + 30, this.buttonSize.x + 20, 150);
+
+                for (let j = 0; j < levelHighScores[i].length; j++)
+                {
+                    p.push();
+                    p.fill(0);
+                    p.textSize(20);
+                    p.textAlign(p.LEFT);
+                    p.text(`${j + 1}.` + levelHighScores[i][j].player_name, this.buttonPositions[i].x, this.buttonPositions[i].y + this.buttonSize.y + 60 + (j * 25));
+
+                    let deathCount = 0;
+
+                    // p.text(deathCount, this.buttonPositions[i].x + this.buttonSize.x/1.55, this.buttonPositions[i].y + this.buttonSize.y/1.1 + (j * 30));
+                    p.pop();
+                }
             }
         }
     }
 
-    update(p, levels, levelButtonImage, skullImage, player, playerDeaths){
-        this.draw(p, levels, levelButtonImage, skullImage, player, playerDeaths);
+    update(p, levels, levelButtonImage, skullImage, player, playerDeaths, levelHighScores){
+        this.draw(p, levels, levelButtonImage, skullImage, player, playerDeaths, levelHighScores);
         if (p.keyIsDown(27))
             this.levelSelected = -1;
 

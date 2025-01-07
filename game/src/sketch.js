@@ -4,7 +4,7 @@ import { TilesetManager } from './level editor/tilesetManager.js';
 import { renderTileMap } from './level editor/tileMapParser.js';
 import { LevelSelector } from './level editor/levelSelector.js';
 import { LoadLevelMaps, LoadLevels } from './level/levelLoader.js';
-import { setupDatabaseConnection, getPlayerData, insertPlayerData } from './framework/apiManager.js';
+import { setupDatabaseConnection, getPlayerData, insertPlayerData, getHighScores } from './framework/apiManager.js';
 
 export default function sketch(p)
 {
@@ -26,6 +26,7 @@ export default function sketch(p)
 
     let playerName;
     let playerDeaths = [-1, -1, -1, -1, -1, -1, -1, -1, -1];
+    let levelHighScores = [[]];
 
     const ORIGINAL_TILE_SIZE = 32;
     const SCALE_FACTOR = 0.75;
@@ -74,6 +75,8 @@ export default function sketch(p)
 
         setupDatabaseConnection();
 
+        let insertPlayer = false;
+
         let person = prompt("Please enter your name", "");
 
         if (person != "" && person != null)
@@ -81,7 +84,17 @@ export default function sketch(p)
             getPlayerData(person).then( (response) =>
             {
                 if (response == null || response.length <= 0)
-                    insertPlayerData(person);
+                {
+                    insertPlayerData(person).then((response) =>
+                    {
+                        getPlayerData(playerName).then((response) =>
+                        {
+                            let { level_1_deaths, level_2_deaths, level_3_deaths, level_4_deaths, level_5_deaths, level_6_deaths, level_7_deaths, level_8_deaths, level_9_deaths } = response[0];
+                            playerDeaths = [level_1_deaths, level_2_deaths, level_3_deaths, level_4_deaths, level_5_deaths, level_6_deaths, level_7_deaths, level_8_deaths, level_9_deaths];
+                        })
+                    });
+                    insertPlayer = true;
+                }
                 else
                     console.log("EXISTS");
             });
@@ -89,14 +102,24 @@ export default function sketch(p)
 
         playerName = person;
 
-        getPlayerData(playerName).then((response) =>
+        if (insertPlayer)
         {
-            let { level_1_deaths, level_2_deaths, level_3_deaths, level_4_deaths, level_5_deaths, level_6_deaths, level_7_deaths, level_8_deaths, level_9_deaths } = response[0];
-            playerDeaths = [level_1_deaths, level_2_deaths, level_3_deaths, level_4_deaths, level_5_deaths, level_6_deaths, level_7_deaths, level_8_deaths, level_9_deaths];
-        })
+            getPlayerData(playerName).then((response) =>
+            {
+                let { level_1_deaths, level_2_deaths, level_3_deaths, level_4_deaths, level_5_deaths, level_6_deaths, level_7_deaths, level_8_deaths, level_9_deaths } = response[0];
+                playerDeaths = [level_1_deaths, level_2_deaths, level_3_deaths, level_4_deaths, level_5_deaths, level_6_deaths, level_7_deaths, level_8_deaths, level_9_deaths];
+            })
+        }
+
+        for (let i = 0; i < levels.length; i++)
+        {
+            getHighScores(i + 1).then((response) =>
+            {
+                levelHighScores[i] = response;
+            })
+        }
 
         player.playerName = playerName;
-
     };
 
     let wasPlaying = false;
@@ -122,10 +145,18 @@ export default function sketch(p)
                 playerDeaths = [level_1_deaths, level_2_deaths, level_3_deaths, level_4_deaths, level_5_deaths, level_6_deaths, level_7_deaths, level_8_deaths, level_9_deaths];
             })
 
+            for (let i = 0; i < levels.length; i++)
+            {
+                getHighScores(i + 1).then((response) =>
+                {
+                    levelHighScores[i] = response;
+                })
+            }
+
             wasPlaying = false;
         }
 
-        levelSelector.update(p, levels, levelButtonImage, skullImage, player, playerDeaths);
+        levelSelector.update(p, levels, levelButtonImage, skullImage, player, playerDeaths, levelHighScores);
 
     };
 }
